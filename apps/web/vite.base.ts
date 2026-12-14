@@ -1,6 +1,8 @@
 import { exec, execSync } from 'node:child_process';
 import { unwatchFile, watchFile } from 'node:fs';
 import { resolve } from 'node:path';
+// @ts-ignore
+import { BRAND } from '@macro-inc/brand';
 import tailwind from '@tailwindcss/vite';
 import { Features } from 'lightningcss';
 import {
@@ -13,8 +15,8 @@ import solid from 'vite-plugin-solid';
 import solidSvg from 'vite-plugin-solid-svg';
 import wasm from 'vite-plugin-wasm';
 import tsconfigpaths from 'vite-tsconfig-paths';
-// @ts-ignore
 import { browserslist, version } from './package.json';
+import { brandManifest } from './scripts/brand-manifest';
 import { unexpectedCostlySelectors } from './scripts/costly-selectors';
 import { devCompression } from './scripts/dev-compression';
 import { devHttps } from './scripts/dev-https';
@@ -723,6 +725,7 @@ export const createAppViteConfig = (): UserConfigFn => {
         costlySelectorBudget(),
         acyclicStartupChunks(),
         sandboxedFrameBundle({ root: __dirname, minify: !NO_MINIFY }),
+        brandManifest(),
       ],
       define: defineEnv(ENV_MODE, command),
       clearScreen: false,
@@ -884,6 +887,9 @@ function defineEnv(mode: string, command: string) {
     'import.meta.env.__APP_VERSION__': JSON.stringify(appVersion),
     'import.meta.env.__APP_BUILD_TIME__': JSON.stringify(appBuildTime),
     'import.meta.env.ASSETS_PATH': JSON.stringify(getAssetsPath(mode, command)),
+    // Brand text for the HTML entry points (`%BRAND_DISPLAY_NAME%` etc.).
+    'import.meta.env.BRAND_DISPLAY_NAME': JSON.stringify(BRAND.displayName),
+    'import.meta.env.BRAND_TAGLINE': JSON.stringify(BRAND.tagline),
     // index.html preconnects to the API gateway; keep in sync with servers.ts.
     'import.meta.env.GATEWAY_ORIGIN': JSON.stringify(
       mode === 'development'
