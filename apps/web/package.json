@@ -114,6 +114,7 @@
     "@macro-inc/graphics": "workspace:*",
     "@macro-inc/lexical-core": "workspace:*",
     "@macro-inc/machine": "workspace:*",
+    "@macro-inc/brand": "workspace:*",
     "@macro-inc/observability": "workspace:*",
     "@macro-inc/spreadsheet": "workspace:*",
     "@noble/hashes": "^1.8.0",
