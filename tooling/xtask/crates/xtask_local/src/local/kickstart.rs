@@ -174,6 +174,103 @@ pub fn add_microsoft_idp(doc: &mut Value, microsoft: &MicrosoftIdp, lambda_body:
     }));
 }
 
+/// Where FusionAuth sends login codes when the run env names a real SMTP
+/// server (`SMTP_HOST` other than the stack's Mailpit): a self-hosted server's
+/// email provider. Read from the same `SMTP_*` values the services' mail
+/// transport (`ses_client`) reads, so login codes and app emails share one
+/// sender. The from address is `noreply@` the `SENDER_BASE_ADDRESS` domain.
+#[derive(Debug, PartialEq, Eq)]
+pub struct Mail {
+    pub host: String,
+    pub port: u16,
+    /// FusionAuth's name for the mode: `NONE`, `TLS` (STARTTLS) or `SSL`.
+    pub security: &'static str,
+    pub username: Option<String>,
+    pub password: Option<String>,
+    pub from_email: String,
+}
+
+/// The compose service the stack's own mail sink runs as.
+const MAILPIT_HOST: &str = "mailpit";
+
+impl Mail {
+    /// `None` when mail goes to the stack's Mailpit (the kickstart's default).
+    pub fn from_env(env: &BTreeMap<String, String>) -> anyhow::Result<Option<Self>> {
+        let get = |key: &str| {
+            env.get(key)
+                .map(|value| value.trim().to_string())
+                .filter(|value| !value.is_empty())
+        };
+        let Some(host) = get("SMTP_HOST").filter(|host| host != MAILPIT_HOST) else {
+            return Ok(None);
+        };
+        let (security, default_port) = match get("SMTP_TLS").as_deref().map(str::to_ascii_lowercase)
+        {
+            None => ("NONE", 25),
+            Some(tls) => match tls.as_str() {
+                "none" => ("NONE", 25),
+                "starttls" => ("TLS", 587),
+                "tls" => ("SSL", 465),
+                other => anyhow::bail!("SMTP_TLS must be none, starttls or tls, not '{other}'"),
+            },
+        };
+        let port = match get("SMTP_PORT") {
+            Some(port) => port
+                .parse()
+                .map_err(|_| anyhow::anyhow!("SMTP_PORT '{port}' is not a port number"))?,
+            None => default_port,
+        };
+        let username = get("SMTP_USERNAME");
+        let password = get("SMTP_PASSWORD");
+        if username.is_some() != password.is_some() {
+            anyhow::bail!("SMTP_USERNAME and SMTP_PASSWORD must be set together");
+        }
+        if username.is_some() && security == "NONE" {
+            anyhow::bail!("SMTP credentials need SMTP_TLS=starttls or SMTP_TLS=tls");
+        }
+        let Some(domain) = get("SENDER_BASE_ADDRESS") else {
+            anyhow::bail!("SENDER_BASE_ADDRESS (the domain mail is sent from) must be set");
+        };
+        Ok(Some(Mail {
+            host,
+            port,
+            security,
+            username,
+            password,
+            from_email: format!("noreply@{domain}"),
+        }))
+    }
+}
+
+/// Point the kickstart's tenant and login-code template at `mail` in place of
+/// the stack's Mailpit.
+pub fn set_mail(doc: &mut Value, mail: &Mail) {
+    let Some(requests) = doc.get_mut("requests").and_then(Value::as_array_mut) else {
+        return;
+    };
+    let tenant_url = format!("/api/tenant/{}", identity::TENANT_ID);
+    let template_url = format!(
+        "/api/email/template/{}",
+        identity::PASSWORDLESS_EMAIL_TEMPLATE_ID
+    );
+    for request in requests {
+        let url = request["url"].as_str().unwrap_or_default().to_string();
+        if url == tenant_url {
+            let email = &mut request["body"]["tenant"]["emailConfiguration"];
+            email["host"] = json!(mail.host);
+            email["port"] = json!(mail.port);
+            email["security"] = json!(mail.security);
+            email["defaultFromEmail"] = json!(mail.from_email);
+            if let (Some(username), Some(password)) = (&mail.username, &mail.password) {
+                email["username"] = json!(username);
+                email["password"] = json!(password);
+            }
+        } else if url == template_url {
+            request["body"]["emailTemplate"]["fromEmail"] = json!(mail.from_email);
+        }
+    }
+}
+
 /// The application's OAuth redirect URLs: the only part of the kickstart that
 /// depends on the instance's ports. The init snapshot key leaves them out (see
 /// [`without_instance_urls`]), and every bring-up writes the instance's own
@@ -293,9 +390,9 @@ pub fn build(
             "url": format!("/api/email/template/{template_id}"),
             "body": { "emailTemplate": {
                 "name": "Passwordless Login (local)",
-                "defaultSubject": "Your Macro login code",
-                "defaultHtmlTemplate": "<p>Your Macro login code:</p><h1>${code}</h1>",
-                "defaultTextTemplate": "Your Macro login code: ${code}",
+                "defaultSubject": "Your Relintia™ login code",
+                "defaultHtmlTemplate": "<p>Your Relintia™ login code:</p><h1>${code}</h1>",
+                "defaultTextTemplate": "Your Relintia™ login code: ${code}",
                 "fromEmail": identity::MAIL_FROM,
             }}
         }),
@@ -334,7 +431,7 @@ pub fn build(
                     "port": 1025,
                     "security": "NONE",
                     "defaultFromEmail": identity::MAIL_FROM,
-                    "defaultFromName": "Macro Local",
+                    "defaultFromName": "Relintia™",
                     "passwordlessEmailTemplateId": template_id,
                 },
                 // Make the passwordless code a 6-digit number (matches the dev

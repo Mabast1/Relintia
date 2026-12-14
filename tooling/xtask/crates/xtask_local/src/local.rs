@@ -1049,7 +1049,15 @@ fn prepare(
         // Microsoft.
         let microsoft =
             microsoft_emulator::stands_in(mode, &env.merged).then(microsoft_emulator::idp);
-        fusionauth::write_kickstart(instance, Some(&google), github.as_ref(), microsoft.as_ref())?;
+        // A real SMTP server in the run env sends login codes instead of Mailpit.
+        let mail = kickstart::Mail::from_env(&env.merged)?;
+        fusionauth::write_kickstart(
+            instance,
+            Some(&google),
+            github.as_ref(),
+            microsoft.as_ref(),
+            mail.as_ref(),
+        )?;
     }
     if args.build.build_aux_services {
         build_aux_service_images(stage, instance, &env)?;

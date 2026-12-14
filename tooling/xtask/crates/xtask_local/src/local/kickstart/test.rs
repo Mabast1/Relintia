@@ -569,3 +569,81 @@ for (const source of [raw, raw.replace(/\r?\n/g, ' ')]) {
         String::from_utf8_lossy(&output.stderr)
     );
 }
+
+fn tenant_email(doc: &Value) -> &Value {
+    let url = format!("/api/tenant/{}", identity::TENANT_ID);
+    doc["requests"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["url"] == url.as_str())
+        .map(|r| &r["body"]["tenant"]["emailConfiguration"])
+        .unwrap()
+}
+
+#[test]
+fn login_codes_stay_on_mailpit_without_a_real_smtp_server() {
+    assert_eq!(Mail::from_env(&env(&[])).unwrap(), None);
+    assert_eq!(
+        Mail::from_env(&env(&[("SMTP_HOST", "mailpit"), ("SMTP_PORT", "1025")])).unwrap(),
+        None
+    );
+    let doc = build(vec![], "", "", None, None);
+    assert_eq!(tenant_email(&doc)["host"], "mailpit");
+}
+
+#[test]
+fn a_real_smtp_server_sends_login_codes_from_the_sender_domain() {
+    let mail = Mail::from_env(&env(&[
+        ("SMTP_HOST", "smtp.example.com"),
+        ("SMTP_TLS", "starttls"),
+        ("SMTP_USERNAME", "user"),
+        ("SMTP_PASSWORD", "secret"),
+        ("SENDER_BASE_ADDRESS", "example.com"),
+    ]))
+    .unwrap()
+    .expect("a non-Mailpit host is a real server");
+    assert_eq!(mail.port, 587);
+    assert_eq!(mail.security, "TLS");
+
+    let mut doc = build(vec![], "", "", None, None);
+    set_mail(&mut doc, &mail);
+    let email = tenant_email(&doc);
+    assert_eq!(email["host"], "smtp.example.com");
+    assert_eq!(email["port"], 587);
+    assert_eq!(email["security"], "TLS");
+    assert_eq!(email["username"], "user");
+    assert_eq!(email["password"], "secret");
+    assert_eq!(email["defaultFromEmail"], "noreply@example.com");
+    let template_url = format!(
+        "/api/email/template/{}",
+        identity::PASSWORDLESS_EMAIL_TEMPLATE_ID
+    );
+    let template = doc["requests"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["url"] == template_url.as_str())
+        .unwrap();
+    assert_eq!(
+        template["body"]["emailTemplate"]["fromEmail"],
+        "noreply@example.com"
+    );
+}
+
+#[test]
+fn smtp_settings_that_cannot_work_are_refused() {
+    let with = |extra: &[(&str, &str)]| {
+        let mut pairs = vec![
+            ("SMTP_HOST", "smtp.example.com"),
+            ("SENDER_BASE_ADDRESS", "example.com"),
+        ];
+        pairs.extend_from_slice(extra);
+        Mail::from_env(&env(&pairs))
+    };
+    assert!(with(&[("SMTP_TLS", "ssl3")]).is_err());
+    assert!(with(&[("SMTP_PORT", "smtp")]).is_err());
+    assert!(with(&[("SMTP_USERNAME", "user")]).is_err());
+    assert!(with(&[("SMTP_USERNAME", "user"), ("SMTP_PASSWORD", "secret")]).is_err());
+    assert_eq!(with(&[("SMTP_TLS", "tls")]).unwrap().unwrap().port, 465);
+}

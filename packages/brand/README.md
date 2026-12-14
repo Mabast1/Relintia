@@ -12,6 +12,11 @@ tagline, colors and logo files.
   favicons and app icons for the web and desktop apps from
   `assets/relintia-app-icon.svg`.
 
+- `BRAND.backend.origin` is Relintia's own server. The web app's hosted
+  service URLs (`apps/web/src/lib/core/constant/servers.ts`) and the dev
+  server's API proxy are built from it. Setting that server up is in
+  [`docs/relintia/self-hosting.md`](../../docs/relintia/self-hosting.md).
+
 To rename the product, change `src/index.ts`, replace the SVGs in `assets/`,
 and run `python3 packages/brand/scripts/generate-icons.py`.
 

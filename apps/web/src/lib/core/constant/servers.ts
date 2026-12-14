@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { developmentProxyUrl } from './developmentProxy';
 
 const serverHostLocal: Servers = {
@@ -24,37 +25,33 @@ const serverHostLocal: Servers = {
   'agent-git': 'http://localhost:8101/agent-git',
 } as const;
 
-const devServerSuffix = import.meta.env.MODE === 'development' ? '-dev' : '';
-
-const gatewayHost =
-  import.meta.env.MODE === 'development'
-    ? 'https://dev-gateway.macro.com'
-    : 'https://gateway.macro.com';
-
-const authLogoutUrl =
-  import.meta.env.MODE === 'development'
-    ? 'https://fusionauth-dev.macro.com/oauth2/logout?client_id=eb75fe7a-0ef1-4186-96d9-cc62cfb1d10c&tenantId=5e13f524-8d32-0454-81f8-061936256aa4'
-    : 'https://auth.macro.com/oauth2/logout?client_id=75409999-7dc4-4241-b73b-a51818c3a71c&tenantId=a3e53c3d-8d6a-3e92-d64c-fa3bf30a60be';
+// Relintia's own server serves every backend route on one origin, under the
+// same path prefixes as the local stack's proxy (see `proxyServers`).
+const backendOrigin = BRAND.backend.origin;
+const wsBackendOrigin = backendOrigin.replace(/^http/, 'ws');
 
 const directServerHostRemote = {
-  'auth-service': `${gatewayHost}/auth`,
-  'auth-logout': authLogoutUrl,
-  'pdf-service': `https://pdf-service${devServerSuffix}.macro.com`,
-  'document-storage-service': `${gatewayHost}/dss`,
-  'websocket-service': `wss://services${devServerSuffix}.macro.com`,
-  'cognition-service': `${gatewayHost}/cognition`,
-  'connection-gateway': `${gatewayHost.replace(/^http/, 'ws')}/connection-gateway`,
-  'notification-service': `${gatewayHost}/notification`,
-  'static-file': `https://static-file-service${devServerSuffix}.macro.com`,
-  'unfurl-service': `${gatewayHost}/unfurl`,
-  contacts: `${gatewayHost}/contacts`,
-  'email-service': `${gatewayHost}/email`,
-  'calendar-service': `${gatewayHost}/calendar`,
-  'image-proxy-service': `${gatewayHost}/image-proxy`,
-  'scheduled-action': `${gatewayHost}/scheduled-action`,
-  'agent-harness': `${gatewayHost}/agent-harness`,
-  preview: `${gatewayHost}/preview`,
-  'agent-git': `${gatewayHost}/agent-git`,
+  'auth-service': `${backendOrigin}/auth`,
+  // FusionAuth is not published on the server, so signing out ends on the
+  // app's own login page, wherever the app is served from.
+  'auth-logout': '/app/login',
+  // The server runs no PDF service.
+  'pdf-service': `${backendOrigin}/pdf`,
+  'document-storage-service': `${backendOrigin}/dss`,
+  'websocket-service': `${wsBackendOrigin}/websocket`,
+  'cognition-service': `${backendOrigin}/cognition`,
+  'connection-gateway': `${wsBackendOrigin}/connection-gateway`,
+  'notification-service': `${backendOrigin}/notification`,
+  'static-file': `${backendOrigin}/static-file`,
+  'unfurl-service': `${backendOrigin}/unfurl`,
+  contacts: `${backendOrigin}/contacts`,
+  'email-service': `${backendOrigin}/email`,
+  'calendar-service': `${backendOrigin}/calendar`,
+  'image-proxy-service': `${backendOrigin}/image-proxy`,
+  'scheduled-action': `${backendOrigin}/scheduled-action`,
+  'agent-harness': `${backendOrigin}/agent-harness`,
+  preview: `${backendOrigin}/preview`,
+  'agent-git': `${backendOrigin}/agent-git`,
 } as const;
 
 type Servers = Record<keyof typeof directServerHostRemote, string>;
@@ -62,7 +59,8 @@ type Servers = Record<keyof typeof directServerHostRemote, string>;
 const serverHostRemote = Object.fromEntries(
   Object.entries(directServerHostRemote).map(([name, url]) => [
     name,
-    developmentProxyUrl(url),
+    // Signing out navigates the page, so it never goes through the API proxy.
+    name === 'auth-logout' ? url : developmentProxyUrl(url),
   ])
 ) as Servers;
 
@@ -185,21 +183,14 @@ function selectLocalServers(): Servers {
   return servers;
 }
 
-const syncServiceSuffix =
-  import.meta.env.MODE === 'development' ? '-dev3' : '-prod2';
-
 const syncServiceHostLocal = {
   worker: 'http://localhost:8787',
   ws: 'ws://localhost:8787',
 } as const;
 
 const syncServiceHostRemote = {
-  worker: developmentProxyUrl(
-    `https://sync-service${syncServiceSuffix}.macroverse.workers.dev`
-  ),
-  ws: developmentProxyUrl(
-    `wss://sync-service${syncServiceSuffix}.macroverse.workers.dev`
-  ),
+  worker: developmentProxyUrl(`${backendOrigin}/sync`),
+  ws: developmentProxyUrl(`${wsBackendOrigin}/sync`),
 } as const;
 
 function selectSyncServiceHost():

@@ -15,27 +15,27 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it('maps dev HTTP and WebSocket URLs while preserving production and OAuth hosts', () => {
+it('maps Relintia server HTTP and WebSocket URLs while preserving other hosts', () => {
   vi.stubEnv('VITE_DEV_PROXY', 'true');
   vi.stubGlobal('location', { origin: 'https://coworker:5122' });
-  expect(developmentProxyUrl('https://dev-gateway.macro.com/auth')).toBe(
-    'https://coworker:5122/__macro_dev/gateway/auth'
+  expect(developmentProxyUrl('https://app.relintia.com/auth')).toBe(
+    'https://coworker:5122/__macro_dev/relintia/auth'
   );
   expect(
-    developmentProxyUrl('wss://services-dev.macro.com?token=fixture')
-  ).toBe('wss://coworker:5122/__macro_dev/websocket?token=fixture');
-  expect(
-    developmentProxyUrl('https://sync-service-dev3.macroverse.workers.dev/doc')
-  ).toBe('https://coworker:5122/__macro_dev/sync/doc');
+    developmentProxyUrl('wss://app.relintia.com/websocket?token=fixture')
+  ).toBe('wss://coworker:5122/__macro_dev/relintia/websocket?token=fixture');
+  expect(developmentProxyUrl('https://app.relintia.com/sync/doc')).toBe(
+    'https://coworker:5122/__macro_dev/relintia/sync/doc'
+  );
   for (const url of [
-    'https://gateway.macro.com/auth',
-    'https://fusionauth-dev.macro.com/oauth2/logout',
+    'https://accounts.google.com/o/oauth2/v2/auth',
+    'https://relintia.com/pricing',
   ]) {
     expect(developmentProxyUrl(url)).toBe(url);
   }
   vi.stubEnv('VITE_DEV_PROXY', 'false');
-  expect(developmentProxyUrl('https://dev-gateway.macro.com/auth')).toBe(
-    'https://dev-gateway.macro.com/auth'
+  expect(developmentProxyUrl('https://app.relintia.com/auth')).toBe(
+    'https://app.relintia.com/auth'
   );
 });
 

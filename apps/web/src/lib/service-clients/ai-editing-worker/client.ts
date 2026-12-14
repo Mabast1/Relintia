@@ -1,5 +1,6 @@
 import type { DocumentOp } from '@ai-ops/editor';
 import { MACRO_AGENT_NAME } from '@core/constant/macroAgent';
+import { BRAND } from '@macro-inc/brand';
 import { type Span, Telemetry } from '@macro-inc/observability';
 import { getDocumentPermissionToken } from '@service-storage/client';
 import { createSignal } from 'solid-js';
@@ -16,11 +17,7 @@ const overrideUrl: string | undefined = import.meta.env
 
 const AI_EDITING_WORKER_HOST =
   overrideUrl?.replace(/\/$/, '') ??
-  developmentProxyUrl(
-    import.meta.env.MODE === 'development'
-      ? 'https://ai-editing-worker-dev.macroverse.workers.dev'
-      : 'https://ai-editing-worker.macroverse.workers.dev'
-  );
+  developmentProxyUrl(`${BRAND.backend.origin}/ai-editing`);
 
 /**
  * Model fallback chains per worker role. Mirrors the chains the backend

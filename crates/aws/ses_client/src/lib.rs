@@ -9,19 +9,25 @@ use mockall::automock;
 macro_env_var::maybe_env_vars! {
     struct SmtpHost;
     struct SmtpPort;
+    struct SmtpUsername;
+    struct SmtpPassword;
+    struct SmtpTls;
 }
+
+use send_email_smtp::SmtpConfig;
 
 #[cfg(test)]
 pub use MockSesClient as Ses;
 #[cfg(not(test))]
 pub use SesClient as Ses;
 
-/// How outbound mail is delivered. SES in dev/prod; SMTP to a local Mailpit in
-/// local mode (selected by the `SMTP_HOST` env var).
+/// How outbound mail is delivered. SES in dev/prod; SMTP when the `SMTP_HOST`
+/// env var is set: a local Mailpit, or a real provider for a self-hosted
+/// server (`SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_TLS`).
 #[derive(Clone, Debug)]
 enum Transport {
     Ses(ses::Client),
-    Smtp { host: String, port: u16 },
+    Smtp(SmtpConfig),
 }
 
 #[derive(Clone, Debug)]
@@ -33,18 +39,27 @@ pub struct SesClient {
 
 #[cfg_attr(test, automock)]
 impl SesClient {
-    /// Construct from the environment: route to local SMTP (Mailpit) when
-    /// `SMTP_HOST` is set, otherwise SES. The SES client is still passed in (and
-    /// kept for the SES path) so callers don't branch.
+    /// Construct from the environment: route to SMTP when `SMTP_HOST` is set,
+    /// otherwise SES. The SES client is still passed in (and kept for the SES
+    /// path) so callers don't branch.
+    ///
+    /// # Panics
+    ///
+    /// When the `SMTP_*` values are invalid (see `SmtpConfig::new`), so a
+    /// misconfigured server fails at startup instead of on its first email.
     pub fn from_env(inner: ses::Client, environment: &str) -> Self {
-        let transport = match SmtpHost::new().and_then(|host| host.value().map(str::to_string)) {
-            Some(host) if !host.is_empty() => {
-                let port = SmtpPort::new()
-                    .and_then(|p| p.value().and_then(|p| p.parse().ok()))
-                    .unwrap_or(1025);
-                Transport::Smtp { host, port }
-            }
-            _ => Transport::Ses(inner),
+        let transport = match non_empty(SmtpHost::new().as_ref().and_then(|v| v.value())) {
+            Some(host) => Transport::Smtp(
+                SmtpConfig::new(
+                    host,
+                    non_empty(SmtpPort::new().as_ref().and_then(|v| v.value())).as_deref(),
+                    non_empty(SmtpUsername::new().as_ref().and_then(|v| v.value())),
+                    non_empty(SmtpPassword::new().as_ref().and_then(|v| v.value())),
+                    non_empty(SmtpTls::new().as_ref().and_then(|v| v.value())).as_deref(),
+                )
+                .unwrap_or_else(|error| panic!("invalid SMTP configuration: {error:#}")),
+            ),
+            None => Transport::Ses(inner),
         };
         Self {
             transport,
@@ -101,12 +116,15 @@ impl SesClient {
             Transport::Ses(client) => {
                 send_email::send_email(client, from_email, to_email, subject, content).await
             }
-            Transport::Smtp { host, port } => {
-                send_email_smtp::send_email_smtp(
-                    host, *port, from_email, to_email, subject, content,
-                )
-                .await
+            Transport::Smtp(config) => {
+                send_email_smtp::send_email_smtp(config, from_email, to_email, subject, content)
+                    .await
             }
         }
     }
+}
+
+/// An env value, with an empty one treated as unset.
+fn non_empty(value: Option<&str>) -> Option<String> {
+    value.filter(|value| !value.is_empty()).map(str::to_string)
 }
