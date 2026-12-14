@@ -3,7 +3,8 @@ import type { ReloadReason } from '@app/observability/generated/native-diagnosti
 import { reloadApp } from '@app/observability/reload';
 import { toast } from '@core/component/Toast/Toast';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
-import MacroLogo from '@icon/macro-logo.svg';
+import MacroLogo from '@icon/brand-logo.svg';
+import { BRAND } from '@macro-inc/brand';
 import { invoke } from '@tauri-apps/api/core';
 import { type Accessor, createEffect, createSignal, onCleanup } from 'solid-js';
 import { deviceLooksOffline } from './connectivity';
@@ -70,7 +71,7 @@ const browserPage: ReloadPage = {
     if (!isTouchDevice()) return;
     toast.custom(
       {
-        title: 'A new version of Macro is ready',
+        title: `A new version of ${BRAND.displayName} is ready`,
         icon: MacroLogo,
         color: 'var(--color-accent)',
         dismissLabel: t('common.maybeLater'),

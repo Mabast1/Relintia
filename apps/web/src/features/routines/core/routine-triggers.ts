@@ -1,4 +1,5 @@
 import { formatTimeLabel, getDefaultTimezone } from '@core/util/cron';
+import { BRAND } from '@macro-inc/brand';
 import { SYSTEM_PROPERTY_IDS } from '@property/identifiers';
 import { match } from 'ts-pattern';
 import { z } from 'zod';
@@ -358,8 +359,7 @@ export const routineEvents: {
     value: 'github',
     label: 'Any GitHub event',
     group: 'GitHub',
-    description:
-      'Any event Macro’s GitHub app receives, narrowed by the event names, actions, and payload tests you choose.',
+    description: `Any event ${BRAND.displayName}’s GitHub app receives, narrowed by the event names, actions, and payload tests you choose.`,
     preset: github([]),
   },
 ];

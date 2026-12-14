@@ -16,6 +16,7 @@ import PencilIcon from '@icon/system/regular/pencil-simple.svg';
 import SmileyIcon from '@icon/system/regular/smiley.svg';
 import SparkleIcon from '@icon/system/regular/sparkle.svg';
 import TrashIcon from '@icon/system/regular/trash.svg';
+import { BRAND } from '@macro-inc/brand';
 import { copyFromMenu } from '@ui';
 import {
   type Component,
@@ -94,7 +95,7 @@ function buildActionItems(
     },
     {
       id: 'ask-macro',
-      label: 'Ask Macro',
+      label: `Ask ${BRAND.displayName}`,
       icon: SparkleIcon,
       onClick: actions?.onChat,
     },

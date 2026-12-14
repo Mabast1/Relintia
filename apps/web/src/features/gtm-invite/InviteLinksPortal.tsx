@@ -3,10 +3,11 @@ import { toast } from '@core/component/Toast/Toast';
 import { useEmail, useIsAuthenticated } from '@core/context/user';
 import { idToDisplayName } from '@core/user/util';
 import { fireAndForget } from '@core/util/fireAndForget';
-import LogoIcon from '@icon/macro-logo.svg';
+import LogoIcon from '@icon/brand-logo.svg';
 import CopyIcon from '@icon/system/regular/copy.svg';
 import LinkIcon from '@icon/system/regular/link.svg';
 import XIcon from '@icon/system/regular/x.svg';
+import { BRAND } from '@macro-inc/brand';
 import {
   type GtmInviteLink,
   useCreateGtmInviteLinkMutation,
@@ -74,7 +75,7 @@ export function InviteLinksPortal() {
           <Match when={isAuthenticated() === false}>
             <Gate
               title="Log in to continue"
-              body="This page is for Macro staff."
+              body={`This page is for ${BRAND.displayName} staff.`}
               action={
                 <Button
                   variant="primary"
@@ -92,7 +93,7 @@ export function InviteLinksPortal() {
           </Match>
           <Match when={isAuthenticated() === true && !isStaff()}>
             <Gate
-              title="Macro staff only"
+              title={`${BRAND.displayName} staff only`}
               body="Invite links can only be created from a @macro.com account."
             />
           </Match>

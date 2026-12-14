@@ -1,4 +1,5 @@
 import { fireAndForget } from '@core/util/fireAndForget';
+import { BRAND } from '@macro-inc/brand';
 import { TeamRole } from '@service-auth/generated/schemas/teamRole';
 import { confirmDialog } from '@ui';
 import { Show } from 'solid-js';
@@ -81,7 +82,8 @@ export function TeamInvitePreview(props: { lab: BillingLab }) {
             body={
               <>
                 You've been invited to join{' '}
-                <span class="text-ink">{invite().teamName}</span> on Macro.
+                <span class="text-ink">{invite().teamName}</span> on{' '}
+                {BRAND.displayName}.
               </>
             }
           >

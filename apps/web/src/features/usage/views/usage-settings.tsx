@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { Button, cn } from '@ui';
 import { Skeleton } from '@ui/components/Skeleton';
 import { createSignal, Show } from 'solid-js';
@@ -165,7 +166,7 @@ export function UsageSettingsView(props: { context: UsageContext }) {
                       ? undefined
                       : summary().creditScope === 'team'
                         ? 'Credits are shared by your entire team.'
-                        : 'Buy credits or turn on automatic reload to continue using Macro AI when you reach usage limits'
+                        : `Buy credits or turn on automatic reload to continue using ${BRAND.displayName} AI when you reach usage limits`
                   }
                 >
                   <Show

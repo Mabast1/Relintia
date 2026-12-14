@@ -1,4 +1,5 @@
 import { createUserScopedStorage } from '@core/util/userScopedStorage';
+import { BRAND } from '@macro-inc/brand';
 import { cleanup, fireEvent, render, screen } from '@solidjs/testing-library';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ConnectCalendarsPromotion } from './ConnectCalendarsPromotion';
@@ -165,7 +166,7 @@ describe('ConnectCalendarsPromotion', () => {
     ).toBeTruthy();
     expect(
       screen.getByText(
-        'Reconnect work@example.com to show its events in Macro again.'
+        `Reconnect work@example.com to show its events in ${BRAND.displayName} again.`
       )
     ).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Reconnect calendar' }));

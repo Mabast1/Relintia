@@ -135,7 +135,7 @@ export default {
     agentHint: 'Sesión de agente dedicada',
     routineLabel: 'Rutina',
     routineDescription:
-      'Ejecutar un modelo o agente según una programación o actividad de Macro',
+      'Ejecutar un modelo o agente según una programación o actividad de {{brand}}',
     routineHint: 'Programaciones y activadores de actividad',
     databaseLabel: 'Base de datos',
     databaseDescription: 'Crear base de datos',
@@ -342,7 +342,7 @@ export default {
     projectShortTagline: 'Organizar tareas relacionadas',
     reminderTagline: 'Un recordatorio a la hora que elijas',
     reminderDetails:
-      'Crea un recordatorio para algo que quieras retomar.\nElige una hora y Macro te lo recordará.',
+      'Crea un recordatorio para algo que quieras retomar.\nElige una hora y {{brand}} te lo recordará.',
     reminderExample1: 'Devolver la llamada',
     reminderExample2: 'Revisar el viernes',
     reminderExample3: 'Renovar licencia',
@@ -701,16 +701,16 @@ export default {
     updateAvailable: 'Actualización disponible',
     updateNewVersionTitle: 'Nueva versión disponible',
     updateWebDescription:
-      'Hay una nueva versión de Macro lista. Vuelve a cargar la página para usarla.',
+      'Hay una nueva versión de {{brand}} lista. Vuelve a cargar la página para usarla.',
     updateWebFailedLoadDescription:
-      'Una parte de Macro no se pudo cargar porque hay una nueva versión. Vuelve a cargar la página para usarla.',
+      'Una parte de {{brand}} no se pudo cargar porque hay una nueva versión. Vuelve a cargar la página para usarla.',
     updateReload: 'Volver a cargar',
     updateDesktopReadyTitle: 'Actualización de la app de escritorio lista',
     updateNativeDescription:
-      'Reinicia Macro para instalarla o sigue trabajando y se instalará al salir.',
+      'Reinicia {{brand}} para instalarla o sigue trabajando y se instalará al salir.',
     updateRestartAndUpdate: 'Reiniciar y actualizar',
     updateNativePreparingDescription:
-      'Guardando tu trabajo antes de que Macro se reinicie para instalar la actualización.',
+      'Guardando tu trabajo antes de que {{brand}} se reinicie para instalar la actualización.',
     updatePreparingRestart: 'Preparando el reinicio…',
   },
   notificationsInbox: {
@@ -721,7 +721,7 @@ export default {
     promptNotNow: 'Ahora no',
     blocked: 'Permite las notificaciones y vuelve a intentarlo.',
     blockedMac:
-      'Abre Ajustes del Sistema → Notificaciones → Macro y activa Permitir notificaciones.',
+      'Abre Ajustes del Sistema → Notificaciones → {{brand}} y activa Permitir notificaciones.',
   },
   settingsLanguage: {
     sectionTitle: 'Idioma',
@@ -733,7 +733,7 @@ export default {
     yourLanguage: 'Tu idioma',
     yourLanguageDescription: 'Reemplaza el idioma del equipo solo para ti.',
     yourLanguageNoTeamDescription:
-      'El idioma en que ves Macro. «Automático» usa el idioma de tu navegador.',
+      'El idioma en que ves {{brand}}. «Automático» usa el idioma de tu navegador.',
     useTeamLanguage: 'Usar idioma del equipo ({{language}})',
     automatic: 'Automático ({{language}})',
     teamAutomatic: 'Automático (idioma del navegador de cada persona)',
@@ -935,11 +935,11 @@ export default {
     personal: 'Personal',
   },
   bookingPage: {
-    backToMacro: 'Volver a Macro',
-    brandLabel: 'Macro Reservas',
+    backToMacro: 'Volver a {{brand}}',
+    brandLabel: '{{brand}} Reservas',
     brandProduct: 'Reservas',
     language: 'Idioma',
-    schedulingByMacro: 'Reservas con Macro',
+    schedulingByMacro: 'Reservas con {{brand}}',
     pageLoading: 'Cargando la página de reservas…',
     pageUnavailable: 'Esta página de reservas no está disponible.',
     pageUnreachable: 'No se pudo cargar esta página de reservas.',
@@ -947,7 +947,7 @@ export default {
     findATime: 'Encuentra un momento para hablar',
     chooseMeeting: 'Elige una reunión',
     noEvents: 'No hay eventos reservables en este momento.',
-    macroCall: 'Llamada de Macro',
+    macroCall: 'Llamada de {{brand}}',
     videoMeeting: 'Videollamada',
     meeting: 'Reunión',
     selectedTime: 'Hora seleccionada',
@@ -1103,7 +1103,7 @@ export default {
     copyAvailabilityCopyFailed: 'No se pudo copiar la disponibilidad',
     watchTutorial: 'Ver tutorial',
     watchTutorialDescription:
-      'Ver tutorial: aprende a usar Macro Calendar, {{length}}',
+      'Ver tutorial: aprende a usar {{brand}} Calendar, {{length}}',
     dismissTutorial: 'Descartar',
     upcomingEvents: 'Próximos eventos',
     tomorrow: 'Mañana',
@@ -1137,7 +1137,7 @@ export default {
     settingsMenuConnectAccountDetail: 'Correo y calendario juntos',
     turnOffTitle: 'Desactivar calendario',
     turnOffDescription:
-      '¿Desactivar el calendario de {{email}}? Macro elimina su copia de estos eventos y renuncia al acceso al calendario. Tu calendario en el proveedor no se modifica y el correo se sigue sincronizando, pero para volver a activar el calendario tendrás que conceder acceso de nuevo.',
+      '¿Desactivar el calendario de {{email}}? {{brand}} elimina su copia de estos eventos y renuncia al acceso al calendario. Tu calendario en el proveedor no se modifica y el correo se sigue sincronizando, pero para volver a activar el calendario tendrás que conceder acceso de nuevo.',
     turnOffPending:
       'Desactivando el calendario y eliminando los eventos sincronizados…',
     turnOffConfirm: 'Desactivar',
@@ -1169,11 +1169,11 @@ export default {
     setupConnectAction: 'Conectar calendario',
     setupPermissionTitle: 'Activar el calendario',
     setupPermissionDescription:
-      'Concede acceso al calendario para ver tus eventos en Macro.',
+      'Concede acceso al calendario para ver tus eventos en {{brand}}.',
     setupPermissionAction: 'Conceder acceso',
     setupDisabledTitle: 'El calendario está desactivado',
     setupDisabledDescription:
-      'Vuelve a conceder acceso al calendario para ver tus eventos en Macro.',
+      'Vuelve a conceder acceso al calendario para ver tus eventos en {{brand}}.',
     setupDisabledAction: 'Activar',
     setupReauthTitle: 'Volver a conectar el calendario',
     setupReauthDescription:
@@ -1182,10 +1182,10 @@ export default {
     setupStoppedTitle: 'El calendario dejó de sincronizarse',
     setupStoppedTitleFor: 'El calendario de {{address}} dejó de sincronizarse',
     setupStoppedDescription:
-      'Vuelve a conectarlo para ver sus eventos en Macro de nuevo.',
+      'Vuelve a conectarlo para ver sus eventos en {{brand}} de nuevo.',
     syncingTitle: 'Sincronizando tu calendario…',
     syncingDescription:
-      'Se están importando los eventos. Puede tardar un rato. Mientras tanto, puedes seguir usando Macro con normalidad.',
+      'Se están importando los eventos. Puede tardar un rato. Mientras tanto, puedes seguir usando {{brand}} con normalidad.',
     rangeUnavailable:
       'Los eventos del calendario no están disponibles para este intervalo de fechas.',
     team: 'Equipo',
@@ -1271,7 +1271,7 @@ export default {
     sharingSaveFailed: 'No se pudo actualizar el uso compartido del calendario',
     teamSharing: 'Uso compartido con el equipo',
     teamSharingDescription:
-      'Lo que tus compañeros de equipo pueden ver en Macro. El uso compartido en Google Calendar o Outlook no cambia.',
+      'Lo que tus compañeros de equipo pueden ver en {{brand}}. El uso compartido en Google Calendar o Outlook no cambia.',
     settingsPageDescription:
       'Gestiona tus cuentas conectadas, la visibilidad y los colores de los calendarios, y cuáles cuentan como tiempo ocupado.',
     settingsLoadingConnections: 'Cargando las conexiones de calendario…',
@@ -1279,11 +1279,11 @@ export default {
       'No se pudo conectar tu calendario. Inténtalo de nuevo.',
     connectedCalendars: 'Calendarios conectados',
     connectedCalendarsDescription:
-      'Conecta tus cuentas, elige qué calendarios aparecen en Macro y cuáles cuentan como tiempo ocupado.',
+      'Conecta tus cuentas, elige qué calendarios aparecen en {{brand}} y cuáles cuentan como tiempo ocupado.',
     calendarAccounts: 'Cuentas de calendario',
     calendarAccountsDescription:
       'Reúne tus calendarios del trabajo y personales.',
-    calendarAccountsGrantAccess: 'Concede a Macro acceso a {{email}}.',
+    calendarAccountsGrantAccess: 'Concede a {{brand}} acceso a {{email}}.',
     connectingAccount: 'Conectando…',
     connectAccountButton: 'Conectar cuenta',
     connectAccountAction: 'Conectar',
@@ -1291,7 +1291,8 @@ export default {
     accountDefaultColor: 'Color predeterminado de {{email}}',
     connectAccountCalendar: 'Conectar calendario',
     disconnectAccount: 'Desconectar',
-    accountNeedsAccess: 'Conéctalo para dar a Macro acceso a este calendario.',
+    accountNeedsAccess:
+      'Conéctalo para dar a {{brand}} acceso a este calendario.',
     accountCalendarsAfterSync:
       'Tus calendarios aparecerán aquí cuando se sincronicen.',
     primaryCalendar: 'Principal',
@@ -1592,7 +1593,7 @@ export default {
       'Outlook no puede quitar Teams de un evento existente. Para quitarlo, reemplaza el evento: los invitados recibirán una nueva invitación con tus cambios y tendrán que responder de nuevo.',
     undoConferenceRemoval: 'Deshacer',
     providerDeclinesWarning:
-      'Macro comprueba los conflictos en segundo plano mientras este calendario esté conectado. Cambiar este evento no deshace las respuestas ya enviadas.',
+      '{{brand}} comprueba los conflictos en segundo plano mientras este calendario esté conectado. Cambiar este evento no deshace las respuestas ya enviadas.',
     declineReply: 'Respuesta de rechazo automático: «{{message}}»',
     discardTitle: 'Tienes cambios sin guardar',
     discardBody: 'Si cierras este evento, se descartarán tus cambios.',
@@ -1607,7 +1608,7 @@ export default {
     composerTimeZone: 'Zona horaria',
     composerUntitledTask: 'Tarea sin título',
     composerAvailability: 'Disponibilidad',
-    macroCall: 'Llamada de Macro',
+    macroCall: 'Llamada de {{brand}}',
     enterStartDate: 'Introduce una fecha de inicio.',
     enterEndDate: 'Introduce una fecha de fin.',
     enterValidStartDate: 'Introduce una fecha de inicio válida.',
@@ -1628,7 +1629,7 @@ export default {
       'Tu calendario te mostrará como ausente durante este tiempo; las invitaciones en conflicto no se modifican.',
     guestEditsRestricted: 'Solo el organizador puede cambiar este evento.',
     macroCallNeedsDuration:
-      'Dale una duración a este evento antes de añadir una llamada de Macro.',
+      'Dale una duración a este evento antes de añadir una llamada de {{brand}}.',
     callDetailsNotUpdated:
       'Evento guardado, pero no se pudieron actualizar los detalles de la llamada',
     callLinkNotAdded:
@@ -1824,7 +1825,7 @@ export default {
     detailsOutOfOffice: 'Fuera de la oficina',
     detailsSnapshot:
       'Tu copia de un evento compartido. No se actualiza cuando el organizador cambia el evento.',
-    joinMacroCall: 'Unirse a la llamada de Macro',
+    joinMacroCall: 'Unirse a la llamada de {{brand}}',
     joinGoogleMeet: 'Unirse a Google Meet',
     joinMicrosoftTeams: 'Unirse a Microsoft Teams',
     joinMeeting: 'Unirse a la reunión',
@@ -1951,7 +1952,7 @@ export default {
     outlookInvitationGone: 'Esta invitación ya no está disponible en Outlook.',
     loadingOutlookLink: 'Cargando enlace de Outlook…',
     sharedEventDetails: 'Detalles del evento compartido',
-    sharedReadOnly: 'Compartido en Macro · Solo lectura',
+    sharedReadOnly: 'Compartido en {{brand}} · Solo lectura',
     teamBusy: 'Cuenta como tiempo ocupado de este compañero de equipo.',
     teamNotBusy:
       'De un calendario al que este compañero de equipo tiene acceso. No cuenta como su tiempo ocupado.',
@@ -2040,12 +2041,12 @@ export default {
   calendarPrompt: {
     enableTitle: 'Activar el calendario',
     enableContent:
-      'Macro ya puede sincronizar tu calendario. Concede acceso al calendario de {{email}} para activarlo.',
+      '{{brand}} ya puede sincronizar tu calendario. Concede acceso al calendario de {{email}} para activarlo.',
     enableAction: 'Conceder acceso',
     notNow: 'Ahora no',
     stoppedTitle: 'El calendario dejó de sincronizarse',
     stoppedContent:
-      'Vuelve a conectar {{email}} para ver sus eventos en Macro de nuevo.',
+      'Vuelve a conectar {{email}} para ver sus eventos en {{brand}} de nuevo.',
     stoppedAction: 'Volver a conectar',
     timeZoneTitle: '¿Actualizar tu zona horaria?',
     timeZoneContent:

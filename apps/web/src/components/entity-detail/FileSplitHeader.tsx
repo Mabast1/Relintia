@@ -33,6 +33,7 @@ import type { FileDownloadController } from '@core/util/createFileDownload';
 import { fireAndForget } from '@core/util/fireAndForget';
 import IconShared from '@icon/share.svg';
 import Download from '@icon/system/regular/download.svg';
+import { BRAND } from '@macro-inc/brand';
 import { useItemRawName } from '@queries/preview';
 import type { AccessLevel } from '@service-storage/generated/schemas/accessLevel';
 import type { DocumentMetadata } from '@service-storage/generated/schemas/documentMetadata';
@@ -104,7 +105,7 @@ export function FileSplitHeader(props: {
 
   const tools: BlockTool[] = [
     {
-      label: 'Ask Macro',
+      label: `Ask ${BRAND.displayName}`,
       icon: ChatWithAgentIcon,
       action: () => fireAndForget(openChatWithAgent(chatEntity()), 'file'),
     },

@@ -1,5 +1,6 @@
 import { IS_MAC } from '@core/constant/isMac';
 import { desktopTabsSupported, isDesktopPlatform } from '@core/util/platform';
+import { BRAND } from '@macro-inc/brand';
 import { cn, Hotkey } from '@ui';
 import { createMemo, createSignal, For, Index, type JSX, Show } from 'solid-js';
 import { SettingsPage, SettingsSection, SettingsSurface } from './primitives';
@@ -1246,7 +1247,7 @@ export function Shortcuts() {
   return (
     <SettingsPage
       title="Keyboard shortcuts"
-      description="Quick ways to navigate, search, and work in Macro."
+      description={`Quick ways to navigate, search, and work in ${BRAND.displayName}.`}
     >
       <SettingsSurface class="px-5 py-4">
         <details>

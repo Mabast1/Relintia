@@ -1,4 +1,5 @@
 import { ScrollIndicators } from '@core/component/VerticalScrollIndicators';
+import { BRAND } from '@macro-inc/brand';
 import type { NotionImportReport } from '@queries/import';
 import { cn } from '@ui/utils/classname';
 import { createMemo, createSignal, For, type JSX, Show } from 'solid-js';
@@ -313,7 +314,8 @@ export function ImportReportDetails(props: {
               </For>
             </ul>
             <p>
-              For these references, Macro used the first tab returned by Notion.
+              For these references, {BRAND.displayName} used the first tab
+              returned by Notion.
             </p>
             <SampleHint
               shown={props.details.tabChoices.length}

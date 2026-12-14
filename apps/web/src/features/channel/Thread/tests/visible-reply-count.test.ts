@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { senderFromStorageId } from '@queries/messages/message-sender';
 import { describe, expect, it } from 'vitest';
 import type { GroupableMessage } from '../../Channel/message-grouping-meta';
@@ -84,7 +85,7 @@ describe('collapsed reply groups', () => {
       reply.sender = {
         type: 'bot',
         id: 'macro',
-        name: 'Macro',
+        name: BRAND.displayName,
         triggered_by: triggers[index],
       };
     });

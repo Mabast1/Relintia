@@ -21,6 +21,7 @@ import {
 import { blockHandleSignal } from '@core/signal/load';
 import { useBlockDocumentName } from '@core/util/currentBlockDocumentName';
 import { fireAndForget } from '@core/util/fireAndForget';
+import { BRAND } from '@macro-inc/brand';
 import { cognitionApiServiceClient } from '@service-cognition/client';
 import { Button } from '@ui';
 import { createEffect, createSignal, Show, Suspense } from 'solid-js';
@@ -175,7 +176,9 @@ function ChatInner(props: { data: ChatData }) {
             class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-edge-muted bg-surface px-4 py-3 text-sm text-ink-muted"
           >
             <div class="min-w-0">
-              <p class="font-medium text-ink">Macro Chats are now Agents.</p>
+              <p class="font-medium text-ink">
+                {BRAND.displayName} Chats are now Agents.
+              </p>
               <p>
                 This chat is read-only. Continue it in Agents to keep going.
               </p>

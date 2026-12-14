@@ -3,6 +3,7 @@ import {
   MACRO_CODER_NAME,
   MACRO_CODER_PRINCIPAL_ID,
 } from '@core/constant/macroCoder';
+import { BRAND } from '@macro-inc/brand';
 import type { MessageContext } from '@queries/preview/types';
 import { describe, expect, it } from 'vitest';
 import {
@@ -113,7 +114,7 @@ describe('resolvePreviewAuthor', () => {
       resolvePreviewAuthor({ owner: MACRO_AGENT_PRINCIPAL_ID }, resolveUser)
     ).toEqual({
       kind: 'text',
-      text: 'Macro',
+      text: BRAND.displayName,
     });
   });
 

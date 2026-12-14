@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { ToggleSwitch } from '@ui';
 import { createSignal, For, Show } from 'solid-js';
 import type {
@@ -114,7 +115,8 @@ export function RoutineGithubSettings(props: {
               when={options().length}
               fallback={
                 <p class="p-2 text-xs text-ink-muted">
-                  Install Macro’s GitHub app to watch a repository.
+                  Install {BRAND.displayName}’s GitHub app to watch a
+                  repository.
                 </p>
               }
             >
@@ -141,8 +143,8 @@ export function RoutineGithubSettings(props: {
       />
       <Show when={props.selector.includeBots}>
         <p class="text-xs text-ink-muted">
-          Includes Macro’s own app: make sure what this routine does on GitHub
-          doesn’t trigger it again.
+          Includes {BRAND.displayName}’s own app: make sure what this routine
+          does on GitHub doesn’t trigger it again.
         </p>
       </Show>
     </div>

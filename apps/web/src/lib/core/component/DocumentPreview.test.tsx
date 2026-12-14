@@ -66,6 +66,7 @@ vi.mock('@app/features/calendar-view/components/SharedEventActions', () => ({
   ),
 }));
 
+import { BRAND } from '@macro-inc/brand';
 import { DocumentPreviewContent, PopupPreview } from './DocumentPreview';
 import { DocumentPreviewSheet } from './DocumentPreviewSheet';
 
@@ -234,11 +235,11 @@ describe('calendar mention preview card', () => {
   });
 });
 
-describe('calendar mention card for a Macro call', () => {
+describe(`calendar mention card for a ${BRAND.displayName} call`, () => {
   const callUrl = 'https://macro.com/app/meet/join/abcdefghijklmnop';
   const call = {
     location: callUrl,
-    description: `<p>Agenda</p><p>Join Macro call: <a href="${callUrl}">${callUrl}</a></p>`,
+    description: `<p>Agenda</p><p>Join ${BRAND.displayName} call: <a href="${callUrl}">${callUrl}</a></p>`,
   };
 
   it('joins from one row instead of printing the link', () => {
@@ -248,7 +249,9 @@ describe('calendar mention card for a Macro call', () => {
     expect(view.container.textContent).not.toContain('/meet/join/');
     expect(view.container.textContent).toContain('Agenda');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Join Macro call' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: `Join ${BRAND.displayName} call` })
+    );
     expect(mocks.openExternalUrl).toHaveBeenCalledWith(callUrl);
   });
 
@@ -258,7 +261,7 @@ describe('calendar mention card for a Macro call', () => {
 
     expect(view.container.textContent).toContain('Room 2');
     expect(
-      screen.getByRole('button', { name: 'Join Macro call' })
+      screen.getByRole('button', { name: `Join ${BRAND.displayName} call` })
     ).toBeTruthy();
   });
 
@@ -271,7 +274,7 @@ describe('calendar mention card for a Macro call', () => {
     expect(view.container.textContent).not.toContain('/meet/join/');
     expect(view.container.textContent).toContain('Agenda');
     expect(
-      screen.queryByRole('button', { name: 'Join Macro call' })
+      screen.queryByRole('button', { name: `Join ${BRAND.displayName} call` })
     ).toBeNull();
   });
 
@@ -282,7 +285,7 @@ describe('calendar mention card for a Macro call', () => {
 
     expect(view.container.textContent).toContain(meetUrl);
     expect(
-      screen.queryByRole('button', { name: 'Join Macro call' })
+      screen.queryByRole('button', { name: `Join ${BRAND.displayName} call` })
     ).toBeNull();
   });
 
@@ -304,7 +307,9 @@ describe('calendar mention card for a Macro call', () => {
     ));
 
     fireEvent.click(
-      await screen.findByRole('button', { name: 'Join Macro call' })
+      await screen.findByRole('button', {
+        name: `Join ${BRAND.displayName} call`,
+      })
     );
 
     expect(mocks.openExternalUrl).toHaveBeenCalledWith(callUrl);

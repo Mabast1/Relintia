@@ -1,6 +1,7 @@
 import { defineDoc } from '@app/features/ui-gallery/types';
 import FileText from '@icon/system/regular/file-text.svg';
 import Terminal from '@icon/system/regular/terminal.svg';
+import { BRAND } from '@macro-inc/brand';
 import { createSignal, For, Show } from 'solid-js';
 import { Button } from './Button';
 import { Card } from './Card';
@@ -97,7 +98,9 @@ function SetupDemo() {
           </Card.Icon>
           <Item.Content>
             <Card.Title>Connect your editor</Card.Title>
-            <Card.Description>Add Macro as a context source.</Card.Description>
+            <Card.Description>
+              Add {BRAND.displayName} as a context source.
+            </Card.Description>
             <Card.Metadata>Setup guide · Example configuration</Card.Metadata>
           </Item.Content>
         </Item>

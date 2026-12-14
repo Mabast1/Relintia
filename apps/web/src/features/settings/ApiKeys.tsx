@@ -6,6 +6,7 @@ import KeyIcon from '@icon/system/regular/key.svg';
 import PlusIcon from '@icon/system/regular/plus.svg';
 import TrashIcon from '@icon/system/regular/trash.svg';
 import XIcon from '@icon/system/regular/x.svg';
+import { BRAND } from '@macro-inc/brand';
 import {
   MAX_USER_API_KEYS,
   normalizeUserApiKeyName,
@@ -98,8 +99,8 @@ export function ApiKeys() {
                       Create your first API key
                     </div>
                     <div class="mt-1 max-w-80 text-xs text-ink-muted">
-                      Use a key to call Macro on your behalf. The full secret is
-                      shown only at creation.
+                      Use a key to call {BRAND.displayName} on your behalf. The
+                      full secret is shown only at creation.
                     </div>
                     <Button
                       class="mt-4"

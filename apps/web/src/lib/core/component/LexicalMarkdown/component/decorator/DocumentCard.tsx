@@ -27,6 +27,7 @@ import GitBranchIcon from '@icon/system/regular/git-branch.svg';
 import LinkIcon from '@icon/system/regular/link.svg';
 import Sparkle from '@icon/system/regular/sparkle.svg';
 import TrashSimple from '@icon/system/regular/trash-simple.svg';
+import { BRAND } from '@macro-inc/brand';
 import {
   $convertCardToMention,
   $getId,
@@ -678,7 +679,7 @@ function DocumentCardInner(props: DocumentCardDecoratorProps) {
                 <Show when={canOpenInChat()}>
                   <Dropdown.Item onSelect={handleOpenInChat}>
                     <Sparkle class="size-4 shrink-0" />
-                    <span class="flex-1 truncate">Ask Macro</span>
+                    <span class="flex-1 truncate">Ask {BRAND.displayName}</span>
                   </Dropdown.Item>
                 </Show>
                 <Dropdown.CopyItem

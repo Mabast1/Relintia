@@ -1,4 +1,5 @@
 import { ThrownResultError } from '@core/util/result';
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import { decodeAddRefusal } from '../queries/decode';
 import { addFailureMessage } from './add';
@@ -34,7 +35,9 @@ describe('adoption refusals', () => {
           new ThrownResultError([{ code: 'NETWORK_ERROR', message: 'x' }])
         )
       )
-    ).toBe("Couldn't reach Macro. Check your connection and try again.");
+    ).toBe(
+      `Couldn't reach ${BRAND.displayName}. Check your connection and try again.`
+    );
     expect(decodeAddRefusal(new TypeError('offline'))).toEqual({
       reason: 'unreachable',
     });

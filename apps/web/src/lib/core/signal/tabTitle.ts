@@ -1,4 +1,5 @@
 import { DEV_MODE_ENV, LOCAL_ONLY } from '@core/constant/featureFlags';
+import { BRAND } from '@macro-inc/brand';
 import { createSignal } from 'solid-js';
 
 export const tabTitleSignal = createSignal<string | undefined>();
@@ -15,6 +16,6 @@ function getEnvPrefix(): string {
 const ENV_PREFIX = getEnvPrefix();
 
 export function formatTabTitle(title: string | undefined) {
-  if (title) return `${ENV_PREFIX}Macro - ${title}`;
-  return `${ENV_PREFIX}Macro`;
+  if (title) return `${ENV_PREFIX}${BRAND.displayName} - ${title}`;
+  return `${ENV_PREFIX}${BRAND.displayName}`;
 }

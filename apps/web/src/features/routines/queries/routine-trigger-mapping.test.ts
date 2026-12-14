@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import {
   PROPERTY_OPTION_IDS,
   SYSTEM_PROPERTY_IDS,
@@ -32,7 +33,7 @@ describe('routine trigger mapping', () => {
     }
   );
 
-  it('round trips multiple schedules with different time zones and Macro events', () => {
+  it(`round trips multiple schedules with different time zones and ${BRAND.displayName} events`, () => {
     const configuration = {
       type: 'multiple' as const,
       triggers: [
@@ -223,7 +224,7 @@ describe('trigger conditions', () => {
 });
 
 describe('completed routine classification', () => {
-  it('recognizes exhausted multiple and custom schedules, but not Macro events', async () => {
+  it(`recognizes exhausted multiple and custom schedules, but not ${BRAND.displayName} events`, async () => {
     const { hasOnlyScheduledTriggers } = await import(
       '../core/routine-triggers'
     );

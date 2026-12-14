@@ -1,4 +1,5 @@
 import { fireAndForget } from '@core/util/fireAndForget';
+import { BRAND } from '@macro-inc/brand';
 import { createAwareness } from '@macro-inc/collaboration/collab/awareness';
 import type { Chatter } from '@macro-inc/collaboration/collab/chatter';
 import { createSyncEngine } from '@macro-inc/collaboration/collab/engine';
@@ -191,7 +192,7 @@ export function createSpreadsheetSession(
     const version = manager.doc.getMap('spreadsheetMeta').get('formatVersion');
     if (version !== undefined && version !== SPREADSHEET_FORMAT_VERSION) {
       setError(
-        'This spreadsheet uses a newer format. Update Macro to open it.'
+        `This spreadsheet uses a newer format. Update ${BRAND.displayName} to open it.`
       );
       return;
     }

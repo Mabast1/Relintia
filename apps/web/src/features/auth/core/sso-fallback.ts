@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { match } from 'ts-pattern';
 
 /**
@@ -11,7 +12,7 @@ export function ssoFallbackNotice(error: string | undefined) {
     .with(
       'admin_consent_required',
       () =>
-        'Your organization needs an admin to approve Macro. Continue with your email instead.'
+        `Your organization needs an admin to approve ${BRAND.displayName}. Continue with your email instead.`
     )
     .with(
       'cancelled',

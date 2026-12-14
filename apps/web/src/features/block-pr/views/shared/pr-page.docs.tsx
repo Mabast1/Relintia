@@ -3,6 +3,7 @@ import { defineDoc } from '@app/features/ui-gallery/types';
 import { t } from '@app/lib/i18n';
 import { sheetActionClasses } from '@components/app/mobile/SheetFooter';
 import { fireAndForget } from '@core/util/fireAndForget';
+import { BRAND } from '@macro-inc/brand';
 import { Button, Tabs } from '@ui';
 import { createSignal, For } from 'solid-js';
 import { usePrPage } from '../../context/pr-page-context';
@@ -573,9 +574,12 @@ function TitleDrawerDemo() {
                       )}
                     </For>
                   </section>
-                  <section aria-label="Ask Macro" class="flex flex-col gap-2">
+                  <section
+                    aria-label={`Ask ${BRAND.displayName}`}
+                    class="flex flex-col gap-2"
+                  >
                     <Button size="lg" class={sheetActionClasses()} fullWidth>
-                      Ask Macro
+                      Ask {BRAND.displayName}
                     </Button>
                   </section>
                 </div>
@@ -944,7 +948,7 @@ export default defineDoc({
     },
     {
       id: 'title-drawer-groups',
-      title: 'Title drawer: lifecycle and Ask Macro in separate inert groups',
+      title: `Title drawer: lifecycle and Ask ${BRAND.displayName} in separate inert groups`,
       render: TitleDrawerDemo,
       fill: true,
     },

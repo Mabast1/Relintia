@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { createRoot } from 'solid-js';
 import { describe, expect, it, onTestFinished } from 'vitest';
 import { createComposerWhen } from '../../primitives/create-composer-when';
@@ -51,7 +52,7 @@ describe('eventDateValidationError', () => {
 });
 
 describe('new event conferencing', () => {
-  it('starts new events without selecting a call even when Macro calls are available', () => {
+  it(`starts new events without selecting a call even when ${BRAND.displayName} calls are available`, () => {
     expect(defaultEditorInitialValues(NOW, true).conference).toBe('none');
     expect(
       calendarSelectionToEditorInitialValues(

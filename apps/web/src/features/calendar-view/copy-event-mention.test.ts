@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   type CalendarEvent,
@@ -51,7 +52,7 @@ describe('copyCalendarEventMentionTarget', () => {
   it('writes a mention span an editor can import', async () => {
     await copyCalendarEventMentionTarget({
       eventId: 'event-1',
-      title: 'Smart Macro Discussion',
+      title: `Smart ${BRAND.displayName} Discussion`,
     });
 
     const html = written()?.['text/html'];

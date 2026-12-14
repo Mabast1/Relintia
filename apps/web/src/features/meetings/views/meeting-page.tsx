@@ -5,6 +5,7 @@ import { isMobile } from '@core/mobile/isMobile';
 import { fireAndForget } from '@core/util/fireAndForget';
 import ArrowLeft from '@icon/system/regular/arrow-left.svg';
 import Phone from '@icon/system/regular/phone-call.svg';
+import { BRAND } from '@macro-inc/brand';
 import { Telemetry } from '@macro-inc/observability';
 import { Button, Input } from '@ui';
 import {
@@ -247,7 +248,7 @@ export function MeetingPage(props: {
                   class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-muted hover:bg-hover focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   <ArrowLeft class="size-4" />
-                  Back to Macro
+                  Back to {BRAND.displayName}
                 </a>
               </Show>
             }
@@ -258,7 +259,7 @@ export function MeetingPage(props: {
               class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-muted hover:bg-hover focus-visible:outline-2 focus-visible:outline-accent"
             >
               <ArrowLeft class="size-4" />
-              Back to Macro
+              Back to {BRAND.displayName}
             </button>
           </Show>
           <Show
@@ -267,7 +268,9 @@ export function MeetingPage(props: {
               <div class="flex items-center gap-3">
                 <Phone class="size-6 text-accent" />
                 <div>
-                  <p class="text-xs font-medium text-ink-muted">Macro Calls</p>
+                  <p class="text-xs font-medium text-ink-muted">
+                    {BRAND.displayName} Calls
+                  </p>
                   <h1 class="text-lg font-semibold">
                     {ready()?.title || 'Call'}
                   </h1>
@@ -321,7 +324,7 @@ export function MeetingPage(props: {
           <div class="m-auto max-w-md text-center">
             <h2 class="text-2xl font-semibold">{ready()?.title || 'Call'}</h2>
             <p class="mt-3 text-ink-muted">
-              This call is for Macro members. Sign in to join.
+              This call is for {BRAND.displayName} members. Sign in to join.
             </p>
             <Button
               variant="ghost"
@@ -448,8 +451,8 @@ export function MeetingPage(props: {
                         : 'Join call'}
                 </Button>
                 <p class="text-xs text-ink-muted">
-                  Calls are recorded and transcribed for the organizer and Macro
-                  participants.
+                  Calls are recorded and transcribed for the organizer and{' '}
+                  {BRAND.displayName} participants.
                 </p>
               </form>
             </div>

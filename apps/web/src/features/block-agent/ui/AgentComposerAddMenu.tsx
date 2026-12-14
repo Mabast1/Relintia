@@ -12,6 +12,7 @@ import { lazy } from '@core/util/lazy';
 import LightningIcon from '@icon/system/regular/lightning.svg';
 import PlugsIcon from '@icon/system/regular/plugs.svg';
 import PlusIcon from '@icon/system/regular/plus.svg';
+import { BRAND } from '@macro-inc/brand';
 import BooksIcon from '@phosphor/books.svg';
 import { Button, Dialog } from '@ui';
 import { Skeleton } from '@ui/components/Skeleton';
@@ -186,7 +187,7 @@ export function AgentComposerAddMenu(props: {
         {
           id: 'connect',
           label: 'Add connections',
-          description: 'Connect more apps to Macro',
+          description: `Connect more apps to ${BRAND.displayName}`,
           icon: <PlusIcon />,
           onSelect: () => openTarget({ kind: 'overview' }),
         },

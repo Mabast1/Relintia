@@ -3,6 +3,7 @@ import type {
   SettingsTabGroup,
   SettingsTabItem,
 } from '@core/constant/settingsTabsConfig';
+import { BRAND } from '@macro-inc/brand';
 import {
   AGENT_PINGS_EVENT_TYPE,
   NOTIFICATION_EVENT_GROUPS,
@@ -404,7 +405,7 @@ const SETTINGS: Setting[] = [
   },
   {
     tab: 'Agent',
-    title: 'Connect to the Macro MCP server',
+    title: `Connect to the ${BRAND.displayName} MCP server`,
     keywords: 'claude chatgpt external client url setup',
   },
   {

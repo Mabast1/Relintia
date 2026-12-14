@@ -1,5 +1,6 @@
 import { useAiDataConsent } from '@core/context/user';
 import CloseIcon from '@icon/system/regular/x.svg';
+import { BRAND } from '@macro-inc/brand';
 import { invalidateUserInfo } from '@queries/auth/user-info';
 import { authServiceClient } from '@service-auth/client';
 import { Button, Dialog, Surface } from '@ui';
@@ -57,8 +58,8 @@ export function useAiDataConsentGate() {
             <div class="p-3">
               <p class="text-ink-muted text-sm">
                 AI Chat sends your messages to Anthropic for processing and may
-                access your files in Macro to provide relevant responses. Your
-                data is not retained or used for training.
+                access your files in {BRAND.displayName} to provide relevant
+                responses. Your data is not retained or used for training.
               </p>
               <div class="flex justify-end mt-4 gap-2">
                 <Button variant="ghost" onClick={denyConsent}>

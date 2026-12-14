@@ -28,6 +28,7 @@ import TrashIcon from '@icon/system/regular/trash.svg';
 import IconUpload from '@icon/system/regular/upload-simple.svg?component-solid';
 import WarningIcon from '@icon/system/regular/warning.svg';
 import WarningCircleIcon from '@icon/system/regular/warning-circle.svg';
+import { BRAND } from '@macro-inc/brand';
 import { useAiBillingSummaryQuery } from '@queries/auth';
 import {
   invalidateOwnUserName,
@@ -453,7 +454,7 @@ export function Account() {
       <SettingsCard>
         <SettingsRow
           label="Log out"
-          description="Sign out of Macro on this device."
+          description={`Sign out of ${BRAND.displayName} on this device.`}
         >
           <Button variant="secondary" size="sm" onClick={() => logout()}>
             <SignOutIcon class="size-4" />
@@ -552,7 +553,7 @@ export function Account() {
                   onInput={(event) =>
                     setDeleteFeedback(event.currentTarget.value)
                   }
-                  placeholder="Your feedback helps us improve Macro"
+                  placeholder={`Your feedback helps us improve ${BRAND.displayName}`}
                 />
                 <span class="text-ink-extra-muted text-xs">
                   Please don't include sensitive information.

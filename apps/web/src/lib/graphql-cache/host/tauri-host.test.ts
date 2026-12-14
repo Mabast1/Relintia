@@ -23,6 +23,7 @@ vi.mock('@tauri-apps/api/event', () => ({
   emit: emitMock,
 }));
 
+import { BRAND } from '@macro-inc/brand';
 import {
   type EntityFilterCacheArgs,
   type EntityFilterCacheResult,
@@ -736,7 +737,7 @@ describe('createTauriCacheHost', () => {
     ).rejects.toBeInstanceOf(NativeCacheUpgradeRequiredError);
     expect(onInitializationError).toHaveBeenCalledWith(
       expect.objectContaining({
-        message: expect.stringContaining('Update Macro'),
+        message: expect.stringContaining(`Update ${BRAND.displayName}`),
       })
     );
     expect(invokeMock.mock.calls.map(([command]) => command)).toEqual([

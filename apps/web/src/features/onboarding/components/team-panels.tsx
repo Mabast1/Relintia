@@ -1,5 +1,6 @@
 import CheckIcon from '@icon/system/regular/check.svg';
 import LinkIcon from '@icon/system/regular/link.svg';
+import { BRAND } from '@macro-inc/brand';
 import { Button } from '@ui';
 import { Skeleton } from '@ui/components/Skeleton';
 import { For, Show } from 'solid-js';
@@ -31,8 +32,8 @@ export function OnTeamPanel(props: {
           when={(props.invited ?? 0) > 0}
           fallback={
             <p class="max-w-xs text-xs text-ink-muted leading-snug">
-              Your team is set up — everything your teammates bring into Macro
-              is shared with you.
+              Your team is set up — everything your teammates bring into{' '}
+              {BRAND.displayName} is shared with you.
             </p>
           }
         >

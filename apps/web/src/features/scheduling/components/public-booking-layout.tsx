@@ -1,4 +1,5 @@
 import { t } from '@app/lib/i18n';
+import { BRAND } from '@macro-inc/brand';
 import { cn } from '@ui';
 import { type JSX, type ParentProps, Show } from 'solid-js';
 
@@ -56,7 +57,7 @@ export function PublicBookingBrand(props: { target?: '_blank' }) {
       rel={props.target ? 'noopener noreferrer' : undefined}
       class="inline-flex items-center gap-2 text-sm font-semibold tracking-tight"
     >
-      Macro{' '}
+      {BRAND.displayName}{' '}
       <span class="font-normal text-ink-muted">
         / {t('bookingPage.brandProduct')}
       </span>

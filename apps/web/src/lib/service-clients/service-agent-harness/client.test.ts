@@ -1,5 +1,6 @@
 import { fetchWithToken } from '@core/util/fetchWithToken';
 import { ThrownResultError } from '@core/util/result';
+import { BRAND } from '@macro-inc/brand';
 import { providerCredentialRejectedMessage } from '@queries/agents/probe-errors';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -30,7 +31,7 @@ describe('session request errors', () => {
     const error = await errorHandler()(
       new Response('repository is not available to this user', { status: 403 })
     );
-    expect(error.message).toContain('Connect GitHub to Macro');
+    expect(error.message).toContain(`Connect GitHub to ${BRAND.displayName}`);
   });
 
   it('preserves the service reason when a control request is rejected', async () => {

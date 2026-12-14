@@ -1,4 +1,5 @@
 import { optimisticContextOf } from '@graphql-cache/exchange/optimistic';
+import { BRAND } from '@macro-inc/brand';
 import {
   type SaveEmailDraftMutation,
   SoupDocument,
@@ -520,7 +521,7 @@ it.each([
   { folder: 'junk', mixed: true },
   { folder: 'trash', mixed: true },
 ])(
-  'editing a synced Macro draft in $folder preserves All Mail eligibility (mixed=$mixed)',
+  `editing a synced ${BRAND.displayName} draft in $folder preserves All Mail eligibility (mixed=$mixed)`,
   async ({ folder, mixed }) => {
     const { draft, thread } = await standalone();
     const state = thread.mailDraftState!;

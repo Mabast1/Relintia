@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import type { ChatMessage } from './chat';
 import { chatMessageData } from './message-data';
@@ -17,7 +18,7 @@ const message: ChatMessage = {
 };
 
 describe('chat message senders', () => {
-  it('shows a Macro user as themselves, whatever WhatsApp called them', () => {
+  it(`shows a ${BRAND.displayName} user as themselves, whatever WhatsApp called them`, () => {
     const row = chatMessageData(message, (body) => body);
 
     expect(row.sender_id).toBe('macro|owner@example.test');
@@ -51,7 +52,7 @@ describe('chat message senders', () => {
 });
 
 describe('chat message reactions', () => {
-  it('names each reactor: Macro users as themselves, anyone else by name', () => {
+  it(`names each reactor: ${BRAND.displayName} users as themselves, anyone else by name`, () => {
     const row = chatMessageData(
       {
         ...message,

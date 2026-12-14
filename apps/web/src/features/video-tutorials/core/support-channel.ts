@@ -1,3 +1,5 @@
+import { BRAND } from '@macro-inc/brand';
+
 /**
  * Every person who signs up gets a private support channel with the Macro
  * team, owned by them and named `Macro Support x <email local part>`
@@ -7,7 +9,7 @@
  * none; for them the link opens the most recently active one, so the team
  * sees what customers see and lands where support is happening.
  */
-const SUPPORT_CHANNEL_NAME_PREFIX = 'Macro Support x ';
+const SUPPORT_CHANNEL_NAME_PREFIX = `${BRAND.displayName} Support x `;
 
 type ChannelSummary = {
   id: string;

@@ -7,6 +7,7 @@ import { buildSimpleEntityUrl } from '@core/util/url';
 import { useCopyLink } from '@core/util/useCopyLink';
 import CopyIcon from '@icon/system/regular/copy.svg';
 import { Dialog } from '@kobalte/core/dialog';
+import { BRAND } from '@macro-inc/brand';
 import { CopyButton, Panel } from '@ui';
 import { type Accessor, createSignal, Show } from 'solid-js';
 
@@ -113,8 +114,8 @@ function PrShareModal(props: PrShareModalProps) {
                 <Panel.Body>
                   <div class="flex items-center justify-between p-4 text-sm">
                     <span class="text-ink-muted">
-                      Anyone with access to the PR on GitHub can view it in
-                      Macro
+                      Anyone with access to the PR on GitHub can view it in{' '}
+                      {BRAND.displayName}
                     </span>
                     <CopyButton
                       variant="secondary"

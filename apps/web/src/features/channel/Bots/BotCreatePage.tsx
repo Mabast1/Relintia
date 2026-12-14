@@ -2,6 +2,7 @@ import { toast } from '@core/component/Toast/Toast';
 import { useChannelDirectory } from '@core/context/channels';
 import CaretLeftIcon from '@icon/system/regular/caret-left.svg';
 import RobotIcon from '@icon/system/regular/robot.svg';
+import { BRAND } from '@macro-inc/brand';
 import {
   useCreateBotMutation,
   useCreateBotTokenMutation,
@@ -201,7 +202,7 @@ export function BotCreate(props: { channelId?: string; onBack: () => void }) {
               <p class="mt-0.5 text-sm text-ink-muted">
                 A bot is an account your program uses to read and send channel
                 messages. Create one, add it to channels, then use the token we
-                give you with the Macro SDK.
+                give you with the {BRAND.displayName} SDK.
               </p>
             </div>
           </header>

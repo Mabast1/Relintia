@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { CalendarMutationError } from '@queries/calendar/graphql/mutations';
 import { createRoot, createSignal } from 'solid-js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -110,8 +111,7 @@ const savedEvent: CalendarEvent = {
   calendar: { id: 'calendar-1', name: 'Calendar', color: '#336699' },
   visibleCalendars: [],
   location: 'https://macro.com/app/meet/8m8mGwzHqxzYjeIN5-nJRquRbzyTEhGF',
-  description:
-    '<p>Join Macro call: <a href="https://macro.com/app/meet/8m8mGwzHqxzYjeIN5-nJRquRbzyTEhGF">https://macro.com/app/meet/8m8mGwzHqxzYjeIN5-nJRquRbzyTEhGF</a></p>',
+  description: `<p>Join ${BRAND.displayName} call: <a href="https://macro.com/app/meet/8m8mGwzHqxzYjeIN5-nJRquRbzyTEhGF">https://macro.com/app/meet/8m8mGwzHqxzYjeIN5-nJRquRbzyTEhGF</a></p>`,
 };
 
 beforeEach(() => {
@@ -165,7 +165,7 @@ describe('editing event times', () => {
     });
   }
 
-  it('preserves pasted Macro links when saving unrelated edits', async () => {
+  it(`preserves pasted ${BRAND.displayName} links when saving unrelated edits`, async () => {
     const { editor, form, event, dispose } = editorFor({
       location: savedEvent.location,
       description: '<p>Meeting notes</p>',
@@ -183,7 +183,7 @@ describe('editing event times', () => {
     }
   });
 
-  it('clears the previous provider conference when adding a Macro call', async () => {
+  it(`clears the previous provider conference when adding a ${BRAND.displayName} call`, async () => {
     const { editor, form, dispose } = editorFor(
       {
         conferenceProvider: 'google_meet',
@@ -269,7 +269,7 @@ describe('editing event times', () => {
       form.setField('title', 'A new point call');
       await editor.save(form.submitValues()!);
       expect(editor.saveError()).toBe(
-        'Give this event a duration before adding a Macro call.'
+        `Give this event a duration before adding a ${BRAND.displayName} call.`
       );
       expect(editor.pending()).toBe(false);
       expect(mocks.updateEvent).not.toHaveBeenCalled();
@@ -423,7 +423,7 @@ describe('editing event times', () => {
       location: 'Meeting room',
       description: '<p>Deploy checklist</p>',
     },
-    { label: 'Macro call', location: savedEvent.location },
+    { label: `${BRAND.displayName} call`, location: savedEvent.location },
   ])('sends only reminders on an invited $label event', async (overrides) => {
     const { editor, form, onSaved, dispose } = editorFor({
       ...overrides,
@@ -493,7 +493,7 @@ describe('editing event times', () => {
   );
 });
 
-describe('scheduling a Macro call', () => {
+describe(`scheduling a ${BRAND.displayName} call`, () => {
   it.each(['off', 'loading'] as const)(
     'saves a calendar event without creating a call when the flag is %s',
     async (state) => {
@@ -527,7 +527,7 @@ describe('scheduling a Macro call', () => {
     }
   );
 
-  it('creates the event with its Macro call in a single write', async () => {
+  it(`creates the event with its ${BRAND.displayName} call in a single write`, async () => {
     const saved = vi.fn();
     const [editor, dispose] = createRoot(
       (dispose) =>
@@ -617,7 +617,7 @@ describe('scheduling a Macro call', () => {
   });
 
   it.each(['off', 'loading'] as const)(
-    'preserves an existing Macro link without syncing it while %s',
+    `preserves an existing ${BRAND.displayName} link without syncing it while %s`,
     async (state) => {
       mocks.quickCalls = state === 'loading';
       mocks.quickCallsLoading = state === 'loading';
@@ -746,7 +746,7 @@ describe('scheduling a Macro call', () => {
   });
 
   it.each(['none', 'google_meet'] as const)(
-    'does not attach a Macro call when %s is selected',
+    `does not attach a ${BRAND.displayName} call when %s is selected`,
     async (conferenceChoice) => {
       const saved = vi.fn();
       const [editor, dispose] = createRoot(
@@ -783,11 +783,11 @@ describe('scheduling a Macro call', () => {
   );
 
   it.each(['none', 'google_meet'] as const)(
-    'removes a saved Macro link when changed to %s',
+    `removes a saved ${BRAND.displayName} link when changed to %s`,
     async (conferenceChoice) => {
       const event = {
         ...savedEvent,
-        description: `<p>Roadmap discussion</p><p>Join Macro call: <a href="${savedEvent.location}">${savedEvent.location}</a></p>`,
+        description: `<p>Roadmap discussion</p><p>Join ${BRAND.displayName} call: <a href="${savedEvent.location}">${savedEvent.location}</a></p>`,
       };
       const [editor, dispose] = createRoot(
         (dispose) =>
@@ -826,7 +826,7 @@ describe('scheduling a Macro call', () => {
     }
   );
 
-  it('adds a Macro call when an event without a call switches to Macro', async () => {
+  it(`adds a ${BRAND.displayName} call when an event without a call switches to ${BRAND.displayName}`, async () => {
     const event = { ...savedEvent, location: 'Meeting room', description: '' };
     const [editor, dispose] = createRoot(
       (dispose) =>
@@ -1129,7 +1129,9 @@ describe('scheduling a Macro call', () => {
   });
   it('retries a failed create from scratch instead of patching a saved event', async () => {
     mocks.createEvent.mockRejectedValueOnce(
-      new Error('the Macro call for the event could not be created')
+      new Error(
+        `the ${BRAND.displayName} call for the event could not be created`
+      )
     );
     const saved = vi.fn();
     const [editor, dispose] = createRoot(
@@ -1147,7 +1149,7 @@ describe('scheduling a Macro call', () => {
     try {
       await editor.save(values);
       expect(mocks.failure).toHaveBeenCalledWith('Failed to create event', {
-        subtext: 'the Macro call for the event could not be created',
+        subtext: `the ${BRAND.displayName} call for the event could not be created`,
       });
       expect(editor.saveError()).toBeDefined();
       expect(saved).not.toHaveBeenCalled();
@@ -1519,7 +1521,7 @@ describe('closing once a save is queued', () => {
     }
   });
 
-  it('keeps an edit that adds a Macro call open until the call is linked', async () => {
+  it(`keeps an edit that adds a ${BRAND.displayName} call open until the call is linked`, async () => {
     const server = queuedMutation(mocks.updateEvent);
     const { hook, dispose, saved } = editor(
       { ...savedEvent, location: '', description: '' },

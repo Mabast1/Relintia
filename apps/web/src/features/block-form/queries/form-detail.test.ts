@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import {
   toFormDetail,
@@ -282,7 +283,7 @@ describe('the booking step', () => {
     expect(toSubmitOutcome(fromNewerServer)).toEqual({
       kind: 'stopped',
       sectionId: '',
-      message: 'Update Macro to see whether your response was submitted.',
+      message: `Update ${BRAND.displayName} to see whether your response was submitted.`,
     });
   });
 

@@ -1,4 +1,5 @@
 import type { CellWrite } from '@core/database-sql/generated/types';
+import { BRAND } from '@macro-inc/brand';
 import { createRoot } from 'solid-js';
 import { describe, expect, it, vi } from 'vitest';
 import type { DatabaseViewColumn } from '../../database/core/database-view';
@@ -230,7 +231,7 @@ describe('company import', () => {
             },
           ]
         ),
-        'Macro Customers Oct 16 2026.csv'
+        `${BRAND.displayName} Customers Oct 16 2026.csv`
       )
     );
     expect(state.pipelineData()?.fields).toEqual(['Stage', 'Owner']);
@@ -245,7 +246,7 @@ describe('company import', () => {
     expect(create).toHaveBeenCalledTimes(3);
     expect(
       created.map((pipeline) => [pipeline.name, pipeline.sharing])
-    ).toEqual([['Macro Customers Oct 16 2026', 'private']]);
+    ).toEqual([[`${BRAND.displayName} Customers Oct 16 2026`, 'private']]);
     expect(state.pipeline()?.added).toBe(2);
     expect(inserted).toEqual([
       [

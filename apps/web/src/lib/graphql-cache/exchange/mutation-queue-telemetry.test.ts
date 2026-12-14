@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { Telemetry } from '@macro-inc/observability';
 import { CombinedError } from '@urql/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -193,7 +194,7 @@ describe('recoverySkipReason', () => {
   it.each([
     ['Sign in to save drafts on this device.', 'recovery-signed-out'],
     [
-      'This draft session is no longer active. Reload Macro.',
+      `This draft session is no longer active. Reload ${BRAND.displayName}.`,
       'recovery-session-inactive',
     ],
     ['Queue inspection is unavailable', 'recovery-inspection-unavailable'],

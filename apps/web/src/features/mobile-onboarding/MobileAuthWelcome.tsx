@@ -1,5 +1,6 @@
 import { useAnalytics } from '@app/lib/analytics/analytics-context';
-import LogoIcon from '@icon/macro-logo.svg';
+import LogoIcon from '@icon/brand-logo.svg';
+import { BRAND } from '@macro-inc/brand';
 import { useNavigate } from '@solidjs/router';
 import { Button, Surface } from '@ui';
 import { onMount } from 'solid-js';
@@ -23,7 +24,9 @@ export function MobileAuthWelcome() {
         <Surface depth={1}>
           <div class="flex flex-col items-center gap-2 py-10">
             <LogoIcon class="size-20 text-ink" />
-            <div class="text-lg font-medium">Welcome to Macro</div>
+            <div class="text-lg font-medium">
+              Welcome to {BRAND.displayName}
+            </div>
           </div>
           <div class="flex flex-col gap-3 px-8 pb-8">
             <Button

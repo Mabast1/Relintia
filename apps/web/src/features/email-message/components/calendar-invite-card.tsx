@@ -9,6 +9,7 @@ import PauseCircle from '@icon/system/regular/pause-circle.svg';
 import Users from '@icon/system/regular/users.svg';
 import VideoCamera from '@icon/system/regular/video-camera.svg';
 import X from '@icon/system/regular/x.svg';
+import { BRAND } from '@macro-inc/brand';
 import { Button, Tabs } from '@ui';
 import {
   createMemo,
@@ -179,7 +180,10 @@ export function CalendarInviteCard(props: {
       );
   const fallbackStatus = () =>
     match(props.actions?.resolution?.kind)
-      .with('disconnected', () => 'Connect a calendar to respond from Macro.')
+      .with(
+        'disconnected',
+        () => `Connect a calendar to respond from ${BRAND.displayName}.`
+      )
       .with(
         'ambiguous',
         () =>

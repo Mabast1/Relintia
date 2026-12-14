@@ -1,5 +1,5 @@
 import { ThrownResultError } from '@core/util/result';
-import LogoIcon from '@icon/macro-logo.svg';
+import LogoIcon from '@icon/brand-logo.svg';
 import UsersThreeIcon from '@icon/system/regular/users-three.svg';
 import { useUserInfo } from '@queries/auth';
 import { useJoinChannelByCodeMutation } from '@queries/channel/join-links';

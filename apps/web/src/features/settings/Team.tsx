@@ -8,6 +8,7 @@ import EnvelopeIcon from '@icon/system/regular/envelope.svg';
 import PlusIcon from '@icon/system/regular/plus.svg';
 import UsersIcon from '@icon/system/regular/users.svg';
 import XIcon from '@icon/system/regular/x.svg';
+import { BRAND } from '@macro-inc/brand';
 import {
   useJoinTeamMutation,
   useRejectInvitationMutation,
@@ -640,8 +641,9 @@ function InviteHeadsUpStep(props: {
               </Show>
             </div>
             <div class="text-sm text-ink-muted">
-              Invite emails from Macro are easy to miss. Send the invite link in
-              Slack, a text, or your own email so they know to look for it.
+              Invite emails from {BRAND.displayName} are easy to miss. Send the
+              invite link in Slack, a text, or your own email so they know to
+              look for it.
             </div>
           </div>
           <Show when={props.emails.length > 1}>

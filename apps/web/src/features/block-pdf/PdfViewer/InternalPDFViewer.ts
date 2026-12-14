@@ -1,5 +1,6 @@
 import { ENABLE_SCRIPTING } from '@core/constant/featureFlags';
 import { showMessageBoxSync } from '@core/util/dialog';
+import { BRAND } from '@macro-inc/brand';
 import { Telemetry } from '@macro-inc/observability';
 import debounce from 'lodash/debounce';
 import { AnnotationMode, type PageViewport } from 'pdfjs-dist';
@@ -1397,7 +1398,7 @@ export class InternalPDFViewer {
         case 'alert': {
           return showMessageBoxSync({
             type: 'warning',
-            title: 'Macro',
+            title: BRAND.displayName,
             message: args[0],
             buttons: ['OK'],
             defaultId: 0,
@@ -1407,7 +1408,7 @@ export class InternalPDFViewer {
           return (
             showMessageBoxSync({
               type: 'question',
-              title: 'Macro',
+              title: BRAND.displayName,
               message: args[0],
               buttons: ['OK', 'Cancel'],
               defaultId: 0,

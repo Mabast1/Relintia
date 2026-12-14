@@ -69,6 +69,7 @@ import IconEdit from '@icon/system/regular/pencil.svg';
 import UserCircle from '@icon/system/regular/user-circle.svg';
 import UsersIcon from '@icon/system/regular/users.svg';
 import IconX from '@icon/system/regular/x.svg';
+import { BRAND } from '@macro-inc/brand';
 import { updateAgentSessionSharePermissions } from '@queries/agent-session/share-permissions';
 import {
   isCallTeamShareable,
@@ -224,8 +225,7 @@ type CopyLinkHandler = () => void | boolean | Promise<void | boolean>;
  * What copying an entity's own link does for its recipients, shown in the
  * header copy button's tooltip on desktop (the button confirms in place).
  */
-const SHARE_LINK_SUBTEXT =
-  'Sending this link in a Macro message will automatically update permissions to include recipients.';
+const SHARE_LINK_SUBTEXT = `Sending this link in a ${BRAND.displayName} message will automatically update permissions to include recipients.`;
 
 type ChannelPermissionSetter = (
   channelId: string,

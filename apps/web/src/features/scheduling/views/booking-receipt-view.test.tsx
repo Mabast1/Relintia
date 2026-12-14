@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { cleanup, render, screen } from '@solidjs/testing-library';
 import userEvent from '@testing-library/user-event';
 import { createSignal } from 'solid-js';
@@ -62,7 +63,7 @@ async function confirmCancel() {
   );
 }
 
-it('offers only Cancel on a booking Macro stopped retrying', async () => {
+it(`offers only Cancel on a booking ${BRAND.displayName} stopped retrying`, async () => {
   const cancel = renderReceipt(receipt({ status: 'cancelled' }));
   expect(
     screen.getByRole('heading', { name: 'Not added to your host’s calendar' })

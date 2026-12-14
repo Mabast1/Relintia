@@ -1,8 +1,8 @@
 import Plus from '@icon/system/regular/plus.svg';
 import X from '@icon/system/regular/x.svg';
+import { BRAND } from '@macro-inc/brand';
 import { Button, Checkbox, Input, TextField } from '@ui';
 import { createSignal, createUniqueId, Index, Show } from 'solid-js';
-
 import { duplicatePollOptions } from '../../core/poll-options';
 
 export type PollComposerDraft = {
@@ -161,7 +161,7 @@ export function PollComposer(props: {
             </Checkbox>
             <p class="pl-6 text-xs leading-5 text-ink-muted">
               {anonymous()
-                ? 'Nobody in Macro, you included, can see who voted for what. People can still only vote once, and can’t change their vote.'
+                ? `Nobody in ${BRAND.displayName}, you included, can see who voted for what. People can still only vote once, and can’t change their vote.`
                 : 'Each response names who voted.'}
             </p>
           </div>

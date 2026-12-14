@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import { peerAuthorId } from './author';
 import { userLabel } from './utils';
@@ -41,7 +42,7 @@ describe('peerAuthorId', () => {
     expect(peerAuthorId('4242424242', undefined)).toBe('unknown');
   });
 
-  it('falls back to Macro for an AI peer with no record', () => {
+  it(`falls back to ${BRAND.displayName} for an AI peer with no record`, () => {
     expect(peerAuthorId('11646767255883251712', undefined)).toBe(
       '00000000-0000-0000-0000-00000000a1a1'
     );

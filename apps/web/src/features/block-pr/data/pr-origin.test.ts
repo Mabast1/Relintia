@@ -1,8 +1,9 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import { detectPrOrigin, toolForHarness } from './pr-origin';
 
 describe('detectPrOrigin', () => {
-  it('prefers the Macro agent session that opened the pull request', () => {
+  it(`prefers the ${BRAND.displayName} agent session that opened the pull request`, () => {
     expect(
       detectPrOrigin({
         description: 'https://claude.ai/code/session_123',

@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 /**
  * Identity for the first-party "Macro Coding Agent" system bot. Mirrors
  * `bot_id::MACRO_CODER_BOT_ID` on the backend. Deliberately a distinct bot
@@ -13,7 +14,7 @@ export const MACRO_CODER_BOT_ID = '00000000-0000-0000-0000-00000000a9e7';
 export const MACRO_CODER_PRINCIPAL_ID = `bot|${MACRO_CODER_BOT_ID}`;
 
 /** Display name for Macro Coding Agent. */
-export const MACRO_CODER_NAME = 'Macro Coding Agent';
+export const MACRO_CODER_NAME = `${BRAND.displayName} Coding Agent`;
 
 /** Handle used to find Macro Coding Agent in the mention typeahead (`@coder`). */
 export const MACRO_CODER_HANDLE = 'coder';
