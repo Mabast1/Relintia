@@ -20,6 +20,7 @@ import {
 import { ContinueButton } from './controls';
 import { MacroMarkIcon } from './macro-mark-icon';
 import './workspace-intro.css';
+import { BRAND } from '@macro-inc/brand';
 
 /**
  * An onboarding-only introduction; the public homepage keeps its own hero.
@@ -90,7 +91,9 @@ export function WorkspaceIntro(props: {
           <Match when={teamName(props.welcome)}>
             {(name) => `Welcome to ${name()}`}
           </Match>
-          <Match when={props.welcome?.t === 'unknown'}>Welcome to Macro</Match>
+          <Match when={props.welcome?.t === 'unknown'}>
+            Welcome to {BRAND.displayName}
+          </Match>
         </Switch>
       </h1>
       <p class="mt-6 max-w-[460px] font-[Inter_Variable] text-sm leading-6 text-ink-muted sm:text-[15px] [text-wrap:balance]">

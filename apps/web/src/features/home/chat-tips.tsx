@@ -9,6 +9,7 @@ import ChevronRightIcon from '@icon/system/regular/caret-right.svg';
 import PaperPlaneTiltIcon from '@icon/system/regular/paper-plane-tilt.svg';
 import PlugsConnectedIcon from '@icon/system/regular/plugs-connected.svg';
 import PuzzlePieceIcon from '@icon/system/regular/puzzle-piece.svg';
+import { BRAND } from '@macro-inc/brand';
 import { Hotkey } from '@ui';
 import { SetupRow } from './home-rows';
 
@@ -69,7 +70,7 @@ export function ChatTipsSection() {
         <SetupRow
           icon={<PuzzlePieceIcon class="size-4" />}
           title="Connect your own agents"
-          desc="Use Macro as a tool from Claude Code, Cursor, or any MCP client"
+          desc={`Use ${BRAND.displayName} as a tool from Claude Code, Cursor, or any MCP client`}
           trailing={
             /* The arrow MUST stay BLACK. See comment at top of file. */
             <ChevronRightIcon class={SETUP_ROW_ARROW_CLASSES} />

@@ -10,6 +10,7 @@
 
 import { SheetGroup } from '@components/app/mobile/SheetGroup';
 import { useMacroMentionLinkResolver } from '@components/app/split-layout/split-router/mention-links';
+import { BRAND } from '@macro-inc/brand';
 import type { CalendarAttendee } from '@service-storage/generated/schemas/calendarAttendee';
 import { Button, Layer } from '@ui';
 import { addDays, addMinutes, format, nextWednesday, set } from 'date-fns';
@@ -362,7 +363,8 @@ function JoinPreviewPair() {
   return (
     <div class="flex flex-col gap-2">
       <p class="text-xs text-ink-extra-muted">
-        Join · event hover preview · Google Meet (left), Macro call (right)
+        Join · event hover preview · Google Meet (left), {BRAND.displayName}{' '}
+        call (right)
       </p>
       <div class="grid grid-cols-2 items-start gap-10">
         <div class="w-105 min-w-0">

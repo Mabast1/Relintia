@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import type { EntityType } from '@service-properties/generated/schemas/entityType';
 import {
   cleanup,
@@ -1109,7 +1110,9 @@ describe('assigning by a whole address', () => {
     fireEvent.input(input, { target: { value: 'freelancer@example.com' } });
     await screen.findByText('Free Lancer');
     fireEvent.input(input, { target: { value: 'new@example.com' } });
-    await screen.findByText(/new@example\.com isn’t on Macro yet/);
+    await screen.findByText(
+      new RegExp(String.raw`new@example\.com isn’t on ${BRAND.displayName} yet`)
+    );
     expect(screen.queryByText('Free Lancer')).toBeNull();
   });
 
@@ -1137,7 +1140,11 @@ describe('assigning by a whole address', () => {
       const onSave = setup(selfFilter);
       const input = screen.getByRole('textbox');
       fireEvent.input(input, { target: { value: 'new@example.com' } });
-      await screen.findByText(/new@example\.com isn’t on Macro yet/);
+      await screen.findByText(
+        new RegExp(
+          String.raw`new@example\.com isn’t on ${BRAND.displayName} yet`
+        )
+      );
       expect(screen.queryByText(/Invite/)).toBeNull();
       fireEvent.keyDown(input, { key: 'Enter' });
       fireEvent.click(screen.getByText('Dismiss'));

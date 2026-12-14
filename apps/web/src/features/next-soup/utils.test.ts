@@ -141,6 +141,7 @@ import {
   type EntityData,
   queryKeys,
 } from '@entity';
+import { BRAND } from '@macro-inc/brand';
 import type { NotificationSource, UnifiedNotification } from '@notifications';
 import { hydrateChannelNotificationSelection } from '@queries/channel/notification-selection';
 import {
@@ -1657,7 +1658,7 @@ describe('getChannelEntityTarget', () => {
       content: {
         messageId: 'agent-msg',
         sender: null,
-        senderDisplayName: 'Macro Agent',
+        senderDisplayName: `${BRAND.displayName} Agent`,
       },
     } as UnifiedNotification['notification_metadata'];
     const olderNotification = sendNotification('older-notification', 'older');

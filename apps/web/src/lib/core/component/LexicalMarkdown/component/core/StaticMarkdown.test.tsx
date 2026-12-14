@@ -1,4 +1,5 @@
 import { ChatMessageMarkdown } from '@core/component/AI/component/message/ChatMessageMarkdown';
+import { BRAND } from '@macro-inc/brand';
 import {
   normalizeGithubMarkdown,
   PENDING_REPLY_TEXT,
@@ -249,7 +250,7 @@ describe('agent reply pending markers', () => {
 describe('static pull request mentions', () => {
   it.each([
     [
-      'a Macro id',
+      `a ${BRAND.displayName} id`,
       '<m-pr-mention>{"id":"foreign-1","label":"macro-inc/macro#7956"}</m-pr-mention>',
       'foreign-1',
     ],

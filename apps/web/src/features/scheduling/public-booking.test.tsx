@@ -1,4 +1,5 @@
 import { PosthogProvider } from '@app/lib/analytics/posthog';
+import { BRAND } from '@macro-inc/brand';
 import { cleanup, fireEvent, render, screen } from '@solidjs/testing-library';
 import type { PostHog } from 'posthog-js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -25,7 +26,7 @@ vi.mock('./queries/public', () => ({
   })),
   createPublicBookingSource: vi.fn(),
   createPublicProfileSource: vi.fn(() => ({
-    profile: () => ({ id: 'team', name: 'Macro', eventTypes: [] }),
+    profile: () => ({ id: 'team', name: BRAND.displayName, eventTypes: [] }),
     failure: () => undefined,
     retry: vi.fn(),
   })),

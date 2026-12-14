@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { setEditorStateFromHtml } from '@core/component/LexicalMarkdown/utils';
+import { BRAND } from '@macro-inc/brand';
 import { HtmlRenderNode, RegisteredNodesByType } from '@macro-inc/lexical-core';
 import { createEditor } from 'lexical';
 import { describe, expect, it, vi } from 'vitest';
@@ -148,7 +149,7 @@ describe('sanitizeCalendarDescription', () => {
 });
 
 describe('calendarDescriptionToEditorHtml', () => {
-  it('marks Macro links so the editor rehydrates mention pills', () => {
+  it(`marks ${BRAND.displayName} links so the editor rehydrates mention pills`, () => {
     const html = calendarDescriptionToEditorHtml(
       `<p>Review <a href="${window.location.origin}/app/md/${DOCUMENT_ID}">August Cycle Planning</a> and <a href="https://example.com/x">the brief</a></p>`
     );
@@ -163,7 +164,7 @@ describe('calendarDescriptionToEditorHtml', () => {
     expect(external.hasAttribute('data-document-mention')).toBe(false);
   });
 
-  it('only recognizes app links on Macro origins', () => {
+  it(`only recognizes app links on ${BRAND.displayName} origins`, () => {
     expect(
       parseMacroAppLink(`https://evil.example/app/md/${DOCUMENT_ID}`)
     ).toBeUndefined();

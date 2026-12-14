@@ -3,6 +3,7 @@ import { fireAndForget } from '@core/util/fireAndForget';
 import InfoIcon from '@icon/system/regular/info.svg';
 import LinkIcon from '@icon/system/regular/link.svg';
 import { Popover } from '@kobalte/core/popover';
+import { BRAND } from '@macro-inc/brand';
 import { Button, ToggleSwitch } from '@ui';
 import {
   createMemo,
@@ -300,7 +301,7 @@ function TeamForm(props: {
                 disabled={!form.allowDomainJoin()}
                 onChange={form.setNotifyDomain}
                 infoLabel="About the team email"
-                info={`We'll email your @${domain()} contacts who aren't on Macro yet to let them know the team exists. Needs domain join on.`}
+                info={`We'll email your @${domain()} contacts who aren't on ${BRAND.displayName} yet to let them know the team exists. Needs domain join on.`}
               >
                 Notify your team via email
               </RecommendedSwitch>

@@ -112,6 +112,7 @@ type CacheChangedPayload = {
   reset?: boolean;
 } & CacheChangeHints;
 
+import { BRAND } from '@macro-inc/brand';
 // Older native binaries omit the advancement bit and still receive OTA JS.
 import { createPeopleCache } from '../people/host';
 import { PEOPLE_UNSUPPORTED } from '../people/protocol';
@@ -229,10 +230,8 @@ function withRequestDeadline<T>(
   return Promise.race([operation, deadline]).finally(() => clearTimeout(timer));
 }
 
-const DRAFTS_NEED_UPDATE =
-  'Update Macro to sync drafts saved on this device. Your queued drafts are preserved until the app is updated.';
-const CACHE_NEEDS_UPDATE =
-  'Update Macro to use the local cache on this device. Until the app is updated, drafts saved here do not sync, and queued drafts are preserved.';
+const DRAFTS_NEED_UPDATE = `Update ${BRAND.displayName} to sync drafts saved on this device. Your queued drafts are preserved until the app is updated.`;
+const CACHE_NEEDS_UPDATE = `Update ${BRAND.displayName} to use the local cache on this device. Until the app is updated, drafts saved here do not sync, and queued drafts are preserved.`;
 
 /**
  * The installed native app is older than this OTA bundle and lacks a cache

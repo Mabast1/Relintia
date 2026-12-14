@@ -1,6 +1,7 @@
 import { CODEX_BOT_ID } from '@core/constant/codexAgent';
 import { CURSOR_BOT_ID } from '@core/constant/cursorAgent';
 import { MACRO_AGENT_BOT_ID } from '@core/constant/macroAgent';
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import { agentSessionMark } from './agentSessionMark';
 
@@ -33,7 +34,7 @@ describe('agentSessionMark', () => {
     ).toBe(agentSessionMark({ harness: 'codex' }).Icon);
   });
 
-  it('uses the Macro mark for Macro runtimes and first-party Macro bots', () => {
+  it(`uses the ${BRAND.displayName} mark for ${BRAND.displayName} runtimes and first-party ${BRAND.displayName} bots`, () => {
     expect(agentSessionMark({ harness: 'macro-inmem' }).class).toBe(
       'text-accent'
     );

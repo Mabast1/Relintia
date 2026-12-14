@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { senderFromStorageId } from '@queries/messages/message-sender';
 import type { MessageListItem, MessageSender } from '@service-storage/messages';
 import { describe, expect, it } from 'vitest';
@@ -190,7 +191,7 @@ describe('buildChannelMessageListMeta', () => {
     const agentSender = (triggeredBy: string): MessageSender => ({
       type: 'bot',
       id: '00000000-0000-0000-0000-000000000000',
-      name: 'Macro',
+      name: BRAND.displayName,
       triggered_by: triggeredBy,
     });
     const messages = [

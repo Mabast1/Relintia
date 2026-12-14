@@ -2,6 +2,7 @@ import {
   clearPendingConnectApp,
   requestConnectApp,
 } from '@core/connectors/pendingConnect';
+import { BRAND } from '@macro-inc/brand';
 import type { Connector, ConnectorStatus } from '@queries/connectors';
 import type { ImportState } from '@queries/import';
 import {
@@ -378,7 +379,9 @@ describe('unified Integrations page', () => {
       screen.queryByRole('button', { name: 'Set up local agents' })
     ).toBeNull();
     expect(
-      screen.getByRole('button', { name: 'Set up Macro in AI apps' })
+      screen.getByRole('button', {
+        name: `Set up ${BRAND.displayName} in AI apps`,
+      })
     ).toBeTruthy();
   });
 
@@ -393,7 +396,9 @@ describe('unified Integrations page', () => {
       />
     ));
     fireEvent.click(
-      screen.getByRole('button', { name: 'Set up Macro in AI apps' })
+      screen.getByRole('button', {
+        name: `Set up ${BRAND.displayName} in AI apps`,
+      })
     );
     expect(onOpenMacroMcp).toHaveBeenCalledOnce();
     expect(onOpenLocalAgents).not.toHaveBeenCalled();
@@ -589,7 +594,9 @@ describe('unified Integrations page', () => {
     expect(screen.getByText('Granola')).toBeTruthy();
     expect(screen.queryByText('GitHub')).toBeNull();
     expect(
-      screen.queryByRole('button', { name: 'Set up Macro in AI apps' })
+      screen.queryByRole('button', {
+        name: `Set up ${BRAND.displayName} in AI apps`,
+      })
     ).toBeNull();
   });
 

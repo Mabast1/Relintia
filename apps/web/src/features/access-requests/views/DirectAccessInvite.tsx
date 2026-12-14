@@ -1,4 +1,5 @@
 import { fireAndForget } from '@core/util/fireAndForget';
+import { BRAND } from '@macro-inc/brand';
 import { Button, TextField } from '@ui';
 import { Show } from 'solid-js';
 import type { SharingSource } from '../context/contracts';
@@ -24,7 +25,7 @@ export function DirectAccessInvite(props: {
           value={invite.email()}
           onChange={invite.setEmail}
         >
-          <TextField.Label>Macro email address</TextField.Label>
+          <TextField.Label>{BRAND.displayName} email address</TextField.Label>
           <TextField.Input
             type="email"
             required

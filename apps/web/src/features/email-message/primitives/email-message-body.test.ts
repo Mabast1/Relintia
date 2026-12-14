@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import type { ResourceLifetime } from '@macro-inc/email-renderer/browser';
 import { createRoot, createSignal } from 'solid-js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -166,7 +167,7 @@ describe('independent email body', () => {
     expect(revoke).toHaveBeenCalledWith('blob:email');
     expect(disconnect).toHaveBeenCalled();
   });
-  it('loads Macro pixels only when the copy may count an open', async () => {
+  it(`loads ${BRAND.displayName} pixels only when the copy may count an open`, async () => {
     vi.stubGlobal(
       'ResizeObserver',
       class {

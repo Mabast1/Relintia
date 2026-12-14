@@ -12,6 +12,7 @@ import {
   hasAutomaticReloadHolds,
   syncNativeReloadHold,
 } from '@core/util/reloadForNewerBuild';
+import { BRAND } from '@macro-inc/brand';
 import { Telemetry } from '@macro-inc/observability';
 import { PlatformNotificationProvider } from '@notifications';
 import { queryPersistence } from '@queries/client';
@@ -258,7 +259,7 @@ function TauriProvider(props: { children: JSX.Element }) {
         <Surface depth={2}>
           <div class="flex flex-col gap-2 px-4 py-5">
             <Dialog.Title class="text-lg font-semibold text-ink">
-              Restarting Macro
+              Restarting {BRAND.displayName}
             </Dialog.Title>
             <Dialog.Description class="text-sm text-ink-extra-muted">
               Saving your changes before installing the app update…

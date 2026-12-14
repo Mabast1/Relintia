@@ -1,5 +1,6 @@
 /** @vitest-environment jsdom */
 import { readDismissedRuns } from '@app/features/import-jobs/dismissed-runs';
+import { BRAND } from '@macro-inc/brand';
 import type {
   ImportEntity,
   ImportRun,
@@ -945,9 +946,11 @@ describe('import review', () => {
       "Couldn't plan this import.Macro couldn’t use your Notion connection. Reconnect Notion, then plan the import again."
     );
     // The detail is clamped and never the server's raw error.
-    expect(within(alert).getByText(/Macro couldn’t use/).className).toContain(
-      'line-clamp-3'
-    );
+    expect(
+      within(alert).getByText(
+        new RegExp(String.raw`${BRAND.displayName} couldn’t use`)
+      ).className
+    ).toContain('line-clamp-3');
     expect(screen.queryByText(/apn_1/)).toBeNull();
     expect(screen.queryByText(/nothing/i)).toBeNull();
     expect(screen.queryByText('The plan has no objects to show.')).toBeNull();
@@ -1134,7 +1137,7 @@ describe('import review', () => {
     setup({ item: { status: 'dismissed' } });
 
     expect(screen.getByRole('alert').textContent).toBe(
-      "Couldn't plan this import. Dismissed.Notion no longer accepts Macro’s connection. Reconnect Notion, then plan the import again."
+      `Couldn't plan this import. Dismissed.Notion no longer accepts ${BRAND.displayName}’s connection. Reconnect Notion, then plan the import again.`
     );
     expect(screen.queryByRole('list', { name: 'Import plan' })).toBeNull();
     expect(screen.queryByText('Waiting')).toBeNull();
@@ -1355,14 +1358,16 @@ describe('import review', () => {
     expect(screen.getByRole('button', { name: 'Import 1 page' })).toBeTruthy();
 
     const disclosure = screen.getByRole('button', {
-      name: '3 already in Macro (imported by ana@acme.com, bo@acme.com)',
+      name: `3 already in ${BRAND.displayName} (imported by ana@acme.com, bo@acme.com)`,
     });
     expect(disclosure.getAttribute('aria-expanded')).toBe('false');
     expect(screen.queryByRole('link', { name: 'Wiki' })).toBeNull();
 
     fireEvent.click(disclosure);
     expect(disclosure.getAttribute('aria-expanded')).toBe('true');
-    const section = screen.getByRole('region', { name: 'Already in Macro' });
+    const section = screen.getByRole('region', {
+      name: `Already in ${BRAND.displayName}`,
+    });
     expect(within(section).getAllByText('by ana@acme.com')).toHaveLength(2);
     expect(within(section).getByText('Old')).toBeTruthy();
     expect(within(section).queryByRole('link', { name: 'Old' })).toBeNull();

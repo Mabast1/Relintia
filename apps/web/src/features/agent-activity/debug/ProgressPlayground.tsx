@@ -15,6 +15,7 @@ import { WorkingLine } from '@app/features/block-agent/ui/WorkingLine';
 import { ChannelMessage } from '@channel/Message/ChannelMessage';
 import { MACRO_AGENT_BOT_ID } from '@core/constant/macroAgent';
 import type { MessageData } from '@core/messages/types';
+import { BRAND } from '@macro-inc/brand';
 import {
   type AgentChatReply,
   type AgentChatReplyBody,
@@ -458,7 +459,7 @@ const SCENARIOS: Scenario[] = [
   {
     id: 'every-tool',
     title: 'Every kind of step',
-    note: 'One of each, done: Macro tools, files, shell, edits, plan, subagent.',
+    note: `One of each, done: ${BRAND.displayName} tools, files, shell, edits, plan, subagent.`,
     parts: [
       SEARCH_DOCS,
       SEARCH_NAMES,
@@ -753,7 +754,7 @@ function channelMessage(reply: AgentChatReply, id: string): MessageData {
     sender: {
       id: MACRO_AGENT_BOT_ID,
       type: 'bot',
-      name: 'Macro',
+      name: BRAND.displayName,
       avatar_url: null,
     },
     created_at: POSTED_AT,

@@ -12,6 +12,7 @@ import UsersIcon from '@icon/system/regular/users.svg';
 import VideoCameraIcon from '@icon/system/regular/video-camera.svg';
 import VideoCameraSlashIcon from '@icon/system/regular/video-camera-slash.svg';
 import { Popover } from '@kobalte/core/popover';
+import { BRAND } from '@macro-inc/brand';
 import { useProperty } from '@property/core/context';
 import { Root as PropertyRoot } from '@property/core/Root';
 import { EditorPopover } from '@property/editors/popover/EditorPopover';
@@ -461,7 +462,7 @@ const MICROSOFT_TEAMS_OPTION: EventComposerConferenceOption = {
 };
 const MACRO_CALL_OPTION: EventComposerConferenceOption = {
   value: 'macro',
-  label: 'Macro call',
+  label: `${BRAND.displayName} call`,
 };
 const NO_CONFERENCING_OPTION: EventComposerConferenceOption = {
   value: 'none',

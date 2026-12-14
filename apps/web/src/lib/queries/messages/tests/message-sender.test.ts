@@ -8,6 +8,7 @@ import {
   MACRO_SYSTEM_NAME,
   MACRO_SYSTEM_PRINCIPAL_ID,
 } from '@core/constant/macroSystem';
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import {
   type ChannelMessageWithMaybeSender,
@@ -139,7 +140,7 @@ describe('message sender normalization', () => {
       parent: { type: 'channel', id: 'channel-1' },
       mentions: [],
       sender_id: MACRO_AGENT_PRINCIPAL_ID,
-      bot_profile: { name: 'Macro' },
+      bot_profile: { name: BRAND.displayName },
       triggered_by: 'macro|alice@example.com',
       triggered_via: 'Claude Code',
       content: 'posted from Claude Code',
@@ -152,7 +153,7 @@ describe('message sender normalization', () => {
     expect(getBotDisplayName(message.sender_id, message.sender)).toBe(
       'Claude Code'
     );
-    expect(getBotDisplayName(MACRO_AGENT_PRINCIPAL_ID)).toBe('Macro');
+    expect(getBotDisplayName(MACRO_AGENT_PRINCIPAL_ID)).toBe(BRAND.displayName);
   });
 
   it('uses a generic label rather than exposing an unknown bot UUID', () => {

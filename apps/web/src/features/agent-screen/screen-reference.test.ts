@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import { parseScreenReference, screenPath } from './screen-reference';
 
@@ -23,7 +24,7 @@ describe('parseScreenReference', () => {
     ).toEqual({ harnessId });
   });
 
-  it('leaves a Macro host this app doesn’t serve a plain link', () => {
+  it(`leaves a ${BRAND.displayName} host this app doesn’t serve a plain link`, () => {
     // As every app link here: only this origin (and the platform's own
     // aliases) open in the app.
     expect(

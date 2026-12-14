@@ -56,6 +56,7 @@ vi.mock('@core/component/UserCardTrigger', () => ({
   UserCardTrigger: (props: { trigger: JSX.Element }) => props.trigger,
 }));
 
+import { BRAND } from '@macro-inc/brand';
 import { OwnerLabel } from './owner-display';
 
 const VIEWER = 'macro|me@example.com';
@@ -101,7 +102,9 @@ describe('OwnerLabel', () => {
   });
 
   it('names a first-party bot without requesting its profile', () => {
-    expect(textOf('bot|00000000-0000-0000-0000-00000000a1a1')).toBe('Macro');
+    expect(textOf('bot|00000000-0000-0000-0000-00000000a1a1')).toBe(
+      BRAND.displayName
+    );
     expect(textOf('00000000-0000-0000-0000-00000000c5c5')).toBe('Cursor');
     expect(mocks.requestedBotIds).toEqual([]);
 

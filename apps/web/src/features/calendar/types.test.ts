@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import type { CalendarEventSourceContent } from '@service-storage/generated/schemas/calendarEventSourceContent';
 import type { CalendarOccurrenceItem } from '@service-storage/generated/schemas/calendarOccurrenceItem';
 import { describe, expect, it } from 'vitest';
@@ -29,7 +30,7 @@ const PRIMARY: CalendarSource = {
 };
 const SHARED: CalendarSource = {
   id: 'shared',
-  name: 'Macro Vacation',
+  name: `${BRAND.displayName} Vacation`,
   color: 'orange',
 };
 const sourceById = new Map([

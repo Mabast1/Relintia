@@ -1,4 +1,5 @@
 import { TZDateMini } from '@date-fns/tz';
+import { BRAND } from '@macro-inc/brand';
 import { format } from 'date-fns';
 import { createRoot, createSignal } from 'solid-js';
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
@@ -537,7 +538,7 @@ describe('conferencing selection', () => {
     expect(controller.submitValues()?.conference).toBeUndefined();
   });
 
-  it('carries changes between Macro, no link, and Google Meet through submission', () => {
+  it(`carries changes between ${BRAND.displayName}, no link, and Google Meet through submission`, () => {
     const controller = controllerFor({ title: 'Planning' });
     controller.setField('conference', 'none');
     expect(controller.submitValues()?.conferenceChoice).toBe('none');
@@ -550,7 +551,7 @@ describe('conferencing selection', () => {
     expect(controller.submitValues()?.conference).toBeUndefined();
   });
 
-  it('clears existing provider conferencing when switching to Macro', () => {
+  it(`clears existing provider conferencing when switching to ${BRAND.displayName}`, () => {
     const controller = controllerFor(
       { title: 'Planning', conference: 'google_meet' },
       { isEdit: true }

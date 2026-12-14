@@ -21,6 +21,7 @@ import Download from '@icon/system/regular/download.svg';
 import GitBranch from '@icon/system/regular/git-branch.svg';
 import IconLink from '@icon/system/regular/link.svg';
 import TerminalWindowIcon from '@icon/system/regular/terminal-window.svg';
+import { BRAND } from '@macro-inc/brand';
 import { queryReadyGate } from '@queries/gate';
 import { useDocumentMetadataQuery } from '@queries/storage/document-metadata';
 import { useMarkdownDocument } from '../context/markdown-document-context';
@@ -139,7 +140,7 @@ export function useMarkdownDocumentTools() {
       action: () => setMarkdownWideMode((wide) => !wide),
     },
     askMacro: {
-      label: 'Ask Macro',
+      label: `Ask ${BRAND.displayName}`,
       icon: ChatWithAgentIcon,
       action: () => openChatWithAgent(chatEntity()),
     },

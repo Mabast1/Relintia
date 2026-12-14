@@ -1,7 +1,7 @@
 import { t } from '@app/lib/i18n';
 import { type ToastContent, ToastType } from '@core/component/Toast/Toast';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
-import MacroLogo from '@icon/macro-logo.svg';
+import MacroLogo from '@icon/brand-logo.svg';
 import ArrowCounterClockwise from '@icon/system/regular/arrow-counter-clockwise.svg';
 import ArrowSquareOutIcon from '@icon/system/regular/arrow-square-out.svg';
 import Bell from '@icon/system/regular/bell.svg';
@@ -14,6 +14,7 @@ import PlugIcon from '@icon/system/regular/plug.svg';
 import SplitIcon from '@icon/system/regular/square-half.svg';
 import ImportIcon from '@icon/system/regular/tray-arrow-down.svg';
 import XIcon from '@icon/system/regular/x.svg';
+import { BRAND } from '@macro-inc/brand';
 import PhoneIncoming from '@phosphor/phone-incoming.svg';
 import type { ComponentProps } from 'solid-js';
 
@@ -45,7 +46,7 @@ export const TOAST_INVENTORY: ToastInventoryEntry[] = [
         icon: CalendarIcon,
         color: 'var(--color-accent)',
         content: () =>
-          'Macro can now sync your calendar. Grant calendar access for user@example.com to turn it on.',
+          `${BRAND.displayName} can now sync your calendar. Grant calendar access for user@example.com to turn it on.`,
         actions: [{ label: 'Grant access', onClick: dismiss }],
       },
     }),
@@ -253,7 +254,7 @@ export const TOAST_INVENTORY: ToastInventoryEntry[] = [
         titleColor: 'var(--color-failure)',
         dismissLabel: t('common.maybeLater'),
         content: () =>
-          "Macro connects an account's email and calendar together, so keep the email permissions checked. The account was not connected.",
+          `${BRAND.displayName} connects an account's email and calendar together, so keep the email permissions checked. The account was not connected.`,
         actions: [
           { label: 'Try again', icon: ArrowCounterClockwise, onClick: dismiss },
         ],
@@ -268,7 +269,7 @@ export const TOAST_INVENTORY: ToastInventoryEntry[] = [
     behavior: 'Persistent · touch devices only',
     create: (dismiss) => ({
       custom: {
-        title: 'A new version of Macro is ready',
+        title: `A new version of ${BRAND.displayName} is ready`,
         icon: MacroLogo,
         color: 'var(--color-accent)',
         dismissLabel: t('common.maybeLater'),

@@ -188,6 +188,7 @@ import {
   SplitPanelContext,
   type SplitPanelContextType,
 } from '@components/app/split-layout/context';
+import { BRAND } from '@macro-inc/brand';
 import { PrAgentSessionsContent } from '../component/sidepanel/PrAgentSessionsSection';
 import { PrPageProvider } from '../context/pr-page-context';
 import { createSamplePrPage } from '../data/pr-page-samples';
@@ -1477,7 +1478,7 @@ describe('PR semantic pill layout', () => {
 
 describe('PR lifecycle actions', () => {
   it.each(['author-ready', 'draft', 'closed'] as const)(
-    'routes available %s lifecycle actions and Ask Macro through the title drawer',
+    `routes available %s lifecycle actions and Ask ${BRAND.displayName} through the title drawer`,
     async (scenario) => {
       const page = createSamplePrPage(scenario).page();
       if (!page) throw new Error('Missing sample page');
@@ -1905,7 +1906,7 @@ describe('phone PR drawer navigation', () => {
         expect(first?.querySelector('[aria-label="Merge"]')).not.toBeNull();
         expect(first?.textContent).not.toContain('Convert to draft');
         expect(first?.textContent).not.toContain('Close');
-        expect(first?.textContent).not.toContain('Ask Macro');
+        expect(first?.textContent).not.toContain(`Ask ${BRAND.displayName}`);
         const viewAll = [...(first?.querySelectorAll('button') ?? [])].find(
           (button) => button.textContent?.trim() === 'View all checks'
         );

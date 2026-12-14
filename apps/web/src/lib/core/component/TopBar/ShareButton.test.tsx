@@ -1,5 +1,6 @@
 import { PosthogProvider } from '@app/lib/analytics/posthog';
 import { ForwardToChannel } from '@core/component/ForwardToChannel';
+import { BRAND } from '@macro-inc/brand';
 import {
   render as baseRender,
   cleanup,
@@ -326,7 +327,9 @@ vi.mock('@queries/call/call', () => ({
 vi.mock('@queries/team/teams', () => ({
   useCurrentTeamQuery: () => ({
     isSuccess: mocks.hasTeam,
-    data: mocks.hasTeam ? { team: { id: 'team-1', name: 'Macro' } } : undefined,
+    data: mocks.hasTeam
+      ? { team: { id: 'team-1', name: BRAND.displayName } }
+      : undefined,
   }),
 }));
 vi.mock('@solidjs/router', () => ({ useNavigate: () => vi.fn() }));
@@ -1676,7 +1679,7 @@ describe('native project sharing', () => {
       <ShareTrigger onClick={vi.fn()} id="task-1" blockType="task" />
     ));
     expect(tooltip()).toContain(
-      'Sending this link in a Macro message will automatically update permissions'
+      `Sending this link in a ${BRAND.displayName} message will automatically update permissions`
     );
     view.unmount();
 

@@ -4,6 +4,7 @@ import {
 } from '@app/components/date-time-range/date-time-range-fields';
 import { MarkdownTextarea } from '@core/component/LexicalMarkdown/component/core/MarkdownTextarea';
 import InfoIcon from '@icon/system/regular/info.svg';
+import { BRAND } from '@macro-inc/brand';
 import type { CalendarUpdateScope } from '@service-email/client';
 import { Button, cn, Input, Layer, RadioGroup, Spinner, Tooltip } from '@ui';
 import {
@@ -555,9 +556,9 @@ function Notices() {
               }
             >
               <span>
-                Macro checks for conflicts in the background while this calendar
-                is connected. Replies already sent cannot be undone by changing
-                this event.
+                {BRAND.displayName} checks for conflicts in the background while
+                this calendar is connected. Replies already sent cannot be
+                undone by changing this event.
               </span>
             </Show>
             <Show when={notice().declineMessage}>

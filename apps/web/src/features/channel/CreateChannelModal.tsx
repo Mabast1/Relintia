@@ -12,6 +12,7 @@ import InfoIcon from '@icon/system/regular/info.svg';
 import LockIcon from '@icon/system/regular/lock.svg';
 import UploadIcon from '@icon/system/regular/upload-simple.svg';
 import XIcon from '@icon/system/regular/x.svg';
+import { BRAND } from '@macro-inc/brand';
 import { useAgentsQuery } from '@queries/agents/agents';
 import {
   currentQueryAccount,
@@ -535,8 +536,9 @@ export function CreateChannelModal() {
                     <strong class="font-semibold text-ink">
                       Working with people outside your team?
                     </strong>{' '}
-                    Type their email above and press Enter. If they don’t have a
-                    Macro account, clicking Add emails them an invite.
+                    Type their email above and press Enter. If they don’t have a{' '}
+                    {BRAND.displayName} account, clicking Add emails them an
+                    invite.
                   </>
                 }
               >

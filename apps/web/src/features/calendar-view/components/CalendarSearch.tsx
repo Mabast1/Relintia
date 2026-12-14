@@ -30,6 +30,7 @@ import SearchIcon from '@icon/system/regular/magnifying-glass.svg';
 import QuotesIcon from '@icon/system/regular/quotes.svg';
 import VideoCameraIcon from '@icon/system/regular/video-camera.svg';
 import { Popover } from '@kobalte/core/popover';
+import { BRAND } from '@macro-inc/brand';
 import { useCalendarSearchPreviewsQuery } from '@queries/calendar/mention-preview';
 import { createCalendarOccurrenceQueryRange } from '@queries/calendar/occurrences';
 import {
@@ -721,7 +722,7 @@ function CalendarSearchControl(props: {
                                 >
                                   <VideoCameraIcon class="size-3.5" />
                                   {link().kind === 'macro'
-                                    ? 'Macro'
+                                    ? BRAND.displayName
                                     : link().kind === 'google'
                                       ? 'Meet'
                                       : t('calendar.searchJoinAction')}

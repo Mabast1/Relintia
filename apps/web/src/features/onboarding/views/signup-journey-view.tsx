@@ -1,5 +1,6 @@
 import { LOCAL_ONLY } from '@core/constant/featureFlags';
 import { fireAndForget } from '@core/util/fireAndForget';
+import { BRAND } from '@macro-inc/brand';
 import { type JSX, onCleanup, Show } from 'solid-js';
 import { BypassButton } from '../components/bypass-button';
 import { GoogleAccountsStep } from '../components/google-accounts-step';
@@ -84,8 +85,8 @@ export function SignupJourneyView(props: {
             legal={
               journey.step() === 'work' ? (
                 <>
-                  Your work email becomes your Macro sign-in. By continuing, you
-                  agree to our{' '}
+                  Your work email becomes your {BRAND.displayName} sign-in. By
+                  continuing, you agree to our{' '}
                   <a href="/terms" class="underline underline-offset-2">
                     terms
                   </a>{' '}

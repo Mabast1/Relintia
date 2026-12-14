@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import {
   calendarCallIsUpcoming,
@@ -120,8 +121,7 @@ describe('structured calendar calls', () => {
     });
     expect(
       getCalendarCall({
-        description:
-          '<p>Join Macro call: https://macro.com/meet/abcdefghijklmnop</p>',
+        description: `<p>Join ${BRAND.displayName} call: https://macro.com/meet/abcdefghijklmnop</p>`,
       })
     ).toEqual({
       kind: 'macro',

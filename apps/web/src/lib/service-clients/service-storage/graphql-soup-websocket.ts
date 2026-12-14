@@ -2,6 +2,7 @@ import { subscribeNativeNetworkStatus } from '@core/mobile/native-network-status
 import { fireAndForget } from '@core/util/fireAndForget';
 import { normalizedCacheResultMetadata } from '@graphql-cache/exchange/normalized-cache-exchange';
 import type { CacheHost } from '@graphql-cache/host/types';
+import { BRAND } from '@macro-inc/brand';
 import { type Span, Telemetry } from '@macro-inc/observability';
 import type { Client, OperationResult } from '@urql/core';
 import type { Result } from 'neverthrow';
@@ -312,7 +313,7 @@ export function createGraphqlSoupWebSocketUrlResolver({
   return async () => {
     if (bearerTokenAuth) {
       const apiToken = await getApiToken();
-      if (!apiToken) throw new Error('No Macro API token');
+      if (!apiToken) throw new Error(`No ${BRAND.displayName} API token`);
       return buildGraphqlSoupWebSocketUrl(dssHost, apiToken);
     }
 

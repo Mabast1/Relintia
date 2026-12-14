@@ -8,6 +8,7 @@ import type {
   UserItem,
 } from '@core/context/quickAccess/types';
 import type { CrmContactEntity } from '@entity';
+import { BRAND } from '@macro-inc/brand';
 import { type Accessor, createRoot, createSignal } from 'solid-js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CategoryFilter } from './types';
@@ -403,7 +404,7 @@ describe('command menu contact discovery', () => {
     expect(t.discovery.active?.()).toBe(true);
   });
 
-  it('prefers the Macro user sharing the email even when only the CRM name matched', () => {
+  it(`prefers the ${BRAND.displayName} user sharing the email even when only the CRM name matched`, () => {
     const t = setup('dms');
     const asher = user('asher@macro.com', 'Asher Smith');
     t.setUsers([asher]);

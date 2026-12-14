@@ -2,6 +2,7 @@ import { usePending } from '@app/observability/flow';
 import { toast } from '@core/component/Toast/Toast';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { thrownResultErrorHasCode } from '@core/util/result';
+import { BRAND } from '@macro-inc/brand';
 import {
   useJoinTeamByInviteLinkMutation,
   useTeamByInviteLinkQuery,
@@ -114,7 +115,7 @@ export function TeamInviteLinkAcceptance(props: { token: string }) {
           body={
             <>
               You've been invited to join{' '}
-              <span class="text-ink">{teamName()}</span> on Macro.
+              <span class="text-ink">{teamName()}</span> on {BRAND.displayName}.
             </>
           }
         >

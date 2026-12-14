@@ -5,6 +5,7 @@ import type { RestoreFocusDefault } from '@core/component/LexicalMarkdown/plugin
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
 import { setVirtualKeyboardVisible } from '@core/mobile/virtualKeyboard';
 import { $createQuoteNode, QuoteNode } from '@lexical/rich-text';
+import { BRAND } from '@macro-inc/brand';
 import { fireEvent, render, screen, waitFor } from '@solidjs/testing-library';
 import {
   createDraggable,
@@ -906,7 +907,9 @@ it.each([undefined, 'Describe what you want to build'])(
         selector={<button>Model</button>}
       />
     ));
-    expect(screen.getByTestId('editor').textContent).toBe('Message Macro AI');
+    expect(screen.getByTestId('editor').textContent).toBe(
+      `Message ${BRAND.displayName} AI`
+    );
   }
 );
 

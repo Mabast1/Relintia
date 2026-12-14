@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { SYSTEM_PROPERTY_IDS } from '@property/constants';
 import type { PropertyApiValues } from '@property/types';
 import { composeDraftInput } from '@queries/email/graphql/compose';
@@ -96,7 +97,7 @@ vi.mock('@app/features/block-agent/context/pending-session', () => ({
 vi.mock('@app/features/agents-view/queries/agent-roster-source', () => ({
   createAgentRosterSource: () => ({
     roster: () => [
-      { id: 'macro', kind: 'agent', name: 'Macro' },
+      { id: 'macro', kind: 'agent', name: BRAND.displayName },
       { id: 'writer', botId: 'writer', kind: 'agent', name: 'Writer' },
     ],
     loading: () => mocks.rosterLoading,

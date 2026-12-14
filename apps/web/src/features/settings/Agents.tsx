@@ -29,7 +29,7 @@ import { useChannelDirectory } from '@core/context/channels';
 import { useUserId } from '@core/context/user';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
 import { fireAndForget } from '@core/util/fireAndForget';
-import MacroLogo from '@icon/macro-logo.svg';
+import MacroLogo from '@icon/brand-logo.svg';
 import ArrowLeftIcon from '@icon/system/regular/arrow-left.svg';
 import ChatIcon from '@icon/system/regular/chat-circle.svg';
 import PencilIcon from '@icon/system/regular/pencil-simple.svg';
@@ -39,6 +39,7 @@ import TerminalIcon from '@icon/system/regular/terminal-window.svg';
 import TrashIcon from '@icon/system/regular/trash.svg';
 import UploadIcon from '@icon/system/regular/upload-simple.svg';
 import CursorIcon from '@icon/wide-cursor-ide.svg';
+import { BRAND } from '@macro-inc/brand';
 import {
   removeAgentApiKey,
   saveAgentApiKey,
@@ -168,7 +169,7 @@ const IN_MEMORY_HARNESS: ConnectedHarness = {
 function macroAgentSummary(): AgentSummary {
   return {
     id: MACRO_AGENT_BOT_ID,
-    name: 'Macro',
+    name: BRAND.displayName,
     tag: 'macro',
     instructions: '',
     whereItRuns: t('settingsAgents.inMacro'),

@@ -1,5 +1,6 @@
 import { t } from '@app/lib/i18n';
 import { groupChatName } from '@channel/group-chat-name';
+import { BRAND } from '@macro-inc/brand';
 import {
   type ChannelPlaceContent,
   channelPlace,
@@ -75,7 +76,7 @@ function actorName(
       { kind: 'agent' },
       (actor) => actor.name ?? getNotificationSenderFallbackName(latest)
     )
-    .with({ kind: 'macro' }, () => 'Macro')
+    .with({ kind: 'macro' }, () => BRAND.displayName)
     .with({ kind: 'other' }, () => undefined)
     .exhaustive();
 }
@@ -230,7 +231,7 @@ function describeNotification(
       subject: content ?? '',
     }))
     .with({ tag: 'ai_response' }, () => ({
-      action: 'Macro responded',
+      action: `${BRAND.displayName} responded`,
       subject: content ?? entityName,
     }))
     .with({ tag: 'ping' }, () => ({

@@ -10,6 +10,7 @@ import { TraceFlow, usePending } from '@app/observability/flow';
 import { useUserId } from '@core/context/user';
 import { fireAndForget } from '@core/util/fireAndForget';
 import Eye from '@icon/system/regular/eye.svg';
+import { BRAND } from '@macro-inc/brand';
 import { useNavigate, useSearchParams } from '@solidjs/router';
 import { Button, Layer } from '@ui';
 import { Show } from 'solid-js';
@@ -22,7 +23,7 @@ import { RespondView } from './views/respond-view';
 function RespondFooter() {
   return (
     <footer class="mx-auto flex w-full max-w-[680px] flex-col gap-1 px-4 pb-8 text-center text-[11px] text-ink-muted">
-      <p>Never submit passwords through Macro Forms.</p>
+      <p>Never submit passwords through {BRAND.displayName} Forms.</p>
       <p>
         <a
           href="mailto:abuse@macro.com?subject=Report%20a%20form"

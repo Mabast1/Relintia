@@ -1,4 +1,5 @@
 import * as uiOperations from '@app/observability/ui-operation';
+import { BRAND } from '@macro-inc/brand';
 import {
   cleanup,
   fireEvent,
@@ -190,7 +191,7 @@ describe('RespondView', () => {
     }
   });
 
-  it('shows the owner’s logo, cover and accent, and Macro’s look when none is set', () => {
+  it(`shows the owner’s logo, cover and accent, and ${BRAND.displayName}’s look when none is set`, () => {
     const plain = offsite();
     const branded = offsite();
     branded.form.branding = {
@@ -372,7 +373,7 @@ describe('RespondView', () => {
     ));
     expect(
       screen.getByText(
-        '“Your host” picks from Macro, which needs you to sign in.'
+        `“Your host” picks from ${BRAND.displayName}, which needs you to sign in.`
       )
     ).toBeTruthy();
   });

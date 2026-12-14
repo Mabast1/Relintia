@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import type en from './locales/en';
 
 /** The full message catalog; English defines its shape. */
@@ -72,18 +73,26 @@ export function pluralForm(
 }
 
 /**
+ * Values every message can use without passing them: `{{brand}}` is the
+ * product name from `@macro-inc/brand`, so messages never spell it out.
+ */
+const GLOBAL_PARAMS: TranslationParams = { brand: BRAND.displayName };
+
+/**
  * Replaces `{{name}}` placeholders, writing numbers for `locale`
- * (`1.234` in German). Unknown placeholders stay visible.
+ * (`1.234` in German). Unknown placeholders stay visible. `{{brand}}` is
+ * always filled with the product name.
  */
 export function formatMessage(
   template: string,
   params: TranslationParams | undefined,
   locale?: string
 ): string {
-  if (!params) return template;
+  if (!template.includes('{{')) return template;
+  const values = params ? { ...GLOBAL_PARAMS, ...params } : GLOBAL_PARAMS;
   return template.replace(PLACEHOLDER, (placeholder, name: string) => {
-    if (!(name in params)) return placeholder;
-    const value = params[name];
+    if (!(name in values)) return placeholder;
+    const value = values[name];
     return typeof value === 'number'
       ? value.toLocaleString(locale)
       : String(value);

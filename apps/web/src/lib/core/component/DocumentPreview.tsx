@@ -72,6 +72,7 @@ import TextTIcon from '@icon/system/regular/text-t.svg';
 import TrashSimple from '@icon/system/regular/trash-simple.svg';
 import UsersIcon from '@icon/system/regular/users.svg';
 import VideoCameraIcon from '@icon/system/regular/video-camera.svg';
+import { BRAND } from '@macro-inc/brand';
 import {
   isAccessiblePreviewItem,
   isCalendarEventPreviewItem,
@@ -985,7 +986,7 @@ export function DocumentPreviewContent(props: DocumentPreviewContentProps) {
             <Show when={canOpenInChat()}>
               <Dropdown.Item onSelect={handleOpenInChat}>
                 <SparkleIcon class="size-4" />
-                Ask Macro
+                Ask {BRAND.displayName}
               </Dropdown.Item>
             </Show>
             <Dropdown.CopyItem

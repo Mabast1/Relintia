@@ -4,6 +4,7 @@ import ArrowUpRightIcon from '@icon/system/regular/arrow-up-right.svg';
 import ArrowsClockwiseIcon from '@icon/system/regular/arrows-clockwise.svg';
 import CaretRightIcon from '@icon/system/regular/caret-right.svg';
 import FileZipIcon from '@icon/system/regular/file-zip.svg';
+import { BRAND } from '@macro-inc/brand';
 import { ActionDialogShell, Button, cn, Dialog } from '@ui';
 import { Skeleton } from '@ui/components/Skeleton';
 import {
@@ -440,7 +441,7 @@ export function ImportDialog(props: Props): JSX.Element {
             <ActionDialogShell.Header>
               <ActionDialogShell.Title>
                 {choosingMethod()
-                  ? 'Bring Slack to Macro'
+                  ? `Bring Slack to ${BRAND.displayName}`
                   : 'Import from Slack'}
               </ActionDialogShell.Title>
               <ActionDialogShell.Description>

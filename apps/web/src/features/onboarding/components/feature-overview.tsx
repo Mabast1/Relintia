@@ -1,5 +1,5 @@
 import { WorkspaceTexture } from '@app/components/WorkspaceTexture';
-import Logo from '@icon/macro-logo.svg';
+import Logo from '@icon/brand-logo.svg';
 import CRM from '@icon/system/regular/buildings.svg';
 import Calendar from '@icon/system/regular/calendar-blank.svg';
 import Chat from '@icon/system/regular/chats-circle.svg';
@@ -21,6 +21,7 @@ import { createSignal, createUniqueId, For, Show } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
 import { ContinueButton } from './controls';
 import './feature-overview.css';
+import { BRAND } from '@macro-inc/brand';
 
 // Matching connector names let StoryStage carry the actual welcome icons here.
 const features = [
@@ -187,7 +188,7 @@ function FeatureConstellation(
           ? 'Features to try first'
           : `${items()
               .map((feature) => feature.label)
-              .join(', ')}, connected in Macro`
+              .join(', ')}, connected in ${BRAND.displayName}`
       }
     >
       <div class="feature-flow-light" aria-hidden="true">

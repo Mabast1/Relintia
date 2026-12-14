@@ -1,6 +1,8 @@
 import { readEntityAppearance } from '../../entity-appearance/core/appearance';
+
 /** The forms service's wire shapes, projected into the feature's vocabulary and back. */
 
+import { BRAND } from '@macro-inc/brand';
 import type { ColumnKind } from '@service-storage/generated/schemas/columnKind';
 import type { Form } from '@service-storage/generated/schemas/form';
 import type { FormDetail as WireFormDetail } from '@service-storage/generated/schemas/formDetail';
@@ -292,7 +294,7 @@ export function toSubmitOutcome(outcome: SubmissionOutcome): SubmitOutcome {
     .exhaustive(() => ({
       kind: 'stopped',
       sectionId: '',
-      message: 'Update Macro to see whether your response was submitted.',
+      message: `Update ${BRAND.displayName} to see whether your response was submitted.`,
     }));
 }
 

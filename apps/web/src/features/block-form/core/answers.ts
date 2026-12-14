@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { match } from 'ts-pattern';
 import { brokenRuleColumns } from './form-layout';
 import type {
@@ -107,7 +108,7 @@ export function answerProblem(
       { type: 'clear' },
       () => undefined
     )
-    .exhaustive(() => 'Update Macro to answer this question.');
+    .exhaustive(() => `Update ${BRAND.displayName} to answer this question.`);
 }
 
 /** Every problem with a section's answers, in question order. */

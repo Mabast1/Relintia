@@ -6,12 +6,13 @@ export default {
   powerOnFailed: "Couldn't turn the computer on.",
   powerOffFailed: "Couldn't turn it off.",
   releaseFailed: "Couldn't release the computer. Try again.",
-  title: 'Macro computers',
+  title: '{{brand}} computers',
   loadFailed: "Could not load your team's computers. Try refreshing this page.",
-  getComputer: 'Get a Macro computer',
+  getComputer: 'Get a {{brand}} computer',
   continue: 'Continue',
   released: '{{name}} released',
-  claudeCreditsFailed: 'Could not switch to Macro credits. Please try again.',
+  claudeCreditsFailed:
+    'Could not switch to {{brand}} credits. Please try again.',
   claudeSignIn: 'Sign in with Claude',
   claudeInvalidCode:
     "Claude didn't accept that code. Get a new link and sign in again.",
@@ -20,7 +21,7 @@ export default {
   openClaudeSignIn: 'Open claude.ai',
   claudeSignInTitle: 'Sign in with Claude',
   claudeSignInDescription:
-    'Use your Claude Pro or Max plan on this computer instead of Macro credits.',
+    'Use your Claude Pro or Max plan on this computer instead of {{brand}} credits.',
   claudeStepOpen: 'Sign in on claude.ai',
   claudeStepPaste: 'Paste the code Claude shows you',
   claudeCodePlaceholder: 'Paste code',
@@ -39,23 +40,23 @@ export default {
   claudeLinkFailed: "Couldn't get a sign-in link from the computer.",
   claudeChecking: 'Checking with Claude. This can take a minute.',
   claudePreparingLink: 'Preparing the sign-in link…',
-  claudeSwitchTitle: 'Switch to Macro credits?',
+  claudeSwitchTitle: 'Switch to {{brand}} credits?',
   claudeSwitchBody:
-    "This computer signs out of Claude and runs on your team's Macro credits.",
-  claudeKeepCredits: 'Keep using Macro credits',
-  claudeSwitchToCredits: 'Switch to Macro credits',
-  claudeUseCreditsInstead: 'Use Macro credits instead',
+    "This computer signs out of Claude and runs on your team's {{brand}} credits.",
+  claudeKeepCredits: 'Keep using {{brand}} credits',
+  claudeSwitchToCredits: 'Switch to {{brand}} credits',
+  claudeUseCreditsInstead: 'Use {{brand}} credits instead',
   claudeCodeLabel: 'Paste the code Claude showed you',
   completeSignIn: 'Complete sign-in',
   claudeSignedIn: 'Signed in with Claude',
   claudeNotSignedIn: 'Claude: not signed in',
   claudeSharedAccount:
     'Everyone using this computer can use this sign-in. Revoke it any time in claude.ai settings.',
-  claudeCredits: 'Claude: Macro credits',
+  claudeCredits: 'Claude: {{brand}} credits',
   buying: 'Buying',
   stepCreating: 'Creating the computer',
   stepBooting: 'Starting up',
-  stepConnecting: 'Connecting to Macro',
+  stepConnecting: 'Connecting to {{brand}}',
   ready: 'Ready',
   settingUp: 'Setting up',
   waitingForCapacity: 'Waiting for space on the host',
@@ -64,12 +65,13 @@ export default {
   starting: 'Starting…',
   unhealthy: 'Not responding',
   unhealthyHint:
-    "It's back once it reconnects; Macro restarts it if it doesn't",
+    "It's back once it reconnects; {{brand}} restarts it if it doesn't",
   stopping: 'Turning off',
   stopped: 'Powered off',
   failed: 'Failed',
   failedBecause: 'Setup failed: {{reason}}',
-  failedHint: 'Macro is looking into it. Contact support if it stays failed.',
+  failedHint:
+    '{{brand}} is looking into it. Contact support if it stays failed.',
   retry: 'Retry',
   retrying: 'Retrying…',
   retryFailed: "Couldn't retry. Try again.",
@@ -96,13 +98,13 @@ export default {
   turnOffTitle: 'Turn off {{name}}?',
   turnOffBody:
     'Agents on this computer stop until it is turned back on. Its disk and everything on it are kept.',
-  switchToCredits: 'Switch to Macro credits',
-  switchToCreditsTitle: 'Switch {{name}} to Macro credits?',
+  switchToCredits: 'Switch to {{brand}} credits',
+  switchToCreditsTitle: 'Switch {{name}} to {{brand}} credits?',
   switchToCreditsBody:
-    "Claude Code on this computer signs out of Claude and runs on your team's Macro credits. This applies to everyone on the team who uses it.",
+    "Claude Code on this computer signs out of Claude and runs on your team's {{brand}} credits. This applies to everyone on the team who uses it.",
   switchToAccountTitle: 'Sign {{name}} in with Claude?',
   switchToAccountBody:
-    'Claude Code on this computer will use the Claude account you sign in with instead of Macro credits. This applies to everyone on the team who uses it.',
+    'Claude Code on this computer will use the Claude account you sign in with instead of {{brand}} credits. This applies to everyone on the team who uses it.',
   continueToSignIn: 'Continue',
   releaseNow: 'Release now',
   releaseDeletesAgents: {
@@ -115,7 +117,7 @@ export default {
   defaultAgentName: "{{name}}'s Agent",
   defaultAgentNameFallback: 'Agent',
   name: 'Name',
-  buyTitle: 'Get a Macro computer',
+  buyTitle: 'Get a {{brand}} computer',
   buy: 'Buy',
   buyReadyHeadsUp:
     "It's ready in a couple of seconds, on the list with the team's other computers.",
@@ -135,16 +137,16 @@ export default {
   loadingOffer: 'Loading the computer',
   soldOutTitle: 'No computers are available right now.',
   soldOutReason:
-    "Macro's hosts have no room for a new computer. Try again later.",
+    "{{brand}}'s hosts have no room for a new computer. Try again later.",
   setupProgressLabel: 'Setup progress',
   stageSignIn: 'Sign in to Claude',
   stepCreatingDone: 'Computer created',
   stepBootingDone: 'Started up',
-  stepConnectingDone: 'Connected to Macro',
+  stepConnectingDone: 'Connected to {{brand}}',
   stageSignInDone: 'Signed in to Claude',
   stageSkipped: '{{stage}} · skipped',
   skippedStep: 'skipped',
-  creditsStep: 'Macro credits',
+  creditsStep: '{{brand}} credits',
   signInWaitsForRetry:
     'Setup stopped before the computer came up, so there is no sign-in yet. Retry setup above; this step continues once the computer connects.',
   signInUnlocksLater:
@@ -160,7 +162,7 @@ export default {
     'Retry sets it up again. Contact support if it fails again.',
   failedCreating: "Couldn't create the computer",
   failedBooting: "Couldn't start the computer",
-  failedConnecting: "Couldn't connect the computer to Macro",
+  failedConnecting: "Couldn't connect the computer to {{brand}}",
   failedSetup: "Couldn't set up the computer",
   failedAgentStart: "The computer is up, but its agent didn't start",
   agentStartFailedDetails:
@@ -171,7 +173,7 @@ export default {
   setupFailureDetails: 'Details',
   retrySetup: 'Retry setup',
   setupFailedTitle: 'Setup failed',
-  signInSkipped: 'Not needed: the agent runs on Macro credits.',
+  signInSkipped: 'Not needed: the agent runs on {{brand}} credits.',
   buyAfterOfferLoads: 'Buy unlocks once the computer has loaded.',
   setupContinuesInBackground:
     'You can close this; setup carries on and the computer’s row shows its progress.',
@@ -179,15 +181,16 @@ export default {
     "Your computer is still starting. The sign-in link comes from the computer, so this step unlocks by itself once it connects; you'll open claude.ai, sign in, and paste a code back here.",
   setupSteps: 'Setup steps',
   signInToClaude: 'Sign in to Claude',
-  signInTabTitle: '● Paste your Claude code — Macro',
+  signInTabTitle: '● Paste your Claude code — {{brand}}',
   setupAgentTitle: "Let's set up an agent on it",
   agentName: 'Agent name',
   claudeChoice: 'Which Claude should it use?',
   claudeOwnChoice: 'Your Claude account',
   claudeOwnChoiceHint:
     'Sign in with Claude Pro or Max. Everyone on the team uses this account on this computer.',
-  claudeCreditsChoice: 'Macro credits',
-  claudeCreditsChoiceHint: "Runs on Macro's API key and your team's credits.",
+  claudeCreditsChoice: '{{brand}} credits',
+  claudeCreditsChoiceHint:
+    "Runs on {{brand}}'s API key and your team's credits.",
   setupDoneTitle: '{{agent}} is ready',
   setupReadyBody: 'It runs on {{computer}}. Say hi to get started.',
   setupReadyBodyForAgent:
@@ -209,17 +212,17 @@ export default {
   getComputerValue: "A hosted computer where your team's agents run.",
   getComputerValueShort: 'Hosted, always on',
   factAlwaysOn: 'Always on, never sleeps',
-  factClaudePlans: 'Runs on your Claude plan or Macro credits',
+  factClaudePlans: 'Runs on your Claude plan or {{brand}} credits',
   factIncluded: 'Included with your plan',
   includedReadyInMinutes: 'Included with your plan · ready in minutes',
   includedWithPlan:
     'Included with your team plan. It stays until you release it.',
   getComputerLine:
-    'A full computer, with your Claude sub, and a Macro agent, ready to go',
+    'A full computer, with your Claude sub, and a {{brand}} agent, ready to go',
   trialBlocked:
     'Computers can be added once your trial ends and your team is on a paid plan.',
   noPaidPlan:
-    'Computers need a paid Macro plan. Your team does not have one yet.',
+    'Computers need a paid {{brand}} plan. Your team does not have one yet.',
   rolloutDisabled: "Computers aren't available for this account yet.",
   errorForbidden: "You can't change this computer. Ask a team owner or admin.",
   trialBillingAction: 'Go to Billing',
@@ -231,16 +234,17 @@ export default {
   offerTimedOut: 'Loading the computer took too long. Try again.',
   errorBillingProvider:
     "Couldn't check your team's plan. Try again in a moment.",
-  errorTimedOut: 'Macro took too long to answer. Try again.',
-  errorNetwork: "Couldn't reach Macro. Check your connection and try again.",
+  errorTimedOut: '{{brand}} took too long to answer. Try again.',
+  errorNetwork:
+    "Couldn't reach {{brand}}. Check your connection and try again.",
   errorSalesUnavailable:
     "Computers can't be bought right now. Try again later.",
   errorNameMismatch: "The name you typed doesn't match this computer.",
-  runAgentsTitle: 'Run coding agents on a Macro computer',
-  newComputer: 'New Macro computer',
-  onComputer: 'On a Macro computer',
+  runAgentsTitle: 'Run coding agents on a {{brand}} computer',
+  newComputer: 'New {{brand}} computer',
+  onComputer: 'On a {{brand}} computer',
   onComputerHint:
-    'A cloud machine Macro runs for your team, with Claude Code ready to go.',
-  computerKind: 'Macro computer',
+    'A cloud machine {{brand}} runs for your team, with Claude Code ready to go.',
+  computerKind: '{{brand}} computer',
   modelsWhenOn: 'Models load when the computer is turned on.',
 };

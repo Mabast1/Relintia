@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { initSync } from '@ironcalc/wasm';
+import { BRAND } from '@macro-inc/brand';
 import { createInitializedSpreadsheetCalculator } from '@macro-inc/spreadsheet/calculation';
 import {
   importSpreadsheetSheets,
@@ -14,8 +15,7 @@ import type { WorkbookFileSheet } from './workbook-file-types';
 import { inspectXlsxArchive } from './xlsx-archive';
 import { decodeXlsx, encodeXlsx } from './xlsx-codec';
 
-const VBA_WARNING =
-  'VBA macros are not imported. Cells, formulas and formatting are; the macros do not run in Macro.';
+const VBA_WARNING = `VBA macros are not imported. Cells, formulas and formatting are; the macros do not run in ${BRAND.displayName}.`;
 const MACRO_SHEET_WARNING = 'Excel 4.0 macro sheets are not imported.';
 const CONTROLS_WARNING = 'Form and ActiveX controls are not imported.';
 
@@ -164,7 +164,7 @@ describe('macro-enabled workbook import', () => {
     );
   });
 
-  it("still refuses macros in Macro's own export check", async () => {
+  it(`still refuses macros in ${BRAND.displayName}'s own export check`, async () => {
     expect(() => inspectXlsxArchive(fixture('poi-simple-macro.xlsm'))).toThrow(
       'must not contain macros'
     );

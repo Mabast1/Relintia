@@ -1,4 +1,5 @@
 import HashIcon from '@icon/system/regular/hash.svg';
+import { BRAND } from '@macro-inc/brand';
 import CheckCircleIcon from '@phosphor-icons/core/assets/fill/check-circle-fill.svg?component-solid';
 import type { Bot } from '@service-storage/generated/schemas/bot';
 import { Button, Surface } from '@ui';
@@ -78,7 +79,7 @@ export function BotCreationResult(props: {
               <CredentialField
                 label="Bot token"
                 value={token()}
-                help="Use with the Macro SDK, or send as x-macro-channel-bot-token for webhooks."
+                help={`Use with the ${BRAND.displayName} SDK, or send as x-macro-channel-bot-token for webhooks.`}
               />
               <Show when={props.channels[0]}>
                 {(channel) => (
