@@ -32,11 +32,26 @@ it('keeps browser image URLs proxied but gives the agent a fetchable hosted URL'
     './servers'
   );
   expect(staticFileIdEndpoint('test-image')).toBe(
-    'https://localhost:3003/__macro_dev/static/file/test-image'
+    'https://localhost:3003/__macro_dev/relintia/static-file/file/test-image'
   );
   expect(staticFileReferenceEndpoint('test-image')).toBe(
-    'https://static-file-service-dev.macro.com/file/test-image'
+    'https://app.relintia.com/static-file/file/test-image'
   );
+});
+
+it('points hosted builds at the Relintia server, one origin for every service', async () => {
+  vi.stubEnv('MODE', 'production');
+  vi.resetModules();
+  const { SERVER_HOSTS, SYNC_SERVICE_HOSTS } = await import('./servers');
+  expect(SERVER_HOSTS['auth-service']).toBe('https://app.relintia.com/auth');
+  expect(SERVER_HOSTS['websocket-service']).toBe(
+    'wss://app.relintia.com/websocket'
+  );
+  expect(SERVER_HOSTS['auth-logout']).toBe('/app/login');
+  expect(SYNC_SERVICE_HOSTS).toEqual({
+    worker: 'https://app.relintia.com/sync',
+    ws: 'wss://app.relintia.com/sync',
+  });
 });
 
 it('preserves local-stack image references for the local attachment resolver', async () => {

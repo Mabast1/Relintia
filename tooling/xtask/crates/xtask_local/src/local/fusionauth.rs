@@ -36,7 +36,8 @@ fn read_lambda(file: xtask_paths::RepoFile<'static>) -> Result<String> {
 /// Google sign-in and the email connect flows work locally,
 /// `github` the `github` IdP that `POST /link/github` resolves, and
 /// `microsoft` (the stack's Outlook emulator) the `microsoft` IdP that Sign
-/// in with Microsoft and `POST /link/outlook` resolve; the
+/// in with Microsoft and `POST /link/outlook` resolve, and `mail` a real SMTP
+/// server for login codes in place of Mailpit; the
 /// generated file is gitignored, and the init-snapshot key hashes it, so
 /// adding/removing any of them re-inits the stack automatically.
 pub fn write_kickstart(
@@ -44,6 +45,7 @@ pub fn write_kickstart(
     google: Option<&kickstart::GoogleIdp>,
     github: Option<&kickstart::GithubIdp>,
     microsoft: Option<&kickstart::MicrosoftIdp>,
+    mail: Option<&kickstart::Mail>,
 ) -> Result<()> {
     let dir = gen_compose::kickstart_dir(instance);
     std::fs::create_dir_all(&dir)
@@ -59,6 +61,9 @@ pub fn write_kickstart(
     if let Some(microsoft) = microsoft {
         let lambda = read_lambda(MICROSOFT_RECONCILE_LAMBDA)?;
         kickstart::add_microsoft_idp(&mut doc, microsoft, &lambda);
+    }
+    if let Some(mail) = mail {
+        kickstart::set_mail(&mut doc, mail);
     }
     let json = serde_json::to_string_pretty(&doc)? + "\n";
     std::fs::write(dir.join("kickstart.json"), json)

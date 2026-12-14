@@ -7,6 +7,8 @@
 const name = 'Relintia';
 const trademark = '™';
 const domain = 'relintia.com';
+/** Relintia's own server: it serves the app and every backend route. */
+const serverOrigin = `https://app.${domain}`;
 
 export const BRAND = {
   /** The bare product name, for places that must not carry a mark (ids, file names, bundle names). */
@@ -23,6 +25,15 @@ export const BRAND = {
   tagline: `${name}${trademark} replaces 27+ apps with a cohesive, fast, workspace for your whole company.`,
   /** Short description for the window title and manifest. */
   description: `${name}${trademark} workspace`,
+  /**
+   * Relintia's own backend. One server (see `docs/relintia/self-hosting.md`)
+   * serves the app and every backend route on one origin, under the same path
+   * prefixes as the local stack's proxy (`/auth`, `/dss`, `/sync`, ...).
+   */
+  backend: {
+    /** The server's public origin. */
+    origin: serverOrigin,
+  },
   colors: {
     /** The logo's color. */
     accent: '#7C5CFF',

@@ -1,11 +1,9 @@
+import { BRAND } from '@macro-inc/brand';
+
 /** Fixed upstreams for the standalone Vite development proxy. */
 export const DEVELOPMENT_PROXY_TARGETS = {
-  gateway: 'https://dev-gateway.macro.com',
-  websocket: 'https://services-dev.macro.com',
-  static: 'https://static-file-service-dev.macro.com',
-  pdf: 'https://pdf-service-dev.macro.com',
-  sync: 'https://sync-service-dev3.macroverse.workers.dev',
-  editing: 'https://ai-editing-worker-dev.macroverse.workers.dev',
+  // Relintia's own server: every backend route is a path on this one origin.
+  relintia: BRAND.backend.origin,
   // The machine's local LGTM collector (`just run_local` starts it).
   otlp: 'http://localhost:4318',
 } as const;
