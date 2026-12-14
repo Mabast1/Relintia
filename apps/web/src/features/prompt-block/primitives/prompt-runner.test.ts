@@ -1,4 +1,5 @@
 import type { RosterAgent } from '@app/features/agents-view/core/roster';
+import { BRAND } from '@macro-inc/brand';
 import { createRoot, createSignal } from 'solid-js';
 import { describe, expect, it, vi } from 'vitest';
 import type {
@@ -10,11 +11,11 @@ import { createPromptRunner } from './prompt-runner';
 const MACRO: RosterAgent = {
   id: 'macro',
   kind: 'agent',
-  name: 'Macro',
+  name: BRAND.displayName,
   handle: 'macro',
   harness: 'in-memory',
   share: 'system',
-  runtime: { label: 'Macro', connected: true },
+  runtime: { label: BRAND.displayName, connected: true },
 };
 
 const RESEARCHER: RosterAgent = {
@@ -25,7 +26,7 @@ const RESEARCHER: RosterAgent = {
   handle: 'researcher',
   harness: 'in-memory',
   share: 'team',
-  runtime: { label: 'Macro', connected: true },
+  runtime: { label: BRAND.displayName, connected: true },
 };
 
 const CURSOR: RosterAgent = {
@@ -71,7 +72,7 @@ function setup(overrides: Partial<PromptBlockContext> = {}) {
 }
 
 describe('createPromptRunner', () => {
-  it('starts on Auto and sends a chat prompt to Macro', async () => {
+  it(`starts on Auto and sends a chat prompt to ${BRAND.displayName}`, async () => {
     const { runner, started, chooseMode } = setup();
 
     expect(runner.choice()).toBe('auto');
@@ -109,7 +110,7 @@ describe('createPromptRunner', () => {
     ]);
   });
 
-  it('starts on Macro where Auto is off', async () => {
+  it(`starts on ${BRAND.displayName} where Auto is off`, async () => {
     const { runner, started, chooseMode } = setup({
       autoAvailable: () => false,
     });

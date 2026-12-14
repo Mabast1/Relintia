@@ -4,6 +4,7 @@ import PencilIcon from '@icon/system/regular/pencil-simple.svg';
 import PlusIcon from '@icon/system/regular/plus.svg';
 import TrashIcon from '@icon/system/regular/trash.svg';
 import { DropdownMenu as KobalteDropdownMenu } from '@kobalte/core/dropdown-menu';
+import { BRAND } from '@macro-inc/brand';
 import { ThemeChipPill } from '@theme/components/ThemeChipPill';
 import { ThemeChips } from '@theme/components/ThemeChips';
 import { ThemeEditor } from '@theme/components/ThemeEditor';
@@ -498,7 +499,7 @@ export function Appearance() {
       <SettingsPage title="Appearance">
         <SettingsSection
           title="Color Theme"
-          description="Choose how Macro looks on your screen."
+          description={`Choose how ${BRAND.displayName} looks on your screen.`}
         >
           <div
             class="mx-auto w-full max-w-lg py-2"

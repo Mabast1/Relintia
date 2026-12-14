@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import {
   attachCalendarMacroCall,
@@ -10,7 +11,7 @@ import {
 const URL = 'https://macro.com/app/meet/8m8mGwzHqxzYjeIN5-nJRquRbzyTEhGF';
 const SETUP_URL = URL.replace('/meet/', '/meet/join/');
 
-describe('Macro calendar call links', () => {
+describe(`${BRAND.displayName} calendar call links`, () => {
   it('recognizes shared links in invitations and drops autojoin parameters', () => {
     expect(
       calendarMacroCallUrl({
@@ -37,7 +38,7 @@ describe('Macro calendar call links', () => {
     }
   });
 
-  it('distinguishes generated invitation content from independently pasted Macro URLs', () => {
+  it(`distinguishes generated invitation content from independently pasted ${BRAND.displayName} URLs`, () => {
     expect(
       calendarGeneratedMacroCallUrl({
         location: URL,
@@ -50,7 +51,9 @@ describe('Macro calendar call links', () => {
       )
     ).toBe(URL);
     expect(
-      calendarGeneratedMacroCallUrl({ description: `Join Macro call: ${URL}` })
+      calendarGeneratedMacroCallUrl({
+        description: `Join ${BRAND.displayName} call: ${URL}`,
+      })
     ).toBe(URL);
   });
   it('rejects lookalike sites, credentials, unsafe protocols and malformed routes', () => {
@@ -115,7 +118,7 @@ describe('Macro calendar call links', () => {
     expect(
       removeCalendarMacroCall(
         {
-          description: `<p>Agenda</p><p>Join Macro call: <a href="${trackedUrl}">${trackedUrl}</a></p>`,
+          description: `<p>Agenda</p><p>Join ${BRAND.displayName} call: <a href="${trackedUrl}">${trackedUrl}</a></p>`,
           location: 'Room 2',
         },
         URL
@@ -123,11 +126,11 @@ describe('Macro calendar call links', () => {
     ).toEqual({ description: '<p>Agenda</p>', location: 'Room 2' });
   });
 
-  it('hides generated Macro invitations even when the series URL differs', () => {
+  it(`hides generated ${BRAND.displayName} invitations even when the series URL differs`, () => {
     expect(
       removeCalendarMacroCall(
         {
-          description: `<p>Join Macro call: <a href="${SETUP_URL}">${SETUP_URL}</a></p>`,
+          description: `<p>Join ${BRAND.displayName} call: <a href="${SETUP_URL}">${SETUP_URL}</a></p>`,
           location: 'Room 2',
         },
         URL

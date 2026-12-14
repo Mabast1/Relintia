@@ -1,4 +1,5 @@
 import { fireAndForget } from '@core/util/fireAndForget';
+import { BRAND } from '@macro-inc/brand';
 import { Button } from '@ui';
 import { createSignal, For, Show } from 'solid-js';
 import type { MessageOperationSource } from '../context/message-operation-source';
@@ -10,7 +11,7 @@ import {
 } from '../core/message-operation';
 
 const labels: Record<MessageResolutionAction, string> = {
-  keep_local: 'Keep Macro version',
+  keep_local: `Keep ${BRAND.displayName} version`,
   use_provider: 'Use mailbox version',
   recheck: 'Check again',
   retry_send: 'Retry send',
@@ -111,8 +112,8 @@ export function MessageOperationRecovery(props: {
                     : decision()?.action === 'retry_send'
                       ? 'Send this email again? The earlier attempt may already have reached its recipients.'
                       : decision()?.action === 'use_provider'
-                        ? 'Replace the saved Macro draft with the mailbox version?'
-                        : 'Replace the mailbox draft with the saved Macro version?'}
+                        ? `Replace the saved ${BRAND.displayName} draft with the mailbox version?`
+                        : `Replace the mailbox draft with the saved ${BRAND.displayName} version?`}
                 </p>
                 <Show
                   when={

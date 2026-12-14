@@ -9,6 +9,7 @@ vi.mock('@core/codex/flag', () => ({
  */
 
 import { ThrownResultError } from '@core/util/result';
+import { BRAND } from '@macro-inc/brand';
 import { useAgentModelsQuery } from '@queries/agents/models';
 import { invalidateHarnesses } from '@queries/harnesses/harnesses';
 import type { LoadAgentModelsResponse } from '@service-agent-harness/generated/schemas';
@@ -340,13 +341,19 @@ describe('Harness', () => {
     }
   );
 
-  it('lists Macro Agent and Cursor in the harness list', () => {
+  it(`lists ${BRAND.displayName} Agent and Cursor in the harness list`, () => {
     render(() => <Harness />);
 
-    expect(screen.getByRole('heading', { name: 'Macro Agent' })).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { name: `${BRAND.displayName} Agent` })
+    ).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Cursor' })).toBeTruthy();
     expect(
-      screen.getByText(/Uses official Macro tools and MCPs to get the job done/)
+      screen.getByText(
+        new RegExp(
+          String.raw`Uses official ${BRAND.displayName} tools and MCPs to get the job done`
+        )
+      )
     ).toBeTruthy();
   });
 
@@ -643,7 +650,7 @@ describe('Harness', () => {
     expect(invalidateHarnesses).toHaveBeenCalled();
   });
 
-  it('lists a Macro computer only under Macro computers, without Remove or Rename', () => {
+  it(`lists a ${BRAND.displayName} computer only under ${BRAND.displayName} computers, without Remove or Rename`, () => {
     harnessMocks.query.data = [
       { ...REGISTERED_HARNESS, access: 'owner', computer_id: 'computer-1' },
     ];
@@ -654,7 +661,7 @@ describe('Harness', () => {
     expect(screen.queryByRole('button', { name: 'Rename' })).toBeNull();
   });
 
-  it('never offers Share or Remove on a Macro computer, even with computers off', () => {
+  it(`never offers Share or Remove on a ${BRAND.displayName} computer, even with computers off`, () => {
     teamComputers.enabled = false;
     harnessMocks.query.data = [
       { ...REGISTERED_HARNESS, access: 'owner', computer_id: 'computer-1' },

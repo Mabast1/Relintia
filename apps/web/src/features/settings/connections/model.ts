@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import type { Connector, ConnectorStatus } from '@queries/connectors';
 import { Result } from 'neverthrow';
 import { match } from 'ts-pattern';
@@ -68,21 +69,19 @@ export const CURATED_AI: Record<
 > = {
   github: {
     title: 'GitHub',
-    outcome:
-      'Macro AI can answer questions about your repos, pull requests, and issues.',
+    outcome: `${BRAND.displayName} AI can answer questions about your repos, pull requests, and issues.`,
   },
   linear: {
     title: 'Linear',
-    outcome:
-      'Macro AI can create, read, and update Linear issues without leaving Macro.',
+    outcome: `${BRAND.displayName} AI can create, read, and update Linear issues without leaving ${BRAND.displayName}.`,
   },
   notion: {
     title: 'Notion',
-    outcome: 'Macro AI can search your pages and wikis.',
+    outcome: `${BRAND.displayName} AI can search your pages and wikis.`,
   },
   slack: {
     title: 'Slack',
-    outcome: 'Macro AI can search conversations and post updates for you.',
+    outcome: `${BRAND.displayName} AI can search conversations and post updates for you.`,
   },
 };
 

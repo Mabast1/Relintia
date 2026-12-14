@@ -1,4 +1,5 @@
 import type { CacheHost } from '@graphql-cache/index';
+import { BRAND } from '@macro-inc/brand';
 import { CACHE_READ_DEADLINE_MS } from '@queries/cache-read';
 import { mapCalendarOccurrence as restItem } from '@queries/calendar/graphql/map';
 import { setActiveCalendarSyncController } from '@queries/calendar/graphql/sync-controller';
@@ -499,7 +500,7 @@ describe('upcoming calendar events source', () => {
     expect(result.events()).toEqual([]);
   });
 
-  it('keeps recurring occurrences and recognizes embedded Macro links', async () => {
+  it(`keeps recurring occurrences and recognizes embedded ${BRAND.displayName} links`, async () => {
     const macroUrl = 'https://macro.com/app/meet/valid-token-1234567890';
     respond(
       [1, 2, 3, 4, 5].map((day) =>

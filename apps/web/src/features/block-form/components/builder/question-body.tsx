@@ -1,4 +1,5 @@
 import CheckSquare from '@icon/system/regular/check-square.svg';
+import { BRAND } from '@macro-inc/brand';
 import { For, type JSX, Match, Show, Switch } from 'solid-js';
 import type { FormColumn, FormOption } from '../../core/form-model';
 import type { QuestionTypeId } from '../../core/question-types';
@@ -94,7 +95,7 @@ export function QuestionPreview(props: {
         <FauxField>Pick a document</FauxField>
       </Match>
       <Match when={props.type === 'entity'}>
-        <FauxField>Pick from Macro</FauxField>
+        <FauxField>Pick from {BRAND.displayName}</FauxField>
       </Match>
       <Match when={props.type === 'relation'}>
         <FauxField>

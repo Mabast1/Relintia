@@ -1,4 +1,5 @@
 import type { ChannelThreadEntity, WithNotification } from '@entity';
+import { BRAND } from '@macro-inc/brand';
 import type { UnifiedNotification } from '@notifications/types';
 import { cleanup, fireEvent, render } from '@solidjs/testing-library';
 import { createSignal, type JSX } from 'solid-js';
@@ -184,11 +185,11 @@ describe('Home channel reply row', () => {
     expect(row.textContent).toContain('Eric in #bug-reports');
 
     setNotifications([
-      replyNotification(null, 'Macro'),
+      replyNotification(null, BRAND.displayName),
       documentMention,
       reply,
     ]);
-    expect(row.textContent).toContain('Macro in #bug-reports');
+    expect(row.textContent).toContain(`${BRAND.displayName} in #bug-reports`);
   });
 
   it('does not attribute an unnamed bot reply to the thread author', () => {
@@ -333,7 +334,7 @@ describe('Home document comment row', () => {
                   content: {
                     commentId: 'comment-1',
                     documentName: 'Plan',
-                    senderDisplayName: 'Macro',
+                    senderDisplayName: BRAND.displayName,
                   },
                 },
               },
@@ -344,7 +345,9 @@ describe('Home document comment row', () => {
       />
     )).container.querySelector<HTMLElement>('[data-home-item]')!;
 
-    expect(row.textContent).toContain('Macro replied on Recent chat');
+    expect(row.textContent).toContain(
+      `${BRAND.displayName} replied on Recent chat`
+    );
     expect(row.textContent).not.toContain('Someone');
   });
 });

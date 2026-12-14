@@ -134,7 +134,7 @@ export default {
     agentHint: 'Sesi agen khusus',
     routineLabel: 'Rutinitas',
     routineDescription:
-      'Jalankan model atau agen sesuai jadwal atau aktivitas di Macro',
+      'Jalankan model atau agen sesuai jadwal atau aktivitas di {{brand}}',
     routineHint: 'Jadwal dan pemicu aktivitas',
     databaseLabel: 'Database',
     databaseDescription: 'Buat database',
@@ -340,7 +340,7 @@ export default {
     projectShortTagline: 'Atur tugas terkait',
     reminderTagline: 'Ingatkan diri sendiri pada waktu pilihan Anda',
     reminderDetails:
-      'Atur pengingat untuk hal yang ingin Anda tinjau lagi.\nPilih waktunya dan biarkan Macro mengingatkan Anda.',
+      'Atur pengingat untuk hal yang ingin Anda tinjau lagi.\nPilih waktunya dan biarkan {{brand}} mengingatkan Anda.',
     reminderExample1: 'Telepon balik',
     reminderExample2: 'Cek lagi hari Jumat',
     reminderExample3: 'Perpanjang lisensi',
@@ -665,16 +665,16 @@ export default {
     updateAvailable: 'Update tersedia',
     updateNewVersionTitle: 'Versi baru tersedia',
     updateWebDescription:
-      'Versi baru Macro sudah siap. Muat ulang halaman untuk menggunakannya.',
+      'Versi baru {{brand}} sudah siap. Muat ulang halaman untuk menggunakannya.',
     updateWebFailedLoadDescription:
-      'Sebagian Macro tidak dapat dimuat karena versi baru telah dirilis. Muat ulang halaman untuk menggunakannya.',
+      'Sebagian {{brand}} tidak dapat dimuat karena versi baru telah dirilis. Muat ulang halaman untuk menggunakannya.',
     updateReload: 'Muat ulang',
     updateDesktopReadyTitle: 'Update aplikasi desktop siap',
     updateNativeDescription:
-      'Mulai ulang Macro untuk menginstalnya, atau lanjutkan bekerja dan update akan diinstal saat Anda keluar.',
+      'Mulai ulang {{brand}} untuk menginstalnya, atau lanjutkan bekerja dan update akan diinstal saat Anda keluar.',
     updateRestartAndUpdate: 'Mulai ulang dan update',
     updateNativePreparingDescription:
-      'Menyimpan pekerjaan Anda sebelum Macro dimulai ulang untuk menginstal update.',
+      'Menyimpan pekerjaan Anda sebelum {{brand}} dimulai ulang untuk menginstal update.',
     updatePreparingRestart: 'Bersiap memulai ulang…',
   },
   notificationsInbox: {
@@ -685,7 +685,7 @@ export default {
     promptNotNow: 'Nanti saja',
     blocked: 'Izinkan notifikasi, lalu coba lagi.',
     blockedMac:
-      'Buka Pengaturan Sistem → Pemberitahuan → Macro, lalu aktifkan Izinkan pemberitahuan.',
+      'Buka Pengaturan Sistem → Pemberitahuan → {{brand}}, lalu aktifkan Izinkan pemberitahuan.',
   },
   settingsLanguage: {
     sectionTitle: 'Bahasa',
@@ -696,7 +696,7 @@ export default {
     yourLanguage: 'Bahasa Anda',
     yourLanguageDescription: 'Menggantikan bahasa tim hanya untuk Anda.',
     yourLanguageNoTeamDescription:
-      'Bahasa yang digunakan Macro untuk Anda. Otomatis mengikuti browser Anda.',
+      'Bahasa yang digunakan {{brand}} untuk Anda. Otomatis mengikuti browser Anda.',
     useTeamLanguage: 'Gunakan bahasa tim ({{language}})',
     automatic: 'Otomatis ({{language}})',
     teamAutomatic: 'Otomatis (bahasa browser masing-masing orang)',
@@ -894,11 +894,11 @@ export default {
     personal: 'Pribadi',
   },
   bookingPage: {
-    backToMacro: 'Kembali ke Macro',
-    brandLabel: 'Macro Penjadwalan',
+    backToMacro: 'Kembali ke {{brand}}',
+    brandLabel: '{{brand}} Penjadwalan',
     brandProduct: 'Penjadwalan',
     language: 'Bahasa',
-    schedulingByMacro: 'Penjadwalan oleh Macro',
+    schedulingByMacro: 'Penjadwalan oleh {{brand}}',
     pageLoading: 'Memuat halaman pemesanan…',
     pageUnavailable: 'Halaman pemesanan ini tidak tersedia.',
     pageUnreachable: 'Halaman pemesanan ini tidak dapat dimuat.',
@@ -906,7 +906,7 @@ export default {
     findATime: 'Cari waktu untuk bertemu',
     chooseMeeting: 'Pilih rapat',
     noEvents: 'Tidak ada acara yang dapat dipesan saat ini.',
-    macroCall: 'Panggilan Macro',
+    macroCall: 'Panggilan {{brand}}',
     videoMeeting: 'Rapat video',
     meeting: 'Rapat',
     selectedTime: 'Waktu pilihan Anda',
@@ -1065,7 +1065,7 @@ export default {
     copyAvailabilityCopyFailed: 'Gagal menyalin ketersediaan',
     watchTutorial: 'Tonton tutorial',
     watchTutorialDescription:
-      'Tonton tutorial: Pelajari cara menggunakan Macro Calendar, {{length}}',
+      'Tonton tutorial: Pelajari cara menggunakan {{brand}} Calendar, {{length}}',
     dismissTutorial: 'Tutup',
     upcomingEvents: 'Acara mendatang',
     tomorrow: 'Besok',
@@ -1099,7 +1099,7 @@ export default {
     settingsMenuConnectAccountDetail: 'Email dan kalender sekaligus',
     turnOffTitle: 'Nonaktifkan kalender',
     turnOffDescription:
-      'Nonaktifkan kalender untuk {{email}}? Macro akan menghapus salinan acara ini dan melepaskan akses kalender. Kalender Anda di penyedia tidak berubah dan email tetap disinkronkan, tetapi untuk mengaktifkan kalender lagi, Anda harus memberikan akses lagi.',
+      'Nonaktifkan kalender untuk {{email}}? {{brand}} akan menghapus salinan acara ini dan melepaskan akses kalender. Kalender Anda di penyedia tidak berubah dan email tetap disinkronkan, tetapi untuk mengaktifkan kalender lagi, Anda harus memberikan akses lagi.',
     turnOffPending:
       'Menonaktifkan kalender dan menghapus acara yang disinkronkan…',
     turnOffConfirm: 'Nonaktifkan',
@@ -1131,11 +1131,11 @@ export default {
     setupConnectAction: 'Hubungkan kalender',
     setupPermissionTitle: 'Aktifkan kalender',
     setupPermissionDescription:
-      'Berikan akses kalender untuk menampilkan acara Anda di Macro.',
+      'Berikan akses kalender untuk menampilkan acara Anda di {{brand}}.',
     setupPermissionAction: 'Berikan akses',
     setupDisabledTitle: 'Kalender nonaktif',
     setupDisabledDescription:
-      'Berikan akses kalender lagi untuk menampilkan acara Anda di Macro.',
+      'Berikan akses kalender lagi untuk menampilkan acara Anda di {{brand}}.',
     setupDisabledAction: 'Aktifkan',
     setupReauthTitle: 'Hubungkan ulang kalender',
     setupReauthDescription:
@@ -1144,10 +1144,10 @@ export default {
     setupStoppedTitle: 'Kalender berhenti menyinkronkan',
     setupStoppedTitleFor: 'Kalender untuk {{address}} berhenti menyinkronkan',
     setupStoppedDescription:
-      'Hubungkan ulang untuk menampilkan acaranya di Macro lagi.',
+      'Hubungkan ulang untuk menampilkan acaranya di {{brand}} lagi.',
     syncingTitle: 'Menyinkronkan kalender Anda…',
     syncingDescription:
-      'Acara sedang diimpor. Proses ini mungkin memerlukan waktu. Sementara itu, Anda tetap dapat menggunakan Macro seperti biasa.',
+      'Acara sedang diimpor. Proses ini mungkin memerlukan waktu. Sementara itu, Anda tetap dapat menggunakan {{brand}} seperti biasa.',
     rangeUnavailable:
       'Acara kalender tidak tersedia untuk rentang tanggal ini.',
     team: 'Tim',
@@ -1233,17 +1233,17 @@ export default {
     sharingSaveFailed: 'Tidak dapat memperbarui berbagi kalender',
     teamSharing: 'Berbagi dengan tim',
     teamSharingDescription:
-      'Apa yang dapat dilihat rekan tim di Macro. Berbagi di Google Calendar atau Outlook tetap sama.',
+      'Apa yang dapat dilihat rekan tim di {{brand}}. Berbagi di Google Calendar atau Outlook tetap sama.',
     settingsPageDescription:
       'Kelola akun yang terhubung, visibilitas dan warna kalender, serta kalender mana yang membuat Anda sibuk.',
     settingsLoadingConnections: 'Memuat koneksi kalender…',
     settingsConnectFailed: 'Gagal menghubungkan kalender Anda. Coba lagi.',
     connectedCalendars: 'Kalender yang terhubung',
     connectedCalendarsDescription:
-      'Hubungkan akun Anda, lalu pilih kalender mana yang muncul di Macro dan mana yang membuat Anda sibuk.',
+      'Hubungkan akun Anda, lalu pilih kalender mana yang muncul di {{brand}} dan mana yang membuat Anda sibuk.',
     calendarAccounts: 'Akun kalender',
     calendarAccountsDescription: 'Satukan kalender kerja dan pribadi.',
-    calendarAccountsGrantAccess: 'Berikan Macro akses ke {{email}}.',
+    calendarAccountsGrantAccess: 'Berikan {{brand}} akses ke {{email}}.',
     connectingAccount: 'Menghubungkan…',
     connectAccountButton: 'Hubungkan akun',
     connectAccountAction: 'Hubungkan',
@@ -1251,7 +1251,8 @@ export default {
     accountDefaultColor: 'Warna default untuk {{email}}',
     connectAccountCalendar: 'Hubungkan kalender',
     disconnectAccount: 'Putuskan koneksi',
-    accountNeedsAccess: 'Hubungkan untuk memberi Macro akses ke kalender ini.',
+    accountNeedsAccess:
+      'Hubungkan untuk memberi {{brand}} akses ke kalender ini.',
     accountCalendarsAfterSync:
       'Kalender Anda akan muncul di sini setelah disinkronkan.',
     primaryCalendar: 'Utama',
@@ -1494,7 +1495,7 @@ export default {
       'Outlook tidak dapat menghapus Teams dari acara yang sudah ada. Untuk menghapus Teams, ganti acara ini: tamu akan menerima undangan baru berisi perubahan Anda dan merespons lagi.',
     undoConferenceRemoval: 'Urungkan',
     providerDeclinesWarning:
-      'Macro memeriksa jadwal yang bentrok di latar belakang selama kalender ini terhubung. Balasan yang sudah terkirim tidak dapat dibatalkan dengan mengubah acara ini.',
+      '{{brand}} memeriksa jadwal yang bentrok di latar belakang selama kalender ini terhubung. Balasan yang sudah terkirim tidak dapat dibatalkan dengan mengubah acara ini.',
     declineReply: 'Balasan tolak otomatis: “{{message}}”',
     discardTitle: 'Anda masih punya perubahan yang belum disimpan',
     discardBody: 'Menutup acara ini akan membuang perubahan Anda.',
@@ -1509,7 +1510,7 @@ export default {
     composerTimeZone: 'Zona waktu',
     composerUntitledTask: 'Tugas tanpa judul',
     composerAvailability: 'Ketersediaan',
-    macroCall: 'Panggilan Macro',
+    macroCall: 'Panggilan {{brand}}',
     enterStartDate: 'Masukkan tanggal mulai.',
     enterEndDate: 'Masukkan tanggal selesai.',
     enterValidStartDate: 'Masukkan tanggal mulai yang valid.',
@@ -1528,7 +1529,7 @@ export default {
       'Kalender Anda akan menandai Anda sedang tidak di tempat pada waktu ini; undangan yang bentrok tidak diubah.',
     guestEditsRestricted: 'Hanya penyelenggara yang dapat mengubah acara ini.',
     macroCallNeedsDuration:
-      'Tetapkan durasi acara ini sebelum menambahkan panggilan Macro.',
+      'Tetapkan durasi acara ini sebelum menambahkan panggilan {{brand}}.',
     callDetailsNotUpdated:
       'Acara disimpan, tetapi detail panggilan tidak dapat diperbarui',
     callLinkNotAdded:
@@ -1680,7 +1681,7 @@ export default {
     detailsOutOfOffice: 'Di luar kantor',
     detailsSnapshot:
       'Salinan Anda dari acara yang dibagikan. Salinan ini tidak diperbarui saat penyelenggara mengubah acaranya.',
-    joinMacroCall: 'Gabung ke panggilan Macro',
+    joinMacroCall: 'Gabung ke panggilan {{brand}}',
     joinGoogleMeet: 'Gabung ke Google Meet',
     joinMicrosoftTeams: 'Gabung ke Microsoft Teams',
     joinMeeting: 'Gabung ke rapat',
@@ -1789,7 +1790,7 @@ export default {
     outlookInvitationGone: 'Undangan ini tidak lagi tersedia di Outlook.',
     loadingOutlookLink: 'Memuat link Outlook…',
     sharedEventDetails: 'Detail acara yang dibagikan',
-    sharedReadOnly: 'Dibagikan di Macro · Hanya baca',
+    sharedReadOnly: 'Dibagikan di {{brand}} · Hanya baca',
     teamBusy: 'Dihitung sebagai waktu sibuk rekan tim ini.',
     teamNotBusy:
       'Dari kalender yang dapat diakses rekan tim ini. Tidak dihitung sebagai waktu sibuknya.',
@@ -1871,12 +1872,12 @@ export default {
   calendarPrompt: {
     enableTitle: 'Aktifkan kalender',
     enableContent:
-      'Macro kini dapat menyinkronkan kalender Anda. Berikan akses kalender untuk {{email}} agar dapat diaktifkan.',
+      '{{brand}} kini dapat menyinkronkan kalender Anda. Berikan akses kalender untuk {{email}} agar dapat diaktifkan.',
     enableAction: 'Berikan akses',
     notNow: 'Nanti saja',
     stoppedTitle: 'Kalender berhenti menyinkronkan',
     stoppedContent:
-      'Hubungkan ulang {{email}} untuk menampilkan acaranya di Macro lagi.',
+      'Hubungkan ulang {{email}} untuk menampilkan acaranya di {{brand}} lagi.',
     stoppedAction: 'Hubungkan ulang',
     timeZoneTitle: 'Perbarui zona waktu Anda?',
     timeZoneContent:

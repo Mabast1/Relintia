@@ -2,6 +2,7 @@ import { staticFileIdEndpoint } from '@core/constant/servers';
 import type { ResultError } from '@core/util/result';
 import { throwOnErr } from '@core/util/result';
 import type { BaseFetchErrorCode } from '@core/util/safeFetch';
+import { BRAND } from '@macro-inc/brand';
 import type { ExternalChatApi } from '@queries/external-chats';
 import { externalChatsClient as client } from '@service-storage/external-chats';
 import type { ExternalChatPersonRef } from '@service-storage/generated/schemas/externalChatPersonRef';
@@ -185,7 +186,7 @@ function writeFailure(
         ),
         () => ({
           kind: 'refused',
-          reason: "This chat can't be in Macro, so nothing was sent.",
+          reason: `This chat can't be in ${BRAND.displayName}, so nothing was sent.`,
         })
       )
       .with(P.union('conflict', 'CONFLICT'), () => ({

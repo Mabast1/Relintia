@@ -135,7 +135,7 @@ export default {
     agentHint: 'Aparte agentsessie',
     routineLabel: 'Routine',
     routineDescription:
-      'Een model of agent uitvoeren volgens schema of bij Macro-activiteit',
+      'Een model of agent uitvoeren volgens schema of bij {{brand}}-activiteit',
     routineHint: "Schema's en activiteitstriggers",
     databaseLabel: 'Database',
     databaseDescription: 'Database maken',
@@ -341,7 +341,7 @@ export default {
     projectShortTagline: 'Gerelateerde taken ordenen',
     reminderTagline: 'Herinner jezelf op een tijd naar keuze',
     reminderDetails:
-      'Stel een herinnering in voor iets waar je op terug wilt komen.\nKies een tijd en Macro herinnert je eraan.',
+      'Stel een herinnering in voor iets waar je op terug wilt komen.\nKies een tijd en {{brand}} herinnert je eraan.',
     reminderExample1: 'Terugbellen',
     reminderExample2: 'Vrijdag opvolgen',
     reminderExample3: 'Licentie verlengen',
@@ -681,16 +681,16 @@ export default {
     updateAvailable: 'Update beschikbaar',
     updateNewVersionTitle: 'Nieuwe versie beschikbaar',
     updateWebDescription:
-      'Er is een nieuwe versie van Macro klaar. Laad de pagina opnieuw om die te gebruiken.',
+      'Er is een nieuwe versie van {{brand}} klaar. Laad de pagina opnieuw om die te gebruiken.',
     updateWebFailedLoadDescription:
-      'Een deel van Macro kon niet laden omdat er een nieuwe versie is. Laad de pagina opnieuw om die te gebruiken.',
+      'Een deel van {{brand}} kon niet laden omdat er een nieuwe versie is. Laad de pagina opnieuw om die te gebruiken.',
     updateReload: 'Opnieuw laden',
     updateDesktopReadyTitle: 'Update desktopapp klaar',
     updateNativeDescription:
-      'Start Macro opnieuw om te installeren, of werk door: de update wordt geïnstalleerd zodra je afsluit.',
+      'Start {{brand}} opnieuw om te installeren, of werk door: de update wordt geïnstalleerd zodra je afsluit.',
     updateRestartAndUpdate: 'Opnieuw starten en bijwerken',
     updateNativePreparingDescription:
-      'Je werk wordt opgeslagen voordat Macro opnieuw start om de update te installeren.',
+      'Je werk wordt opgeslagen voordat {{brand}} opnieuw start om de update te installeren.',
     updatePreparingRestart: 'Herstart voorbereiden…',
   },
   notificationsInbox: {
@@ -701,7 +701,7 @@ export default {
     promptNotNow: 'Niet nu',
     blocked: 'Sta meldingen toe en probeer het daarna opnieuw.',
     blockedMac:
-      'Open Systeeminstellingen → Berichtgeving → Macro en schakel “Sta berichtgeving toe” in.',
+      'Open Systeeminstellingen → Berichtgeving → {{brand}} en schakel “Sta berichtgeving toe” in.',
   },
   settingsLanguage: {
     sectionTitle: 'Taal',
@@ -712,7 +712,7 @@ export default {
     yourLanguage: 'Jouw taal',
     yourLanguageDescription: 'Overschrijft de teamtaal alleen voor jou.',
     yourLanguageNoTeamDescription:
-      'De taal waarin Macro voor jou wordt weergegeven. ‘Automatisch’ volgt je browser.',
+      'De taal waarin {{brand}} voor jou wordt weergegeven. ‘Automatisch’ volgt je browser.',
     useTeamLanguage: 'Teamtaal gebruiken ({{language}})',
     automatic: 'Automatisch ({{language}})',
     teamAutomatic: 'Automatisch (ieders browsertaal)',
@@ -912,11 +912,11 @@ export default {
     personal: 'Persoonlijk',
   },
   bookingPage: {
-    backToMacro: 'Terug naar Macro',
-    brandLabel: 'Macro Planning',
+    backToMacro: 'Terug naar {{brand}}',
+    brandLabel: '{{brand}} Planning',
     brandProduct: 'Planning',
     language: 'Taal',
-    schedulingByMacro: 'Planning door Macro',
+    schedulingByMacro: 'Planning door {{brand}}',
     pageLoading: 'Boekingspagina laden…',
     pageUnavailable: 'Deze boekingspagina is niet beschikbaar.',
     pageUnreachable: 'Kan deze boekingspagina niet laden.',
@@ -924,7 +924,7 @@ export default {
     findATime: 'Vind een moment om te praten',
     chooseMeeting: 'Kies een afspraak',
     noEvents: 'Er zijn nu geen afspraken om te boeken.',
-    macroCall: 'Macro-gesprek',
+    macroCall: '{{brand}}-gesprek',
     videoMeeting: 'Videogesprek',
     meeting: 'Afspraak',
     selectedTime: 'Gekozen tijd',
@@ -1081,7 +1081,7 @@ export default {
     copyAvailabilityCopyFailed: 'Kopiëren van beschikbaarheid mislukt',
     watchTutorial: 'Tutorial bekijken',
     watchTutorialDescription:
-      'Tutorial bekijken: zo gebruik je Macro Calendar, {{length}}',
+      'Tutorial bekijken: zo gebruik je {{brand}} Calendar, {{length}}',
     dismissTutorial: 'Verbergen',
     upcomingEvents: 'Aankomende afspraken',
     tomorrow: 'Morgen',
@@ -1115,7 +1115,7 @@ export default {
     settingsMenuConnectAccountDetail: 'E-mail en agenda samen',
     turnOffTitle: 'Agenda uitschakelen',
     turnOffDescription:
-      'Agenda van {{email}} uitschakelen? Macro verwijdert zijn kopie van deze afspraken en geeft de toegang tot de agenda op. Je agenda bij de provider blijft ongewijzigd en e-mail wordt nog steeds gesynchroniseerd, maar als je de agenda weer inschakelt, moet je opnieuw toegang geven.',
+      'Agenda van {{email}} uitschakelen? {{brand}} verwijdert zijn kopie van deze afspraken en geeft de toegang tot de agenda op. Je agenda bij de provider blijft ongewijzigd en e-mail wordt nog steeds gesynchroniseerd, maar als je de agenda weer inschakelt, moet je opnieuw toegang geven.',
     turnOffPending:
       'Agenda uitschakelen en gesynchroniseerde afspraken verwijderen…',
     turnOffConfirm: 'Uitschakelen',
@@ -1147,11 +1147,11 @@ export default {
     setupConnectAction: 'Agenda koppelen',
     setupPermissionTitle: 'Agenda inschakelen',
     setupPermissionDescription:
-      'Geef toegang tot je agenda om je afspraken in Macro te tonen.',
+      'Geef toegang tot je agenda om je afspraken in {{brand}} te tonen.',
     setupPermissionAction: 'Toegang geven',
     setupDisabledTitle: 'Agenda staat uit',
     setupDisabledDescription:
-      'Geef opnieuw toegang tot je agenda om je afspraken in Macro te tonen.',
+      'Geef opnieuw toegang tot je agenda om je afspraken in {{brand}} te tonen.',
     setupDisabledAction: 'Inschakelen',
     setupReauthTitle: 'Agenda opnieuw koppelen',
     setupReauthDescription:
@@ -1160,10 +1160,10 @@ export default {
     setupStoppedTitle: 'Agenda synchroniseert niet meer',
     setupStoppedTitleFor: 'Agenda van {{address}} synchroniseert niet meer',
     setupStoppedDescription:
-      'Koppel opnieuw om de afspraken weer in Macro te tonen.',
+      'Koppel opnieuw om de afspraken weer in {{brand}} te tonen.',
     syncingTitle: 'Je agenda wordt gesynchroniseerd…',
     syncingDescription:
-      'Je afspraken worden geïmporteerd. Dit kan even duren. Je kunt Macro intussen gewoon blijven gebruiken.',
+      'Je afspraken worden geïmporteerd. Dit kan even duren. Je kunt {{brand}} intussen gewoon blijven gebruiken.',
     rangeUnavailable:
       'Agenda-afspraken zijn niet beschikbaar voor deze periode.',
     team: 'Team',
@@ -1250,17 +1250,17 @@ export default {
     sharingSaveFailed: 'Kan het delen van je agenda niet bijwerken',
     teamSharing: 'Delen met team',
     teamSharingDescription:
-      'Wat teamleden in Macro kunnen zien. Delen in Google Calendar of Outlook blijft ongewijzigd.',
+      'Wat teamleden in {{brand}} kunnen zien. Delen in Google Calendar of Outlook blijft ongewijzigd.',
     settingsPageDescription:
       'Beheer je gekoppelde accounts, de zichtbaarheid en kleuren van je agenda’s, en welke agenda’s je als bezet tonen.',
     settingsLoadingConnections: 'Agendakoppelingen laden…',
     settingsConnectFailed: 'Kan je agenda niet koppelen. Probeer het opnieuw.',
     connectedCalendars: 'Gekoppelde agenda’s',
     connectedCalendarsDescription:
-      'Koppel je accounts, kies welke agenda’s in Macro verschijnen en welke je als bezet tonen.',
+      'Koppel je accounts, kies welke agenda’s in {{brand}} verschijnen en welke je als bezet tonen.',
     calendarAccounts: 'Agenda-accounts',
     calendarAccountsDescription: 'Houd je werk- en privéagenda’s bij elkaar.',
-    calendarAccountsGrantAccess: 'Geef Macro toegang tot {{email}}.',
+    calendarAccountsGrantAccess: 'Geef {{brand}} toegang tot {{email}}.',
     connectingAccount: 'Koppelen…',
     connectAccountButton: 'Account koppelen',
     connectAccountAction: 'Koppelen',
@@ -1268,7 +1268,8 @@ export default {
     accountDefaultColor: 'Standaardkleur voor {{email}}',
     connectAccountCalendar: 'Agenda koppelen',
     disconnectAccount: 'Ontkoppelen',
-    accountNeedsAccess: 'Koppel deze agenda om Macro er toegang toe te geven.',
+    accountNeedsAccess:
+      'Koppel deze agenda om {{brand}} er toegang toe te geven.',
     accountCalendarsAfterSync:
       'Je agenda’s verschijnen hier na het synchroniseren.',
     primaryCalendar: 'Primair',
@@ -1537,7 +1538,7 @@ export default {
       'Outlook kan Teams niet uit een bestaande afspraak verwijderen. Vervang de afspraak om Teams te verwijderen: gasten krijgen een nieuwe uitnodiging met je wijzigingen en reageren opnieuw.',
     undoConferenceRemoval: 'Ongedaan maken',
     providerDeclinesWarning:
-      'Macro controleert op de achtergrond op conflicten zolang deze agenda gekoppeld is. Al verstuurde antwoorden kun je niet ongedaan maken door deze afspraak te wijzigen.',
+      '{{brand}} controleert op de achtergrond op conflicten zolang deze agenda gekoppeld is. Al verstuurde antwoorden kun je niet ongedaan maken door deze afspraak te wijzigen.',
     declineReply: 'Automatisch antwoord bij weigering: “{{message}}”',
     discardTitle: 'Je hebt nog niet-opgeslagen wijzigingen',
     discardBody:
@@ -1553,7 +1554,7 @@ export default {
     composerTimeZone: 'Tijdzone',
     composerUntitledTask: 'Taak zonder titel',
     composerAvailability: 'Beschikbaarheid',
-    macroCall: 'Macro-gesprek',
+    macroCall: '{{brand}}-gesprek',
     enterStartDate: 'Voer een begindatum in.',
     enterEndDate: 'Voer een einddatum in.',
     enterValidStartDate: 'Voer een geldige begindatum in.',
@@ -1572,7 +1573,7 @@ export default {
       'Je agenda toont je als afwezig voor deze tijd; overlappende uitnodigingen blijven ongewijzigd.',
     guestEditsRestricted: 'Alleen de organisator kan deze afspraak wijzigen.',
     macroCallNeedsDuration:
-      'Geef deze afspraak een duur voordat je een Macro-gesprek toevoegt.',
+      'Geef deze afspraak een duur voordat je een {{brand}}-gesprek toevoegt.',
     callDetailsNotUpdated:
       'Afspraak opgeslagen, maar de gespreksgegevens konden niet worden bijgewerkt',
     callLinkNotAdded:
@@ -1755,7 +1756,7 @@ export default {
     detailsOutOfOffice: 'Afwezig',
     detailsSnapshot:
       'Je kopie van een gedeelde afspraak. Deze wordt niet bijgewerkt als de organisator de afspraak wijzigt.',
-    joinMacroCall: 'Deelnemen aan Macro-gesprek',
+    joinMacroCall: 'Deelnemen aan {{brand}}-gesprek',
     joinGoogleMeet: 'Deelnemen met Google Meet',
     joinMicrosoftTeams: 'Deelnemen met Microsoft Teams',
     joinMeeting: 'Deelnemen aan vergadering',
@@ -1879,7 +1880,7 @@ export default {
       'Deze uitnodiging is niet meer beschikbaar in Outlook.',
     loadingOutlookLink: 'Outlook-link laden…',
     sharedEventDetails: 'Details van gedeelde afspraak',
-    sharedReadOnly: 'Gedeeld in Macro · Alleen-lezen',
+    sharedReadOnly: 'Gedeeld in {{brand}} · Alleen-lezen',
     teamBusy: 'Telt mee voor de bezette tijd van dit teamlid.',
     teamNotBusy:
       'Uit een agenda waar dit teamlid toegang toe heeft. Telt niet mee voor de bezette tijd.',
@@ -1967,12 +1968,12 @@ export default {
   calendarPrompt: {
     enableTitle: 'Agenda inschakelen',
     enableContent:
-      'Macro kan je agenda nu synchroniseren. Geef toegang tot de agenda van {{email}} om deze in te schakelen.',
+      '{{brand}} kan je agenda nu synchroniseren. Geef toegang tot de agenda van {{email}} om deze in te schakelen.',
     enableAction: 'Toegang geven',
     notNow: 'Niet nu',
     stoppedTitle: 'Agenda synchroniseert niet meer',
     stoppedContent:
-      'Koppel {{email}} opnieuw om de afspraken weer in Macro te tonen.',
+      'Koppel {{email}} opnieuw om de afspraken weer in {{brand}} te tonen.',
     stoppedAction: 'Opnieuw koppelen',
     timeZoneTitle: 'Je tijdzone bijwerken?',
     timeZoneContent:

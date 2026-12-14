@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { render, screen } from '@solidjs/testing-library';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CalendarEventEntity } from '../../types/entity';
@@ -38,17 +39,17 @@ describe('CalendarEventWhen organizer', () => {
     render(() => (
       <CalendarEventWhen
         entity={event({
-          name: 'Macro Vacation',
+          name: `${BRAND.displayName} Vacation`,
           email: 'c_03728f99@group.calendar.google.com',
         })}
       />
     ));
 
-    expect(screen.getByText('Macro Vacation')).toBeTruthy();
+    expect(screen.getByText(`${BRAND.displayName} Vacation`)).toBeTruthy();
     expect(screen.queryByText(/group\.calendar\.google\.com/)).toBeNull();
   });
 
-  it('prefers the Macro profile name when the organizer has one', () => {
+  it(`prefers the ${BRAND.displayName} profile name when the organizer has one`, () => {
     render(() => (
       <CalendarEventWhen
         entity={event({ name: 'jacob', email: 'jacob@macro.com' })}

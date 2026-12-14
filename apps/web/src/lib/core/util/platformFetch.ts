@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { convertFileSrc } from '@tauri-apps/api/core';
 import { NATIVE_SESSION_SERVICE_URLS } from '../constant/servers';
 import { isTauri } from './platform';
@@ -34,7 +35,7 @@ export const NATIVE_HTTP_MAX_BODY_BYTES = 64 * 1024 * 1024;
 export class NativeRequestTooLargeError extends Error {
   constructor(readonly bytes: number) {
     super(
-      'This file is too large to upload from the app. Update Macro, or upload it from your browser.'
+      `This file is too large to upload from the app. Update ${BRAND.displayName}, or upload it from your browser.`
     );
     this.name = 'NativeRequestTooLargeError';
   }

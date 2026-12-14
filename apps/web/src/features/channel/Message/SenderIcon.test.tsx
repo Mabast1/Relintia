@@ -3,6 +3,7 @@ import { MACRO_AGENT_PRINCIPAL_ID } from '@core/constant/macroAgent';
 import { MACRO_NEW_PRINCIPAL_ID } from '@core/constant/macroNew';
 import type { MessageData } from '@core/messages/types';
 import ClaudeIcon from '@icon/wide-claude.svg';
+import { BRAND } from '@macro-inc/brand';
 import { cleanup, render } from '@solidjs/testing-library';
 import { QueryClient, QueryClientProvider } from '@tanstack/solid-query';
 import type { JSX } from 'solid-js';
@@ -79,7 +80,7 @@ describe('SenderIcon', () => {
         message(MACRO_AGENT_PRINCIPAL_ID, {
           type: 'bot',
           id: '00000000-0000-0000-0000-00000000a1a1',
-          name: 'Macro',
+          name: BRAND.displayName,
           triggered_by: 'macro|alice@example.com',
           triggered_via: client,
         })
@@ -100,7 +101,7 @@ describe('SenderIcon', () => {
       message(MACRO_AGENT_PRINCIPAL_ID, {
         type: 'bot',
         id: '00000000-0000-0000-0000-00000000a1a1',
-        name: 'Macro',
+        name: BRAND.displayName,
         triggered_by: 'macro|alice@example.com',
         triggered_via: 'Zed',
       })

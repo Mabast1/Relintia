@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import {
   bookingAbandoned,
@@ -188,7 +189,7 @@ describe('abandoned bookings', () => {
     abandonedAt: '2026-09-18T15:00:00Z',
   });
 
-  it('tells a booking Macro stopped retrying from one it still retries', () => {
+  it(`tells a booking ${BRAND.displayName} stopped retrying from one it still retries`, () => {
     expect(bookingAbandoned(abandoned)).toBe(true);
     expect(bookingAbandoned(booking({ status: 'failed' }))).toBe(false);
     expect(

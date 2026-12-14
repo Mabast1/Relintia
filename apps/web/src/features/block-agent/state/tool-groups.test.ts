@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import type {
   MessagePart,
   ToolDetail,
@@ -381,11 +382,11 @@ describe('rendersOwnView', () => {
     ]);
   });
 
-  it('is true for a Macro displayResults call', () => {
+  it(`is true for a ${BRAND.displayName} displayResults call`, () => {
     expect(rendersOwnView(displayResults())).toBe(true);
   });
 
-  it('recognizes a Macro displayResults call with an MCP namespace', () => {
+  it(`recognizes a ${BRAND.displayName} displayResults call with an MCP namespace`, () => {
     const part = displayResults();
     expect(
       rendersOwnView({
@@ -404,7 +405,7 @@ describe('rendersOwnView', () => {
   // A harness tool that happens to share the name is not Macro's: the fold
   // decides whose shape a call is in, and only a `macro` detail carries the
   // tool's own arguments.
-  it('is false for a same-named call the fold did not read as a Macro tool', () => {
+  it(`is false for a same-named call the fold did not read as a ${BRAND.displayName} tool`, () => {
     expect(
       rendersOwnView({
         kind: 'tool_use',

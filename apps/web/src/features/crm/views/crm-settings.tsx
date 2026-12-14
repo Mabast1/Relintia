@@ -9,6 +9,7 @@ import DotsSixVerticalIcon from '@icon/system/regular/dots-six-vertical.svg';
 import PlusIcon from '@icon/system/regular/plus.svg';
 import TrashIcon from '@icon/system/regular/trash.svg';
 import XIcon from '@icon/system/regular/x.svg';
+import { BRAND } from '@macro-inc/brand';
 import {
   createSortable,
   maybeTransformStyle,
@@ -544,8 +545,8 @@ export function StagesSection() {
         )}
         body={
           <>
-            New pipelines start with Macro's default stages again. Existing
-            pipelines keep their stages.
+            New pipelines start with {BRAND.displayName}'s default stages again.
+            Existing pipelines keep their stages.
           </>
         }
       />

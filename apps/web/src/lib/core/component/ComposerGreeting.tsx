@@ -1,4 +1,4 @@
-import MacroIcon from '@icon/macro-logo.svg';
+import MacroIcon from '@icon/brand-logo.svg';
 import MacroWireframeIcon from '@icon/macro-logo-wireframe.svg';
 import type { JSX } from 'solid-js';
 import { Dynamic } from 'solid-js/web';

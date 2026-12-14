@@ -1,4 +1,5 @@
 import { useCalendarPreferences } from '@app/features/calendar/utils/preferences';
+import { BRAND } from '@macro-inc/brand';
 import type { VisibleCalendar } from '@queries/calendar/calendars';
 import type { CreateCalendarEvent } from '@service-cognition/generated/tools/types';
 import type { Link } from '@service-email/generated/schemas';
@@ -145,7 +146,7 @@ vi.mock('@app/features/calendar/views/composer/AgentComposer', async () => {
             type="button"
             onClick={() => controller.setField('conference', 'macro')}
           >
-            Pick Macro call
+            Pick {BRAND.displayName} call
           </button>
           <button
             disabled={!model.canSave() || model.formIsDisabled()}
@@ -568,20 +569,20 @@ describe('AI calendar draft account selection', () => {
   );
 });
 
-describe('AI calendar draft Macro calls', () => {
+describe(`AI calendar draft ${BRAND.displayName} calls`, () => {
   it('opens on the conferencing the agent drafted', () => {
     showDraft(undefined, { addMacroCall: true });
     expect(screen.getByLabelText('Conference').textContent).toBe('macro');
   });
 
-  it('executes the tool with addMacroCall when the user picks a Macro call', async () => {
+  it(`executes the tool with addMacroCall when the user picks a ${BRAND.displayName} call`, async () => {
     showDraft(undefined, {
       attendees: [{ email: 'guest@example.com' }],
       addConference: false,
     });
     expect(screen.getByLabelText('Conference').textContent).toBe('none');
     await fireEvent.click(
-      screen.getByRole('button', { name: 'Pick Macro call' })
+      screen.getByRole('button', { name: `Pick ${BRAND.displayName} call` })
     );
     expect(screen.getByLabelText('Conference').textContent).toBe('macro');
     await fireEvent.click(screen.getByRole('button', { name: 'Create event' }));

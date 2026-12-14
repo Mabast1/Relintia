@@ -9,6 +9,7 @@ import type {
 import { useImportFlags } from '@app/features/connector-import/primitives/import-flags';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { lazyNamed } from '@core/util/lazyNamed';
+import { BRAND } from '@macro-inc/brand';
 import { Telemetry } from '@macro-inc/observability';
 import { crmAccessAllowed } from '@service-storage/crm-access-authority';
 import { createSignal, Show, Suspense } from 'solid-js';
@@ -119,13 +120,13 @@ export function connectorDescription(
 ): string {
   const found = availableImportSource(appSlug, flagOn);
   if (!found) {
-    return `Agents can use ${name} when you ask them to. Nothing is copied into Macro.`;
+    return `Agents can use ${name} when you ask them to. Nothing is copied into ${BRAND.displayName}.`;
   }
   const destination = match(found.config.category)
     .with('files', () => 'your Drive')
     .with('tasks', () => 'Tasks')
     .with('crm', () => 'the CRM')
-    .with('channels', () => 'Macro')
+    .with('channels', () => BRAND.displayName)
     .exhaustive();
   const items = found.provider.detail;
   return `Import ${items.charAt(0).toLowerCase()}${items.slice(1)} into ${destination}, or connect so agents can use ${name} without copying anything.`;

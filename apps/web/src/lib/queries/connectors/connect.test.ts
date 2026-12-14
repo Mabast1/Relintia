@@ -42,6 +42,7 @@ vi.mock('@service-cognition/client', () => ({
   },
 }));
 
+import { BRAND } from '@macro-inc/brand';
 import { connectConnector } from './connect';
 
 const NOT_FOUND = err([{ code: 'NOT_FOUND', message: 'Resource not found' }]);
@@ -198,7 +199,7 @@ describe('connecting on a page', () => {
     ['app/linear', true],
     ['server/aHR0cHM6Ly94', false],
   ])(
-    'links the tab to this one for %s only when Macro chose its page (%s)',
+    `links the tab to this one for %s only when ${BRAND.displayName} chose its page (%s)`,
     (key, keepOpener) => {
       // Without it the browser refuses to retire a tab on the vendor's
       // origin; a server added by URL picks its own page, so it gets none.

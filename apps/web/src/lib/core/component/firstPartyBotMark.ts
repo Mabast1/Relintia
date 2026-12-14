@@ -4,7 +4,7 @@ import { isMacroAgentId } from '@core/constant/macroAgent';
 import { isMacroCoderId } from '@core/constant/macroCoder';
 import { isMacroNewId } from '@core/constant/macroNew';
 import { isMacroSystemId } from '@core/constant/macroSystem';
-import MacroLogo from '@icon/macro-logo.svg';
+import MacroLogo from '@icon/brand-logo.svg';
 import ClaudeIcon from '@icon/wide-claude.svg';
 import CodexIcon from '@icon/wide-codex-ide.svg';
 import CursorIcon from '@icon/wide-cursor-ide.svg';

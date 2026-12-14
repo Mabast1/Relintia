@@ -1,6 +1,7 @@
 import { MACRO_NEW_BOT_ID } from '@core/constant/macroNew';
 import { useUserId } from '@core/context/user';
 import { type CombinedRecipientItem, recipientEntityMapper } from '@core/user';
+import { BRAND } from '@macro-inc/brand';
 import { useAgentsQuery } from '@queries/agents/agents';
 import { useCurrentTeamQuery } from '@queries/team/teams';
 import { createMemo } from 'solid-js';
@@ -17,9 +18,9 @@ export function useAgentDmRecipients() {
     return [
       recipientEntityMapper('agent')({
         id: MACRO_NEW_BOT_ID,
-        name: 'Macro',
+        name: BRAND.displayName,
         handle: 'macro',
-        description: 'Your private conversation with Macro',
+        description: `Your private conversation with ${BRAND.displayName}`,
       }),
       ...visibleAgents
         .filter((agent) =>

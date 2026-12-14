@@ -2,6 +2,7 @@ import { BotAvatar } from '@channel/Bots/BotAvatar';
 import CaretRightIcon from '@icon/system/regular/caret-right.svg';
 import PlusIcon from '@icon/system/regular/plus.svg';
 import BotIcon from '@icon/system/regular/robot.svg';
+import { BRAND } from '@macro-inc/brand';
 import { useBotChannelsQuery } from '@queries/bots/bots';
 import type { Bot } from '@service-storage/generated/schemas/bot';
 import { Button } from '@ui';
@@ -77,7 +78,7 @@ export function BotSettingsList(props: {
   return (
     <SettingsPage
       title="Bots"
-      description="A bot is an account your program uses to read and send channel messages. Create a bot, add it to channels, then use its token with the Macro SDK to control it."
+      description={`A bot is an account your program uses to read and send channel messages. Create a bot, add it to channels, then use its token with the ${BRAND.displayName} SDK to control it.`}
       actions={
         <Button variant="primary" size="sm" onClick={props.onCreate}>
           <PlusIcon class="size-3 touch:size-6 shrink-0 pointer-events-none" />
@@ -107,8 +108,8 @@ export function BotSettingsList(props: {
                     Create your first bot
                   </div>
                   <div class="mt-1 max-w-80 text-xs text-ink-muted">
-                    Give your program a name and profile in Macro. We’ll
-                    generate a token when you create the bot.
+                    Give your program a name and profile in {BRAND.displayName}.
+                    We’ll generate a token when you create the bot.
                   </div>
                   <Button
                     class="mt-4"

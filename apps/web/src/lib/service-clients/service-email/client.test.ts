@@ -11,6 +11,7 @@ vi.mock('@core/constant/servers', async (importOriginal) => ({
 }));
 vi.mock('@core/util/fetchWithToken', () => ({ fetchWithToken }));
 
+import { BRAND } from '@macro-inc/brand';
 import { emailClient } from './client';
 
 it.each([
@@ -127,7 +128,7 @@ it.each([
     expect(result.isErr()).toBe(true);
     if (result.isErr())
       expect(result.error[0].message).toBe(
-        'This message is too large to open in Macro (over 25 MB).'
+        `This message is too large to open in ${BRAND.displayName} (over 25 MB).`
       );
   }
 );

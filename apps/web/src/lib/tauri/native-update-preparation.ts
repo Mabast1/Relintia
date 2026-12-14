@@ -1,10 +1,10 @@
+import { BRAND } from '@macro-inc/brand';
 /**
  * Why Restart to update refused: work a reload would cut off or lose (a call,
  * a recording, an upload or import, unsaved edits) holds reloads,
  * before saving or once saving or staging the web bundle finished.
  */
-export const RESTART_BLOCKED_MESSAGE =
-  'Finish or save your current work before restarting Macro.';
+export const RESTART_BLOCKED_MESSAGE = `Finish or save your current work before restarting ${BRAND.displayName}.`;
 
 /** Owned by one Tauri provider; editors register saves while they are mounted. */
 export function createNativeUpdatePreparation(options: {

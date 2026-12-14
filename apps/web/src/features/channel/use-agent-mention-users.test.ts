@@ -10,6 +10,7 @@ import {
 } from '@core/constant/macroCoder';
 import { MACRO_NEW_PRINCIPAL_ID } from '@core/constant/macroNew';
 import type { IUser } from '@core/user/types';
+import { BRAND } from '@macro-inc/brand';
 import { createRoot, createSignal } from 'solid-js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { codexMentionUser } from './macroAi';
@@ -56,7 +57,7 @@ describe('useAgentMentionUsers', () => {
     });
   });
 
-  it('offers the agent bot as the only Macro entry', () => {
+  it(`offers the agent bot as the only ${BRAND.displayName} entry`, () => {
     createRoot((dispose) => {
       const users = useAgentMentionUsers(() => []);
       expect(macroEntries(users())).toEqual([
@@ -70,13 +71,13 @@ describe('useAgentMentionUsers', () => {
     });
   });
 
-  it('keeps one Macro entry when the other Macro bot is already in the list', () => {
+  it(`keeps one ${BRAND.displayName} entry when the other ${BRAND.displayName} bot is already in the list`, () => {
     createRoot((dispose) => {
       const users = useAgentMentionUsers(() => [
         {
           id: MACRO_AGENT_PRINCIPAL_ID,
-          name: 'Macro',
-          email: 'Macro',
+          name: BRAND.displayName,
+          email: BRAND.displayName,
         },
         {
           id: MACRO_NEW_PRINCIPAL_ID,

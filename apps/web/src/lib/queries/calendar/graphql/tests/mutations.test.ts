@@ -7,6 +7,7 @@ import {
   validateRecordSelectionKeys,
 } from '@graphql-cache/index';
 import type { MutationSettlement } from '@graphql-cache/protocol';
+import { BRAND } from '@macro-inc/brand';
 import { NOOP_SPAN, type Span } from '@macro-inc/observability';
 import type {
   CalendarEventFieldsFragment,
@@ -1117,7 +1118,7 @@ describe('executeGraphqlCreate', () => {
     }
   );
 
-  it('asks the server for a Macro call only when the create requests one', async () => {
+  it(`asks the server for a ${BRAND.displayName} call only when the create requests one`, async () => {
     const { calls, client } = fakeClient('committed', {
       event: graphqlEvent({ id: 'server-1', title: 'Lunch' }),
     });

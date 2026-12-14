@@ -1,10 +1,10 @@
 /** Booking pages guests open from a booking link, and their receipt. */
 export default {
-  backToMacro: 'Back to Macro',
-  brandLabel: 'Macro Scheduling',
+  backToMacro: 'Back to {{brand}}',
+  brandLabel: '{{brand}} Scheduling',
   brandProduct: 'Scheduling',
   language: 'Language',
-  schedulingByMacro: 'Scheduling by Macro',
+  schedulingByMacro: 'Scheduling by {{brand}}',
   pageLoading: 'Loading booking page…',
   pageUnavailable: 'This booking page is unavailable.',
   pageUnreachable: 'We could not load this booking page.',
@@ -12,7 +12,7 @@ export default {
   findATime: 'Find a time to connect',
   chooseMeeting: 'Choose a meeting',
   noEvents: 'There are no bookable events right now.',
-  macroCall: 'Macro call',
+  macroCall: '{{brand}} call',
   videoMeeting: 'Video meeting',
   meeting: 'Meeting',
   selectedTime: 'Your selected time',

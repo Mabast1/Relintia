@@ -8,6 +8,7 @@ import {
 import { CURSOR_BOT_ID } from '@core/constant/cursorAgent';
 import { MACRO_CODER_BOT_ID } from '@core/constant/macroCoder';
 import { MACRO_NEW_BOT_ID } from '@core/constant/macroNew';
+import { BRAND } from '@macro-inc/brand';
 import {
   cleanup,
   fireEvent,
@@ -3024,7 +3025,7 @@ describe('agent-led new conversation', () => {
       modelOverride: 'anthropic/claude-sonnet-5-5',
     });
   });
-  it('keeps unavailable Macro models disabled throughout the catalog', async () => {
+  it(`keeps unavailable ${BRAND.displayName} models disabled throughout the catalog`, async () => {
     const roster = buildAgentRoster({
       agents: [],
       runtimes: [],
@@ -3070,7 +3071,7 @@ describe('agent-led new conversation', () => {
     fireEvent.click(extra);
     expect(onSelect).not.toHaveBeenCalled();
   });
-  it('restores a preferred Macro model on a fresh composer', () => {
+  it(`restores a preferred ${BRAND.displayName} model on a fresh composer`, () => {
     mocks.preferredInmemModel = 'anthropic/claude-sonnet-5-5';
     page();
     expect(

@@ -8,6 +8,7 @@
 
 import { fireAndForget } from '@core/util/fireAndForget';
 import { schema } from '@loro-mirror/core';
+import { BRAND } from '@macro-inc/brand';
 import { createAwareness } from '@macro-inc/collaboration/collab/awareness';
 import type { Chatter } from '@macro-inc/collaboration/collab/chatter';
 import { createSyncEngine } from '@macro-inc/collaboration/collab/engine';
@@ -249,7 +250,7 @@ type DecodedLayout =
   | { kind: 'layout'; layout: WireFormLayout }
   | { kind: 'invalid'; message: string };
 
-const NEWER_VERSION = 'This form was edited by a newer version of Macro.';
+const NEWER_VERSION = `This form was edited by a newer version of ${BRAND.displayName}.`;
 const UNREADABLE = 'This form could not be opened.';
 
 type SectionSchema =

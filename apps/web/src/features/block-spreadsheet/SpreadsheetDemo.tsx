@@ -15,6 +15,7 @@ import { toast } from '@core/component/Toast/Toast';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { downloadFile } from '@filesystem/download';
 import IconShared from '@icon/share.svg';
+import { BRAND } from '@macro-inc/brand';
 import { Button, Dialog } from '@ui';
 import { createSignal } from 'solid-js';
 import { spreadsheetChatContext } from './core/chat-context';
@@ -109,7 +110,7 @@ export default function SpreadsheetDemo() {
       }),
     onSaveFailure: (action) =>
       toast.failure('Could not save spreadsheet', {
-        subtext: `Your changes are still here. Try ${action === 'share' ? 'sharing' : 'Ask Macro'} again.`,
+        subtext: `Your changes are still here. Try ${action === 'share' ? 'sharing' : `Ask ${BRAND.displayName}`} again.`,
       }),
   });
 
@@ -152,7 +153,7 @@ export default function SpreadsheetDemo() {
             onClick={() => fireAndForget(actions.ask(), 'spreadsheet-draft')}
           >
             <ChatWithAgentIcon class="size-3.5" />
-            Ask Macro
+            Ask {BRAND.displayName}
           </Button>
           <Button
             variant="secondary"

@@ -35,6 +35,7 @@ import {
 } from '@core/util/upload';
 import type { PendingShareFile } from '@macro/tauri';
 import { useShareTarget, useTauri } from '@macro/tauri';
+import { BRAND } from '@macro-inc/brand';
 import { usePrepareSharedMediaMutation } from '@queries/channel/share-upload';
 import { isIOS } from '@solid-primitives/platform';
 import { Button } from '@ui';
@@ -493,7 +494,10 @@ export function NativeShareSheet() {
       >
         <MobileDrawer.Portal>
           <MobileDrawer.Overlay />
-          <MobileDrawer.Content aria-label="Share to Macro" targetHeight={80}>
+          <MobileDrawer.Content
+            aria-label={`Share to ${BRAND.displayName}`}
+            targetHeight={80}
+          >
             <MobileDrawer.Handle />
             {/* Keyed on the batch so each incoming share remounts the composer. */}
             <Show when={isOpen() ? shareBatchKey() : undefined} keyed>

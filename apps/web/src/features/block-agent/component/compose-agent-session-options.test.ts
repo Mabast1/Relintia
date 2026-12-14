@@ -1,5 +1,6 @@
 import { CODEX_BOT_ID } from '@core/constant/codexAgent';
 import { CURSOR_BOT_ID } from '@core/constant/cursorAgent';
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import {
   harnessDisplayName,
@@ -35,10 +36,12 @@ describe('sessionRepositoryUrl', () => {
 });
 
 describe('harnessDisplayName', () => {
-  it('names Macro runtimes after the product', () => {
-    expect(harnessDisplayName('in-memory')).toBe('Macro Agent');
-    expect(harnessDisplayName('macro-inmem')).toBe('Macro Agent');
-    expect(harnessDisplayName('sandbox')).toBe('Macro Agent');
+  it(`names ${BRAND.displayName} runtimes after the product`, () => {
+    expect(harnessDisplayName('in-memory')).toBe(`${BRAND.displayName} Agent`);
+    expect(harnessDisplayName('macro-inmem')).toBe(
+      `${BRAND.displayName} Agent`
+    );
+    expect(harnessDisplayName('sandbox')).toBe(`${BRAND.displayName} Agent`);
   });
 
   it('names the Cursor runtime', () => {
@@ -51,10 +54,10 @@ describe('harnessDisplayName', () => {
 });
 
 describe('harnessTitle', () => {
-  it('uses the product name for Macro slugs instead of title-casing them', () => {
-    expect(harnessTitle('macro-inmem')).toBe('Macro Agent');
-    expect(harnessTitle('in-memory')).toBe('Macro Agent');
-    expect(harnessTitle('sandbox')).toBe('Macro Agent');
+  it(`uses the product name for ${BRAND.displayName} slugs instead of title-casing them`, () => {
+    expect(harnessTitle('macro-inmem')).toBe(`${BRAND.displayName} Agent`);
+    expect(harnessTitle('in-memory')).toBe(`${BRAND.displayName} Agent`);
+    expect(harnessTitle('sandbox')).toBe(`${BRAND.displayName} Agent`);
   });
 
   it('title-cases other slugs', () => {
@@ -79,9 +82,13 @@ describe('sessionHarnessTitle', () => {
     expect(sessionHarnessTitle({ harness: 'claude-code' })).toBe('Claude Code');
   });
 
-  it('uses the product name for Macro slugs', () => {
-    expect(sessionHarnessTitle({ harness: 'macro-inmem' })).toBe('Macro Agent');
-    expect(sessionHarnessTitle({ harness: 'in-memory' })).toBe('Macro Agent');
+  it(`uses the product name for ${BRAND.displayName} slugs`, () => {
+    expect(sessionHarnessTitle({ harness: 'macro-inmem' })).toBe(
+      `${BRAND.displayName} Agent`
+    );
+    expect(sessionHarnessTitle({ harness: 'in-memory' })).toBe(
+      `${BRAND.displayName} Agent`
+    );
   });
 });
 

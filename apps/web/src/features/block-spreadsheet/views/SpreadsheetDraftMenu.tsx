@@ -7,6 +7,7 @@ import Share from '@icon/share.svg';
 import DotsThree from '@icon/system/regular/dots-three.svg';
 import Rename from '@icon/system/regular/pencil-line.svg';
 import Sparkle from '@icon/system/regular/sparkle.svg';
+import { BRAND } from '@macro-inc/brand';
 import { Dropdown } from '@ui';
 import { createEffect, createMemo, For, on, onCleanup, Show } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
@@ -22,7 +23,9 @@ export function SpreadsheetDraftMenu(props: {
   const groups = createMemo<SplitFileMenuActionGroups>(() => ({
     entity: [],
     sender: [],
-    macro: [{ label: 'Ask Macro', icon: Sparkle, action: props.onAsk }],
+    macro: [
+      { label: `Ask ${BRAND.displayName}`, icon: Sparkle, action: props.onAsk },
+    ],
     notifications: [],
     sharing: [{ label: 'Share', icon: Share, action: props.onShare }],
     file: props.onRename

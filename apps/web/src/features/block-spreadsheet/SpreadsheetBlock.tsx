@@ -24,6 +24,7 @@ import { useCanEdit, useGetPermissions } from '@core/signal/permissions';
 import { getDisplayName, tryMacroId } from '@core/user';
 import { useBlockDocumentName } from '@core/util/currentBlockDocumentName';
 import { downloadFile } from '@filesystem/download';
+import { BRAND } from '@macro-inc/brand';
 import { createSignal, onCleanup, onMount, Show } from 'solid-js';
 import { SpreadsheetSkeleton } from './components/SpreadsheetSkeleton';
 import { SpreadsheetBlockSkeleton } from './components/spreadsheet-block-skeleton';
@@ -163,7 +164,7 @@ function SpreadsheetBlockContent(props: { share?: string }) {
                     <HeaderActionGroup label="Spreadsheet actions">
                       <ChatWithAgentButton
                         grouped
-                        label="Ask Macro"
+                        label={`Ask ${BRAND.displayName}`}
                         disabled={!store.ready()}
                         entity={{
                           type: 'document',

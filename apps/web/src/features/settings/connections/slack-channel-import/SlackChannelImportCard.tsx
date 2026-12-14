@@ -3,6 +3,7 @@ import { toast } from '@core/component/Toast/Toast';
 import { useUserId } from '@core/context/user';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { buildSimpleEntityUrl } from '@core/util/url';
+import { BRAND } from '@macro-inc/brand';
 import {
   type ImportState,
   useDiscoverMutation,
@@ -188,7 +189,7 @@ export function SlackChannelImportCard(
   return (
     <SettingsSection
       title="Import channels"
-      description="Recreate Slack channels in Macro with their name and the members who are on your team. Messages are not imported."
+      description={`Recreate Slack channels in ${BRAND.displayName} with their name and the members who are on your team. Messages are not imported.`}
     >
       <SettingsCard>
         <div class="flex flex-col gap-4 p-5 touch:p-4">

@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import DotsThreeIcon from '@phosphor/dots-three.svg';
 import LinkBreakIcon from '@phosphor/link-break.svg';
 import WhatsappIcon from '@phosphor/whatsapp-logo.svg';
@@ -25,12 +26,12 @@ export function ConnectCard(props: {
         <Item.Description>
           {props.reconnect
             ? 'WhatsApp signed this device out. Link it again to keep your chats syncing.'
-            : 'Link your personal WhatsApp as a linked device. Only chats you choose come into Macro.'}
+            : `Link your personal WhatsApp as a linked device. Only chats you choose come into ${BRAND.displayName}.`}
         </Item.Description>
         <Show when={props.phone}>
           <Item.Description>
-            To link, open Macro on a computer, go to External → WhatsApp, and
-            scan the code it shows with this phone.
+            To link, open {BRAND.displayName} on a computer, go to External →
+            WhatsApp, and scan the code it shows with this phone.
           </Item.Description>
         </Show>
       </Item.Content>

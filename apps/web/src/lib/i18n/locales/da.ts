@@ -135,7 +135,7 @@ export default {
     agentHint: 'Dedikeret agentsession',
     routineLabel: 'Rutine',
     routineDescription:
-      'Kør en model eller agent efter en tidsplan eller ved aktivitet i Macro',
+      'Kør en model eller agent efter en tidsplan eller ved aktivitet i {{brand}}',
     routineHint: 'Tidsplaner og aktivitetsudløsere',
     databaseLabel: 'Database',
     databaseDescription: 'Opret database',
@@ -341,7 +341,7 @@ export default {
     projectShortTagline: 'Organiser relaterede opgaver',
     reminderTagline: 'Påmind dig selv på et valgfrit tidspunkt',
     reminderDetails:
-      'Opret en påmindelse om noget, du vil vende tilbage til.\nVælg et tidspunkt, så minder Macro dig om det.',
+      'Opret en påmindelse om noget, du vil vende tilbage til.\nVælg et tidspunkt, så minder {{brand}} dig om det.',
     reminderExample1: 'Ring tilbage',
     reminderExample2: 'Følg op fredag',
     reminderExample3: 'Forny licens',
@@ -681,16 +681,16 @@ export default {
     updateAvailable: 'Opdatering tilgængelig',
     updateNewVersionTitle: 'Ny version tilgængelig',
     updateWebDescription:
-      'En ny version af Macro er klar. Genindlæs siden for at bruge den.',
+      'En ny version af {{brand}} er klar. Genindlæs siden for at bruge den.',
     updateWebFailedLoadDescription:
-      'En del af Macro kunne ikke indlæses, fordi der er kommet en ny version. Genindlæs siden for at bruge den.',
+      'En del af {{brand}} kunne ikke indlæses, fordi der er kommet en ny version. Genindlæs siden for at bruge den.',
     updateReload: 'Genindlæs',
     updateDesktopReadyTitle: 'Opdatering af skrivebordsappen er klar',
     updateNativeDescription:
-      'Genstart Macro for at installere den, eller arbejd videre, så installeres den, når du lukker.',
+      'Genstart {{brand}} for at installere den, eller arbejd videre, så installeres den, når du lukker.',
     updateRestartAndUpdate: 'Genstart og opdater',
     updateNativePreparingDescription:
-      'Gemmer dit arbejde, før Macro genstarter for at installere opdateringen.',
+      'Gemmer dit arbejde, før {{brand}} genstarter for at installere opdateringen.',
     updatePreparingRestart: 'Forbereder genstart…',
   },
   notificationsInbox: {
@@ -701,7 +701,7 @@ export default {
     promptNotNow: 'Ikke nu',
     blocked: 'Tillad notifikationer, og prøv derefter igen.',
     blockedMac:
-      'Åbn Systemindstillinger → Notifikationer → Macro, og slå »Tillad notifikationer« til.',
+      'Åbn Systemindstillinger → Notifikationer → {{brand}}, og slå »Tillad notifikationer« til.',
   },
   settingsLanguage: {
     sectionTitle: 'Sprog',
@@ -712,7 +712,7 @@ export default {
     yourLanguage: 'Dit sprog',
     yourLanguageDescription: 'Tilsidesætter teamets sprog kun for dig.',
     yourLanguageNoTeamDescription:
-      'Det sprog, Macro vises på for dig. »Automatisk« følger din browser.',
+      'Det sprog, {{brand}} vises på for dig. »Automatisk« følger din browser.',
     useTeamLanguage: 'Brug teamets sprog ({{language}})',
     automatic: 'Automatisk ({{language}})',
     teamAutomatic: 'Automatisk (hver persons browsersprog)',
@@ -912,11 +912,11 @@ export default {
     personal: 'Personligt',
   },
   bookingPage: {
-    backToMacro: 'Tilbage til Macro',
-    brandLabel: 'Macro Planlægning',
+    backToMacro: 'Tilbage til {{brand}}',
+    brandLabel: '{{brand}} Planlægning',
     brandProduct: 'Planlægning',
     language: 'Sprog',
-    schedulingByMacro: 'Planlægning fra Macro',
+    schedulingByMacro: 'Planlægning fra {{brand}}',
     pageLoading: 'Indlæser bookingside…',
     pageUnavailable: 'Denne bookingside er ikke tilgængelig.',
     pageUnreachable: 'Bookingsiden kunne ikke indlæses.',
@@ -924,7 +924,7 @@ export default {
     findATime: 'Find et tidspunkt at mødes',
     chooseMeeting: 'Vælg et møde',
     noEvents: 'Der er ingen begivenheder, der kan bookes lige nu.',
-    macroCall: 'Macro-opkald',
+    macroCall: '{{brand}}-opkald',
     videoMeeting: 'Videomøde',
     meeting: 'Møde',
     selectedTime: 'Dit valgte tidspunkt',
@@ -1079,7 +1079,7 @@ export default {
     copyAvailabilityCopyFailed: 'Tilgængeligheden kunne ikke kopieres',
     watchTutorial: 'Se vejledning',
     watchTutorialDescription:
-      'Se vejledning: Lær at bruge Macro Calendar, {{length}}',
+      'Se vejledning: Lær at bruge {{brand}} Calendar, {{length}}',
     dismissTutorial: 'Skjul',
     upcomingEvents: 'Kommende begivenheder',
     tomorrow: 'I morgen',
@@ -1113,7 +1113,7 @@ export default {
     settingsMenuConnectAccountDetail: 'E-mail og kalender samlet',
     turnOffTitle: 'Slå kalender fra',
     turnOffDescription:
-      'Vil du slå kalenderen fra for {{email}}? Macro sletter sin kopi af disse begivenheder og giver afkald på adgangen til kalenderen. Din kalender hos udbyderen forbliver uændret, og e-mail synkroniseres fortsat, men hvis du slår kalenderen til igen, skal du give adgang igen.',
+      'Vil du slå kalenderen fra for {{email}}? {{brand}} sletter sin kopi af disse begivenheder og giver afkald på adgangen til kalenderen. Din kalender hos udbyderen forbliver uændret, og e-mail synkroniseres fortsat, men hvis du slår kalenderen til igen, skal du give adgang igen.',
     turnOffPending:
       'Slår kalenderen fra og fjerner synkroniserede begivenheder…',
     turnOffConfirm: 'Slå fra',
@@ -1146,11 +1146,11 @@ export default {
     setupConnectAction: 'Tilknyt kalender',
     setupPermissionTitle: 'Aktivér kalender',
     setupPermissionDescription:
-      'Giv adgang til kalenderen for at vise dine begivenheder i Macro.',
+      'Giv adgang til kalenderen for at vise dine begivenheder i {{brand}}.',
     setupPermissionAction: 'Giv adgang',
     setupDisabledTitle: 'Kalenderen er slået fra',
     setupDisabledDescription:
-      'Giv adgang til kalenderen igen for at vise dine begivenheder i Macro.',
+      'Giv adgang til kalenderen igen for at vise dine begivenheder i {{brand}}.',
     setupDisabledAction: 'Slå til',
     setupReauthTitle: 'Tilknyt kalenderen igen',
     setupReauthDescription:
@@ -1160,10 +1160,10 @@ export default {
     setupStoppedTitleFor:
       'Kalenderen for {{address}} er holdt op med at synkronisere',
     setupStoppedDescription:
-      'Tilknyt igen for at vise dens begivenheder i Macro igen.',
+      'Tilknyt igen for at vise dens begivenheder i {{brand}} igen.',
     syncingTitle: 'Synkroniserer din kalender…',
     syncingDescription:
-      'Begivenhederne importeres. Det kan tage et stykke tid. Du kan bruge Macro som normalt imens.',
+      'Begivenhederne importeres. Det kan tage et stykke tid. Du kan bruge {{brand}} som normalt imens.',
     rangeUnavailable:
       'Kalenderbegivenheder er ikke tilgængelige for dette datointerval.',
     team: 'Team',
@@ -1250,18 +1250,18 @@ export default {
     sharingSaveFailed: 'Kalenderdelingen kunne ikke opdateres',
     teamSharing: 'Deling med teamet',
     teamSharingDescription:
-      'Hvad teammedlemmer kan se i Macro. Deling i Google Calendar eller Outlook forbliver uændret.',
+      'Hvad teammedlemmer kan se i {{brand}}. Deling i Google Calendar eller Outlook forbliver uændret.',
     settingsPageDescription:
       'Administrer dine tilknyttede konti, kalendernes synlighed og farver, og hvilke kalendere der viser dig som optaget.',
     settingsLoadingConnections: 'Indlæser tilknyttede kalendere…',
     settingsConnectFailed: 'Din kalender kunne ikke tilknyttes. Prøv igen.',
     connectedCalendars: 'Tilknyttede kalendere',
     connectedCalendarsDescription:
-      'Tilknyt dine konti, og vælg, hvilke kalendere der vises i Macro, og hvilke der viser dig som optaget.',
+      'Tilknyt dine konti, og vælg, hvilke kalendere der vises i {{brand}}, og hvilke der viser dig som optaget.',
     calendarAccounts: 'Kalenderkonti',
     calendarAccountsDescription:
       'Hav dine arbejds- og private kalendere samlet.',
-    calendarAccountsGrantAccess: 'Giv Macro adgang til {{email}}.',
+    calendarAccountsGrantAccess: 'Giv {{brand}} adgang til {{email}}.',
     connectingAccount: 'Tilknytter…',
     connectAccountButton: 'Tilknyt konto',
     connectAccountAction: 'Tilknyt',
@@ -1269,7 +1269,8 @@ export default {
     accountDefaultColor: 'Standardfarve for {{email}}',
     connectAccountCalendar: 'Tilknyt kalender',
     disconnectAccount: 'Fjern tilknytning',
-    accountNeedsAccess: 'Tilknyt kalenderen for at give Macro adgang til den.',
+    accountNeedsAccess:
+      'Tilknyt kalenderen for at give {{brand}} adgang til den.',
     accountCalendarsAfterSync:
       'Dine kalendere vises her efter synkroniseringen.',
     primaryCalendar: 'Primær',
@@ -1538,7 +1539,7 @@ export default {
       'Outlook kan ikke fjerne Teams fra en eksisterende begivenhed. Erstat begivenheden for at fjerne det: gæsterne får en ny invitation med dine ændringer og svarer igen.',
     undoConferenceRemoval: 'Fortryd',
     providerDeclinesWarning:
-      'Macro tjekker for konflikter i baggrunden, mens denne kalender er tilknyttet. Svar, der allerede er sendt, kan ikke fortrydes ved at ændre denne begivenhed.',
+      '{{brand}} tjekker for konflikter i baggrunden, mens denne kalender er tilknyttet. Svar, der allerede er sendt, kan ikke fortrydes ved at ændre denne begivenhed.',
     declineReply: 'Svar ved automatisk afvisning: »{{message}}«',
     discardTitle: 'Du har ændringer, der ikke er gemt',
     discardBody: 'Hvis du lukker denne begivenhed, kasseres dine ændringer.',
@@ -1553,7 +1554,7 @@ export default {
     composerTimeZone: 'Tidszone',
     composerUntitledTask: 'Opgave uden titel',
     composerAvailability: 'Tilgængelighed',
-    macroCall: 'Macro-opkald',
+    macroCall: '{{brand}}-opkald',
     enterStartDate: 'Angiv en startdato.',
     enterEndDate: 'Angiv en slutdato.',
     enterValidStartDate: 'Angiv en gyldig startdato.',
@@ -1572,7 +1573,7 @@ export default {
       'Din kalender viser dig som fraværende i dette tidsrum; overlappende invitationer forbliver uændrede.',
     guestEditsRestricted: 'Kun arrangøren kan ændre denne begivenhed.',
     macroCallNeedsDuration:
-      'Giv denne begivenhed en varighed, før du tilføjer et Macro-opkald.',
+      'Giv denne begivenhed en varighed, før du tilføjer et {{brand}}-opkald.',
     callDetailsNotUpdated:
       'Begivenheden er gemt, men opkaldsoplysningerne kunne ikke opdateres',
     callLinkNotAdded:
@@ -1755,7 +1756,7 @@ export default {
     detailsOutOfOffice: 'Ikke på kontoret',
     detailsSnapshot:
       'Din kopi af en delt begivenhed. Den opdateres ikke, når arrangøren ændrer den.',
-    joinMacroCall: 'Deltag i Macro-opkald',
+    joinMacroCall: 'Deltag i {{brand}}-opkald',
     joinGoogleMeet: 'Deltag i Google Meet',
     joinMicrosoftTeams: 'Deltag i Microsoft Teams',
     joinMeeting: 'Deltag i møde',
@@ -1872,7 +1873,7 @@ export default {
       'Denne invitation er ikke længere tilgængelig i Outlook.',
     loadingOutlookLink: 'Indlæser Outlook-link…',
     sharedEventDetails: 'Detaljer om delt begivenhed',
-    sharedReadOnly: 'Delt i Macro · Skrivebeskyttet',
+    sharedReadOnly: 'Delt i {{brand}} · Skrivebeskyttet',
     teamBusy: 'Tæller som optaget tid for dette teammedlem.',
     teamNotBusy:
       'Fra en kalender, som dette teammedlem har adgang til. Tæller ikke som optaget tid for teammedlemmet.',
@@ -1959,12 +1960,12 @@ export default {
   calendarPrompt: {
     enableTitle: 'Aktivér kalender',
     enableContent:
-      'Macro kan nu synkronisere din kalender. Giv adgang til kalenderen for {{email}} for at slå den til.',
+      '{{brand}} kan nu synkronisere din kalender. Giv adgang til kalenderen for {{email}} for at slå den til.',
     enableAction: 'Giv adgang',
     notNow: 'Ikke nu',
     stoppedTitle: 'Kalenderen er holdt op med at synkronisere',
     stoppedContent:
-      'Tilknyt {{email}} igen for at vise dens begivenheder i Macro igen.',
+      'Tilknyt {{email}} igen for at vise dens begivenheder i {{brand}} igen.',
     stoppedAction: 'Tilknyt igen',
     timeZoneTitle: 'Vil du opdatere din tidszone?',
     timeZoneContent:

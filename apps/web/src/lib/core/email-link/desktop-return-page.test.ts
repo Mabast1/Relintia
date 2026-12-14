@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mountDesktopInboxLinkReturn } from './desktop-return-page';
 
@@ -24,10 +25,10 @@ describe('desktop inbox connect return page', () => {
     );
 
     expect(root.textContent).toContain(
-      'Authorization finished. Return to Macro to finish connecting your inbox.'
+      `Authorization finished. Return to ${BRAND.displayName} to finish connecting your inbox.`
     );
     const link = root.querySelector('a')!;
-    expect(link.textContent).toBe('Return to Macro');
+    expect(link.textContent).toBe(`Return to ${BRAND.displayName}`);
     const callback = new URL(link.href);
     expect(callback.protocol).toBe('macro:');
     expect(callback.pathname).toBe('/inbox-link-callback');
@@ -38,20 +39,26 @@ describe('desktop inbox connect return page', () => {
   });
 
   it.each([
-    ['cancelled', 'Connection canceled. Return to Macro to continue.'],
+    [
+      'cancelled',
+      `Connection canceled. Return to ${BRAND.displayName} to continue.`,
+    ],
     [
       'expired',
-      'This sign-in expired before it finished. Return to Macro to connect again.',
+      `This sign-in expired before it finished. Return to ${BRAND.displayName} to connect again.`,
     ],
     [
       'admin_consent_required',
-      'Your organization requires an IT admin to approve Macro. Return to Macro to continue.',
+      `Your organization requires an IT admin to approve ${BRAND.displayName}. Return to ${BRAND.displayName} to continue.`,
     ],
     [
       'gmail_not_granted',
-      'The email permissions were not granted, so the account was not connected. Return to Macro to try again.',
+      `The email permissions were not granted, so the account was not connected. Return to ${BRAND.displayName} to try again.`,
     ],
-    ['failed', 'The account was not connected. Return to Macro to try again.'],
+    [
+      'failed',
+      `The account was not connected. Return to ${BRAND.displayName} to try again.`,
+    ],
   ])('says how a %s connect ended and passes it on', (error, message) => {
     const { root, returnToApp } = mountAt(
       `?link_id=${LINK_ID}&email_link_error=${error}&provider=outlook`
@@ -72,7 +79,7 @@ describe('desktop inbox connect return page', () => {
       const { root } = mountAt(`?link_id=${LINK_ID}&email_link_error=${error}`);
 
       expect(root.textContent).toContain(
-        'The account was not connected. Return to Macro to try again.'
+        `The account was not connected. Return to ${BRAND.displayName} to try again.`
       );
     }
   );
@@ -90,7 +97,7 @@ describe('desktop inbox connect return page', () => {
     const { root, returnToApp } = mountAt('');
 
     expect(root.textContent).toBe(
-      'This connection link has expired. Start again in Macro.'
+      `This connection link has expired. Start again in ${BRAND.displayName}.`
     );
     expect(root.querySelector('a')).toBeNull();
     expect(returnToApp).not.toHaveBeenCalled();

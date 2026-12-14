@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import { availabilityWeekGroups } from './availability-summary';
 import {
@@ -34,11 +35,11 @@ describe('scheduling form validation', () => {
     );
     expect(validateEvent(event, [])).toBeUndefined();
   });
-  it('defaults a new link to a Macro call', () => {
+  it(`defaults a new link to a ${BRAND.displayName} call`, () => {
     const event = newEventType('schedule', ['host'], false);
     expect(event.macroCall).toBe(true);
     expect(event.googleMeet).toBe(false);
-    expect(meetingPlaceLabel(event)).toBe('Macro call');
+    expect(meetingPlaceLabel(event)).toBe(`${BRAND.displayName} call`);
     expect(
       meetingPlaceLabel({ ...event, macroCall: false, googleMeet: true })
     ).toBe('Video meeting');

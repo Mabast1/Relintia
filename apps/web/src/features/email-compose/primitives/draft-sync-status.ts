@@ -1,5 +1,6 @@
 import { deferredGate } from '@core/util/debounce';
 import { fireAndForget } from '@core/util/fireAndForget';
+import { BRAND } from '@macro-inc/brand';
 import {
   type Accessor,
   createEffect,
@@ -95,8 +96,7 @@ export function createDraftSyncStatus(options: {
         message: draft
           ? 'Saved on this device; waiting to sync'
           : 'Draft synchronization unavailable',
-        detail:
-          'Queued changes are preserved. Update or reload Macro to recover local storage.',
+        detail: `Queued changes are preserved. Update or reload ${BRAND.displayName} to recover local storage.`,
         failed: true,
         action: 'reload',
         canKeepEditing: false,

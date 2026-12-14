@@ -1,5 +1,6 @@
 import { fireAndForget } from '@core/util/fireAndForget';
 import UsersThree from '@icon/system/regular/users-three.svg';
+import { BRAND } from '@macro-inc/brand';
 import { Button, Input, ToggleSwitch, Tooltip } from '@ui';
 import { ResultAsync } from 'neverthrow';
 import { createSignal, Show } from 'solid-js';
@@ -182,7 +183,7 @@ export function ShareTabView(props: {
             label={
               anonymityLocked()
                 ? 'People have responded, so this can’t change.'
-                : 'Nobody in Macro, you included, sees who gave which response.'
+                : `Nobody in ${BRAND.displayName}, you included, sees who gave which response.`
             }
             class="self-start"
           >

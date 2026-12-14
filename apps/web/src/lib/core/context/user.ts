@@ -1,5 +1,6 @@
 import type { PermissionId } from '@core/constant/permissions';
 import { thrownResultErrorHasCode } from '@core/util/result';
+import { BRAND } from '@macro-inc/brand';
 import { type UserInfoData, useUserInfoQuery } from '@queries/auth/user-info';
 import { queryReadyGate } from '@queries/gate';
 import { type Accessor, createMemo } from 'solid-js';
@@ -68,7 +69,7 @@ export const [UserContextProvider, useUserContext, useOptionalUserContext] =
     const email = createMemo(() => userInfo()?.email);
     const permissions = createMemo(() => userInfo()?.permissions ?? []);
     const author = createMemo(
-      () => userInfo()?.name || userInfo()?.email || 'Macro User'
+      () => userInfo()?.name || userInfo()?.email || `${BRAND.displayName} User`
     );
     const licenseStatus = createMemo(() => userInfo()?.licenseStatus);
     const tutorialCompleted = createMemo(() => userInfo()?.tutorialComplete);

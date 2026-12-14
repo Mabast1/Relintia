@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { PLAN_ACTIVE_ROUTINES, PLAN_USAGE_LABELS } from '../../paywall/plans';
 
 /**
@@ -21,7 +22,7 @@ export const PLAN_COMPARISON = [
   {
     feature: 'Email branding',
     values: {
-      free: '“Sent with Macro”',
+      free: `“Sent with ${BRAND.displayName}”`,
       premium: 'No watermark',
       business: 'No watermark',
       max: 'No watermark',

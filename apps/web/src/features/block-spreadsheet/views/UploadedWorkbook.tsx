@@ -5,6 +5,7 @@ import { blockMetadataSignal } from '@core/signal/load';
 import { useBlockDocumentName } from '@core/util/currentBlockDocumentName';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { downloadFile } from '@filesystem/download';
+import { BRAND } from '@macro-inc/brand';
 import { createQuery } from '@tanstack/solid-query';
 import { Button } from '@ui';
 import { createSignal, For, onCleanup, Show } from 'solid-js';
@@ -172,7 +173,7 @@ function UploadedWorkbookPreview(props: {
           disabled={!!actions.pending()}
           onClick={() => fireAndForget(actions.edit(), 'uploaded-workbook')}
         >
-          {actions.pending() ? 'Saving…' : 'Edit in Macro'}
+          {actions.pending() ? 'Saving…' : `Edit in ${BRAND.displayName}`}
         </Button>
         <Show when={props.workbook.warnings.length}>
           <details class="w-full">

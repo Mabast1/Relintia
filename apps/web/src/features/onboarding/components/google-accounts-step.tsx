@@ -5,6 +5,7 @@ import EnvelopeIcon from '@icon/system/regular/envelope.svg';
 import HandIcon from '@icon/system/regular/hand-palm.svg';
 import LockIcon from '@icon/system/regular/lock-key.svg';
 import ShieldIcon from '@icon/system/regular/shield-check.svg';
+import { BRAND } from '@macro-inc/brand';
 import { Spinner } from '@ui/components/Spinner';
 import { type JSX, Match, onCleanup, onMount, Show, Switch } from 'solid-js';
 import { ContinueButton } from './controls';
@@ -104,13 +105,11 @@ export function GoogleAccountsStep(props: GoogleAccountsStepProps) {
         </h1>
         <p class="mt-7 max-w-[440px] font-[Inter_Variable] text-sm font-normal leading-6 text-ink-muted max-[359px]:text-[13px] sm:text-[15px] [text-wrap:balance]">
           <Switch
-            fallback={
-              'Connect through Google to read, send, and organize email and manage your calendars in Macro. Agents ask for your approval before sending email. Your password stays with Google, and you can disconnect anytime.'
-            }
+            fallback={`Connect through Google to read, send, and organize email and manage your calendars in ${BRAND.displayName}. Agents ask for your approval before sending email. Your password stays with Google, and you can disconnect anytime.`}
           >
             <Match when={withImap()}>
-              Read and reply to messages in Macro using the inbox for your
-              sign-in address.
+              Read and reply to messages in {BRAND.displayName} using the inbox
+              for your sign-in address.
             </Match>
             <Match when={withMicrosoft()}>
               {/* Fixed breaks: line 2 is 60–80% of line 1, and line 1 is no
@@ -126,9 +125,10 @@ export function GoogleAccountsStep(props: GoogleAccountsStepProps) {
               </span>
             </Match>
             <Match when={personal()}>
-              Add a personal account for email and calendar in Macro. This is
-              optional; your Macro sign-in stays the same. Agents ask for
-              approval before sending email, and you can disconnect anytime.
+              Add a personal account for email and calendar in{' '}
+              {BRAND.displayName}. This is optional; your {BRAND.displayName}{' '}
+              sign-in stays the same. Agents ask for approval before sending
+              email, and you can disconnect anytime.
             </Match>
           </Switch>
         </p>

@@ -1,3 +1,19 @@
+import { BRAND } from '@macro-inc/brand';
+
+/** The label of the paragraph the composer writes; older events say "Macro". */
+const CALL_LABEL = `Join ${BRAND.displayName} call`;
+const CALL_LABELS = [CALL_LABEL, 'Join Macro call'].map((label) =>
+  label.toLowerCase()
+);
+
+/** The meeting URL of a generated `Join … call: <url>` paragraph's text. */
+function generatedTextUrl(text: string): string | undefined {
+  const match = text.match(/^(.+?):\s*(\S+)$/);
+  return match && CALL_LABELS.includes(match[1].trim().toLowerCase())
+    ? match[2]
+    : undefined;
+}
+
 interface CalendarCallContent {
   conferenceUrl?: string | null;
   location?: string | null;
@@ -62,7 +78,7 @@ export function calendarGeneratedMacroCallUrl(event: CalendarCallContent) {
       .replace(/<[^>]+>/g, '')
       .replace(/&amp;/g, '&')
       .trim();
-    const textUrl = text.match(/^Join Macro call:\s*(\S+)$/i)?.[1];
+    const textUrl = generatedTextUrl(text);
     if (textUrl && macroCallUrl(textUrl) === url) return url;
   }
   return undefined;
@@ -86,9 +102,9 @@ export function removeCalendarMacroCall(
             .replace(/&amp;/g, '&')
             .trim();
           const linkedUrl = calendarMacroCallUrl({ description: paragraph });
-          const textUrl = text.match(/^Join Macro call:\s*(\S+)$/i)?.[1];
+          const textUrl = generatedTextUrl(text);
           const generated =
-            text === 'Join Macro call' ||
+            CALL_LABELS.includes(text.toLowerCase()) ||
             (textUrl !== undefined && macroCallUrl(textUrl) === linkedUrl);
           return generated && linkedUrl ? '' : paragraph;
         }
@@ -114,7 +130,7 @@ export function attachCalendarMacroCall(
 ) {
   const clean = removeCalendarMacroCall(content, existingUrl ?? url);
   return {
-    description: `${clean.description}${clean.description ? '\n' : ''}<p>Join Macro call: <a href="${url}">${url}</a></p>`,
+    description: `${clean.description}${clean.description ? '\n' : ''}<p>${CALL_LABEL}: <a href="${url}">${url}</a></p>`,
     location: clean.location.trim() ? clean.location : url,
   };
 }

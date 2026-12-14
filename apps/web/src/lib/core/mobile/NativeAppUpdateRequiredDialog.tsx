@@ -1,5 +1,6 @@
 import { fireAndForget } from '@core/util/fireAndForget';
 import { getNativeMobilePlatform } from '@core/util/platform';
+import { BRAND } from '@macro-inc/brand';
 import { Button, Dialog, Surface } from '@ui';
 import { createSignal, Show } from 'solid-js';
 import { openNativeUpdateLink } from './native-update-link';
@@ -19,9 +20,8 @@ export function NativeAppUpdateRequiredDialog(props: {
     setLinkFailed(!(await openNativeUpdateLink(platform)));
     setOpening(false);
   }
-  const title = 'Update Macro App required';
-  const description =
-    'There is a new version of Macro App available. Please update your app. You may experience degraded service until the app is updated.';
+  const title = `Update ${BRAND.displayName} App required`;
+  const description = `There is a new version of ${BRAND.displayName} App available. Please update your app. You may experience degraded service until the app is updated.`;
 
   return (
     <Dialog

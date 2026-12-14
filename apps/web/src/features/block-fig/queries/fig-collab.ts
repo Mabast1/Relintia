@@ -7,6 +7,7 @@
 
 import { fireAndForget } from '@core/util/fireAndForget';
 import { schema } from '@loro-mirror/core';
+import { BRAND } from '@macro-inc/brand';
 import { createAwareness } from '@macro-inc/collaboration/collab/awareness';
 import type { Chatter } from '@macro-inc/collaboration/collab/chatter';
 import { createSyncEngine } from '@macro-inc/collaboration/collab/engine';
@@ -239,8 +240,7 @@ export function createDesignCollabSession(
     if (version > FIG_FORMAT_VERSION) {
       setState({
         t: 'error',
-        message:
-          'This design was edited by a newer version of Macro. Reload to open it.',
+        message: `This design was edited by a newer version of ${BRAND.displayName}. Reload to open it.`,
       });
       return;
     }

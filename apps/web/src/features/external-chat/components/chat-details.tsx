@@ -1,5 +1,6 @@
 import { SidePanel } from '@components/app/side-panel';
 import { EntityMetadata } from '@components/app/side-panel/EntityMetadata';
+import { BRAND } from '@macro-inc/brand';
 import MagnifyingGlassIcon from '@phosphor/magnifying-glass.svg';
 import { Badge, Button, ConfirmDialog, InputGroup } from '@ui';
 import { createMemo, createSignal, For, Show } from 'solid-js';
@@ -87,8 +88,8 @@ function Members(props: { chat: ChatDetail }) {
   return (
     <div class="flex flex-col gap-2">
       <p class="px-1 text-xs text-ink-muted">
-        Members of the {label()} group can send from Macro with their own{' '}
-        {label()}.
+        Members of the {label()} group can send from {BRAND.displayName} with
+        their own {label()}.
       </p>
       <Show when={props.chat.members.length > FILTER_FROM}>
         <InputGroup size="md" variant="outline" class="rounded-full">
@@ -165,7 +166,7 @@ export function ChatDetails(props: {
       >
         <div class="flex flex-col items-start gap-2 px-1">
           <p class="text-xs text-ink-muted">
-            People you share this chat with read it in Macro.{' '}
+            People you share this chat with read it in {BRAND.displayName}.{' '}
             {props.chat.kind === 'direct'
               ? 'Only its owner can reply.'
               : `Only ${label()} members can send.`}
@@ -186,7 +187,7 @@ export function ChatDetails(props: {
             <p class="text-xs text-ink-muted" role="status">
               <Show
                 when={!props.stopped}
-                fallback="Syncing stopped. Its history stays in Macro."
+                fallback={`Syncing stopped. Its history stays in ${BRAND.displayName}.`}
               >
                 <Show
                   when={props.chat.phone}
@@ -215,7 +216,7 @@ export function ChatDetails(props: {
               open={confirming()}
               onOpenChange={setConfirming}
               title="Stop syncing this chat?"
-              body="Its history stays in Macro. New messages will stop syncing."
+              body={`Its history stays in ${BRAND.displayName}. New messages will stop syncing.`}
               confirmLabel="Stop syncing"
               tone="danger"
               pending={stopping()}

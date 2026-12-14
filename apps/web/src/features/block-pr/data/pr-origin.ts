@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 /** The tool a pull request was started from. */
 export type PrOriginTool =
   | 'claude'
@@ -42,11 +43,11 @@ export const PR_ORIGIN_LABELS: Record<PrOriginTool, string> = {
   devin: 'Devin',
   copilot: 'Copilot',
   jules: 'Jules',
-  macro: 'Macro',
+  macro: BRAND.displayName,
 };
 
 export const PR_ORIGIN_SIGNAL_LABELS: Record<PrOriginSignal, string> = {
-  'agent-session': 'opened by a Macro agent session',
+  'agent-session': `opened by a ${BRAND.displayName} agent session`,
   'session-link': 'session linked in the description',
   description: 'named in the description',
   author: 'opened by its bot account',

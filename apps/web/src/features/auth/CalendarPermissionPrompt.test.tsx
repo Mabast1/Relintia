@@ -36,6 +36,7 @@ vi.mock('@queries/email/link', () => ({
   }),
 }));
 
+import { BRAND } from '@macro-inc/brand';
 import { CalendarPermissionPrompt } from './CalendarPermissionPrompt';
 
 const PERSIST_KEY = 'macro:calendar-prompt:dismissed';
@@ -87,7 +88,7 @@ describe('CalendarPermissionPrompt', () => {
     expect(screen.getAllByRole('status')).toHaveLength(1);
     expect(
       screen.getByText(
-        'Macro can now sync your calendar. Grant calendar access for own@example.com to turn it on.'
+        `${BRAND.displayName} can now sync your calendar. Grant calendar access for own@example.com to turn it on.`
       )
     ).toBeTruthy();
     expect(screen.queryByText(/delegated@example\.com/)).toBeNull();
@@ -124,7 +125,7 @@ describe('CalendarPermissionPrompt', () => {
     expect(screen.getByText('Calendar stopped syncing')).toBeTruthy();
     expect(
       screen.getByText(
-        'Reconnect old@example.com to show its events in Macro again.'
+        `Reconnect old@example.com to show its events in ${BRAND.displayName} again.`
       )
     ).toBeTruthy();
     expect(screen.getByText('Enable calendar')).toBeTruthy();

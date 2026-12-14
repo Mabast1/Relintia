@@ -3,6 +3,7 @@ import { isNativeMobilePlatform } from '@core/mobile/isNativeMobilePlatform';
 import { getDisplayName } from '@core/user/displayName';
 import { isMacroId } from '@core/user/macroId';
 import { fireAndForget } from '@core/util/fireAndForget';
+import { BRAND } from '@macro-inc/brand';
 import { queryReadyGate } from '@queries/gate';
 import {
   refreshWhatsappLinkedAccount,
@@ -114,8 +115,7 @@ export function createWhatsAppLinkedCapabilities(host: {
                 submitPasskey.mutateAsync({ pairingId, response }),
                 () => ({
                   kind: 'passkey-failed' as const,
-                  message:
-                    "Your phone confirmed, but Macro couldn't pass it on to WhatsApp. Try again.",
+                  message: `Your phone confirmed, but ${BRAND.displayName} couldn't pass it on to WhatsApp. Try again.`,
                 })
               ).map(() => undefined)
           ),

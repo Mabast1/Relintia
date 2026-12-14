@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { expect, type Page, test } from '@playwright/test';
 
 // The engine's synthetic fixture (crates/engines/fig/fig_engine/src/testing.rs): page
@@ -653,11 +654,13 @@ test('types text and keeps it after saving', async ({ page }) => {
   if (!box) throw new Error('The canvas is not visible.');
   await page.mouse.click(box.x + 120, box.y + 120);
   await expect(page.getByTestId('fig-text-editor')).toBeFocused();
-  await page.keyboard.type('Hello Macro');
+  await page.keyboard.type(`Hello ${BRAND.displayName}`);
   await page.keyboard.press('Escape');
   await expect(page.getByTestId('fig-text-editor')).toBeHidden();
   await expect(page.getByTestId('fig-layer-row')).toHaveText(['Text 1']);
-  await expect(page.getByTestId('fig-text-content')).toHaveText('Hello Macro');
+  await expect(page.getByTestId('fig-text-content')).toHaveText(
+    `Hello ${BRAND.displayName}`
+  );
   await expect
     .poll(() => savedCount(page), { timeout: 10_000 })
     .toBeGreaterThan(0);

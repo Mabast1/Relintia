@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { match } from 'ts-pattern';
 import { joinedMemberName } from './team-member-joined';
 import type { UnifiedNotification } from './types';
@@ -44,7 +45,7 @@ export function getNotificationSenderFallbackName(
 
   return match(notification.notification_metadata.tag)
     .with('new_email', () => content?.sender ?? undefined)
-    .with('ai_response', () => 'Macro agent')
+    .with('ai_response', () => `${BRAND.displayName} agent`)
     .with('routine_run_finished', () => content?.routineName)
     .with('agent_sign_in_expiry', () => content?.computerName)
     .with('computer_setup', () => content?.agent?.name ?? content?.computerName)

@@ -76,6 +76,7 @@ vi.mock('@core/component/Toast/Toast', () => ({
   toast: { failure: vi.fn(), success: vi.fn() },
 }));
 
+import { BRAND } from '@macro-inc/brand';
 import { createMagicChipModel } from './create-magic-chip-model';
 
 /** Fold events, as the session would deliver them. */
@@ -432,7 +433,7 @@ describe('createMagicChipModel', () => {
   );
 
   it.each(['in-memory', 'macro-inmem', 'sandbox'])(
-    'names the %s session Macro Agent, not Macro Agent Agent',
+    `names the %s session ${BRAND.displayName} Agent, not ${BRAND.displayName} Agent Agent`,
     async (harness) => {
       serviceClient.get.mockResolvedValue({
         isOk: () => true,
@@ -450,7 +451,7 @@ describe('createMagicChipModel', () => {
         return dispose;
       });
       await settle();
-      expect(model.header()?.agent).toBe('Macro Agent');
+      expect(model.header()?.agent).toBe(`${BRAND.displayName} Agent`);
       dispose();
     }
   );
@@ -703,7 +704,7 @@ describe('createMagicChipModel', () => {
             approvalId: 'a1',
             turn: 0,
             serverSlug: 'macro',
-            serverName: 'Macro',
+            serverName: BRAND.displayName,
             toolName: 'GetThread',
             requestedBy: 'macro|bob@macro.com',
           },

@@ -2,6 +2,7 @@ import { handleAiUsageLimitError } from '@app/features/paywall/ai-usage-limit-ha
 import { isAiUsageLimitError } from '@app/lib/service-clients/ai-usage-limit';
 import type { ResultError } from '@core/util/result';
 import { sleep } from '@core/util/sleep';
+import { BRAND } from '@macro-inc/brand';
 import { Telemetry } from '@macro-inc/observability';
 import { scheduledActionClient } from '@service-scheduled-action/client';
 import type {
@@ -130,7 +131,8 @@ export function draftFromRoutine(
   defaultModel: string
 ): ScheduleDraft | string {
   const steps = stepsFromWire(routine.steps);
-  if (!steps) return 'The draft used steps Macro can’t run. Try rephrasing.';
+  if (!steps)
+    return `The draft used steps ${BRAND.displayName} can’t run. Try rephrasing.`;
   const drafted = steps.map((step, index) => {
     // A sub-routine's problems are on its own steps, not the routine's.
     const problems = routine.problems.find(

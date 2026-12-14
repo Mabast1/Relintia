@@ -13,6 +13,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { brotliCompressSync } from 'node:zlib';
 import { afterEach, describe, expect, it } from 'vitest';
+import { BRAND } from '@macro-inc/brand';
 
 const temporaryDirectories: string[] = [];
 afterEach(() => {
@@ -32,7 +33,7 @@ function publishingFixture() {
   for (const [path, content] of Object.entries({
     'index.html': '<script src="app-abcdefgh.js"></script>',
     'pipedream-connect.html': '<script src="app-abcdefgh.js"></script>',
-    'manifest.json': '{"name":"Macro"}',
+    'manifest.json': `{"name":"${BRAND.displayName}"}`,
     'bundle-manifest.json': '{"bundleBuild":123}',
     'semver.txt': '1.0.0',
     'sw.js': 'self.registration.unregister()',

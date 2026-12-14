@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { BRAND } from '@macro-inc/brand';
 import { expect, type Page, test } from '@playwright/test';
 import ExcelJS from 'exceljs';
 
@@ -507,7 +508,7 @@ test('explains that legacy .xls workbooks convert when uploaded', async ({
   });
   await expect(
     page.getByText(
-      'Legacy .xls workbooks are converted when uploaded. Upload the file, then choose Edit in Macro.'
+      `Legacy .xls workbooks are converted when uploaded. Upload the file, then choose Edit in ${BRAND.displayName}.`
     )
   ).toBeVisible();
   await expect(

@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import { accentContrast, brandingStyle } from './branding';
 
@@ -13,7 +14,7 @@ describe('accentContrast', () => {
 });
 
 describe('brandingStyle', () => {
-  it('sets nothing without an accent, so the page keeps Macro’s colors', () => {
+  it(`sets nothing without an accent, so the page keeps ${BRAND.displayName}’s colors`, () => {
     expect(brandingStyle(null)).toBeUndefined();
   });
 

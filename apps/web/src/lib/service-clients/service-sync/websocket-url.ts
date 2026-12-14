@@ -1,6 +1,7 @@
 import { ENABLE_BEARER_TOKEN_AUTH } from '@core/constant/featureFlags';
 import { SERVER_HOSTS } from '@core/constant/servers';
 import { ensureFreshSession } from '@core/util/fetchWithToken';
+import { BRAND } from '@macro-inc/brand';
 import { Telemetry } from '@macro-inc/observability';
 import { getMacroApiToken } from '@service-auth/fetch';
 
@@ -13,7 +14,7 @@ export async function resolveSyncRouterWsUrl(): Promise<string> {
     url.protocol = url.protocol === 'http:' ? 'ws:' : 'wss:';
     if (ENABLE_BEARER_TOKEN_AUTH) {
       const token = await getMacroApiToken();
-      if (!token) throw new Error('No Macro API token');
+      if (!token) throw new Error(`No ${BRAND.displayName} API token`);
       url.searchParams.set('macro-api-token', token);
     } else {
       const refreshed = await ensureFreshSession();

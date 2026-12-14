@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { markdownToSearchText } from '@macro-inc/lexical-core/utils/parsers';
 import { z } from 'zod';
 import { searchFiltersSchema } from '../../next-soup/core/search-filters';
@@ -26,7 +27,7 @@ export const intentLabels: Record<Intent, string> = {
 };
 export const actionLabels: Record<Intent, string> = {
   ai: 'Ask AI',
-  search: 'Search Macro',
+  search: `Search ${BRAND.displayName}`,
   email: 'Send email',
   note: 'Create note',
   task: 'Create task',

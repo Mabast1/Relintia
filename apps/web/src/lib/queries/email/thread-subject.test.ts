@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import { representativeThreadMessage } from './thread-subject';
 
@@ -10,10 +11,13 @@ describe('representativeThreadMessage', () => {
     // Newest-first: an unsent draft reply floats to the head with no subject.
     const messages = [
       { subject: '', is_draft: true },
-      { subject: '$1000 in credits from Macro', is_draft: false },
+      {
+        subject: `$1000 in credits from ${BRAND.displayName}`,
+        is_draft: false,
+      },
     ];
     expect(representativeThreadMessage(messages)?.subject).toBe(
-      '$1000 in credits from Macro'
+      `$1000 in credits from ${BRAND.displayName}`
     );
   });
 

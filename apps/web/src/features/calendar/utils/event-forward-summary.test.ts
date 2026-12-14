@@ -1,4 +1,5 @@
 import { interfaceLanguageReady, setInterfaceLanguage } from '@app/lib/i18n';
+import { BRAND } from '@macro-inc/brand';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   type CalendarEvent,
@@ -117,7 +118,7 @@ describe('eventForwardSummary', () => {
         conferenceUrl: 'https://meet.google.com/abc-defg-hij',
         conferenceProvider: 'google_meet',
         location: callUrl,
-        description: `<p>Notes</p><p>Join Macro call: <a href="${callUrl}">${callUrl}</a></p>`,
+        description: `<p>Notes</p><p>Join ${BRAND.displayName} call: <a href="${callUrl}">${callUrl}</a></p>`,
       }),
       '12-hour'
     );

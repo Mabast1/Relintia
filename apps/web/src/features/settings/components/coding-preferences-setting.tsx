@@ -1,5 +1,6 @@
 import { toast } from '@core/component/Toast/Toast';
 import { fireAndForget } from '@core/util/fireAndForget';
+import { BRAND } from '@macro-inc/brand';
 import {
   useCodingPreferencesQuery,
   useSetCodingPreferencesMutation,
@@ -67,7 +68,7 @@ export function CodingPreferencesSetting() {
         <PreferenceRow
           preference="createTasks"
           label="Create tasks"
-          description="Link each coding session to a Macro task"
+          description={`Link each coding session to a ${BRAND.displayName} task`}
         />
         <PreferenceRow
           preference="openPullRequests"
