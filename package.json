@@ -74,6 +74,7 @@
 			"apps/web",
 			"apps/marketing",
 			"packages/observability",
+			"packages/brand",
 			"packages/code-mode-sdk",
 			"packages/sdk-mcp",
 			"packages/email-renderer",

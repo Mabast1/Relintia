@@ -96,6 +96,7 @@
         "@livekit/track-processors": "^0.8.2",
         "@lukemorales/query-key-factory": "^1.3.4",
         "@macro-inc/agent-portrait": "workspace:*",
+        "@macro-inc/brand": "workspace:*",
         "@macro-inc/collaboration": "workspace:*",
         "@macro-inc/email-renderer": "workspace:*",
         "@macro-inc/entity-icons": "workspace:*",
@@ -308,6 +309,10 @@
         "vite": "8.3.7",
         "vitest": "5.1.0",
       },
+    },
+    "packages/brand": {
+      "name": "@macro-inc/brand",
+      "version": "0.1.0",
     },
     "packages/entity-icons": {
       "name": "@macro-inc/entity-icons",
@@ -1583,6 +1588,8 @@
     "@lukemorales/query-key-factory": ["@lukemorales/query-key-factory@1.3.4", "", { "peerDependencies": { "@tanstack/query-core": ">= 4.0.0", "@tanstack/react-query": ">= 4.0.0" } }, "sha512-A3frRDdkmaNNQi6mxIshsDk4chRXWoXa05US8fBo4kci/H+lVmujS6QrwQLLGIkNIRFGjMqp2uKjC4XsLdydRw=="],
 
     "@macro-inc/agent-portrait": ["@macro-inc/agent-portrait@workspace:packages/agent-portrait"],
+
+    "@macro-inc/brand": ["@macro-inc/brand@workspace:packages/brand"],
 
     "@macro-inc/code-mode-sdk": ["@macro-inc/code-mode-sdk@workspace:packages/code-mode-sdk"],
 
