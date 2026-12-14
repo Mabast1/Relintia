@@ -87,3 +87,10 @@ cy = -oy + side * 3 / 24
     f'  <path mask="url(#brand-logo-badge-hole)" d="{d}"/>\n</svg>\n'
 )
 print("in-app icons written")
+
+# Outline of the mark, for the empty-chat greeting's idle state.
+(ICON_DIR / "brand-logo-wireframe.svg").write_text(
+    f'<svg width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="{side / 60:.1f}" stroke-linejoin="round" viewBox="{vb}" xmlns="http://www.w3.org/2000/svg">\n'
+    f'  <path d="{d}"/>\n</svg>\n'
+)
+print("wireframe written")

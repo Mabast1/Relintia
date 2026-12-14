@@ -1,5 +1,5 @@
 import { exec, execSync } from 'node:child_process';
-import { unwatchFile, watchFile } from 'node:fs';
+import { readFileSync, unwatchFile, watchFile } from 'node:fs';
 import { resolve } from 'node:path';
 // @ts-ignore
 import { BRAND } from '@macro-inc/brand';
@@ -873,6 +873,18 @@ function getAssetsPath(mode: string, command: string): string {
   }
 }
 
+/** The brand mark's outline, for the boot screen drawn before any script loads. */
+const brandMark = (() => {
+  const svg = readFileSync(
+    resolve(__dirname, 'src/components/icon/brand-logo.svg'),
+    'utf8'
+  );
+  return {
+    viewBox: /viewBox="([^"]+)"/.exec(svg)?.[1] ?? '',
+    path: / d="([^"]+)"/.exec(svg)?.[1] ?? '',
+  };
+})();
+
 function defineEnv(mode: string, command: string) {
   // `vite build` compiles DEV from NODE_ENV, not MODE. Local-backend static
   // bundles already set VITE_LOCAL_BACKEND_ORIGIN (stack up);
@@ -890,6 +902,8 @@ function defineEnv(mode: string, command: string) {
     // Brand text for the HTML entry points (`%BRAND_DISPLAY_NAME%` etc.).
     'import.meta.env.BRAND_DISPLAY_NAME': JSON.stringify(BRAND.displayName),
     'import.meta.env.BRAND_TAGLINE': JSON.stringify(BRAND.tagline),
+    'import.meta.env.BRAND_MARK_VIEWBOX': JSON.stringify(brandMark.viewBox),
+    'import.meta.env.BRAND_MARK_PATH': JSON.stringify(brandMark.path),
     // index.html preconnects to the API gateway; keep in sync with servers.ts.
     'import.meta.env.GATEWAY_ORIGIN': JSON.stringify(
       mode === 'development'
