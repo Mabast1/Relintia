@@ -37,6 +37,7 @@ vi.mock('../../context/LexicalWrapperContext', async () => {
   return { LexicalWrapperContext: createContext() };
 });
 
+import { BRAND } from '@macro-inc/brand';
 import { KEY_ENTER_COMMAND } from 'lexical';
 import { LexicalWrapperContext } from '../../context/LexicalWrapperContext';
 import {
@@ -307,7 +308,7 @@ describe('opening a pull request', () => {
     expect(mocks.openExternalUrl).not.toHaveBeenCalled();
   });
 
-  it('opens an agent-written URL mention in its PR view once Macro has synced it', () => {
+  it(`opens an agent-written URL mention in its PR view once ${BRAND.displayName} has synced it`, () => {
     setResolved(pullRequest);
     render(() => <PullRequestMention id="" url={url} key="node" theme={{}} />);
 
@@ -320,7 +321,7 @@ describe('opening a pull request', () => {
     expect(mocks.openExternalUrl).not.toHaveBeenCalled();
   });
 
-  it('opens a mention Macro has not synced on GitHub', () => {
+  it(`opens a mention ${BRAND.displayName} has not synced on GitHub`, () => {
     render(() => <PullRequestMention id="" url={url} key="node" theme={{}} />);
 
     fireEvent.click(screen.getByText('macro-inc/macro#7956'));

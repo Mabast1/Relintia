@@ -1,4 +1,6 @@
 /** @vitest-environment jsdom */
+
+import { BRAND } from '@macro-inc/brand';
 import { cleanup, render, screen } from '@solidjs/testing-library';
 import { createSignal, type JSX } from 'solid-js';
 import { afterEach, expect, it, vi } from 'vitest';
@@ -174,7 +176,7 @@ it('keeps an unreadable saved password visible as reconnect health, not Inbox ze
   ];
   render(() => <EmailEmptyState onConnect={vi.fn()} />);
   expect(screen.getByRole('status').textContent).toContain(
-    "Macro can't read this mailbox's saved password"
+    `${BRAND.displayName} can't read this mailbox's saved password`
   );
   expect(screen.queryByText('Inbox zero')).toBeNull();
 });

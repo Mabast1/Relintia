@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { createRoot, createSignal } from 'solid-js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -48,7 +49,7 @@ describe('meeting route ownership', () => {
     expect(navigation.entry()).toBe(owner);
   });
 
-  it('returns to Macro on explicit leave and ignores cleanup before the route unmounts', () => {
+  it(`returns to ${BRAND.displayName} on explicit leave and ignores cleanup before the route unmounts`, () => {
     const navigation = setup({ kind: 'new' });
     const owner = navigation.entry();
     navigation.setCallState(owner, true, 'private-token');

@@ -1,5 +1,6 @@
 import { rowPillClasses } from '@app/features/entity/components/row-pill';
 import { TAG_COLORS } from '@app/features/property/tags/tagColors';
+import { BRAND } from '@macro-inc/brand';
 import { Badge, cn, TagDot } from '@ui';
 import { type Component, For, type JSX, Show } from 'solid-js';
 import { match } from 'ts-pattern';
@@ -220,7 +221,7 @@ export function IntegrationListRow(props: {
               title={
                 props.kind === 'mcp'
                   ? 'Agents use it through an MCP server'
-                  : 'Built into Macro'
+                  : `Built into ${BRAND.displayName}`
               }
             >
               {props.kind}

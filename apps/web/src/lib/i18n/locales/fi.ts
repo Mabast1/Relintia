@@ -134,7 +134,7 @@ export default {
     agentHint: 'Oma agenttiistunto',
     routineLabel: 'Rutiini',
     routineDescription:
-      'Suorita malli tai agentti aikataulun tai Macro-toiminnan mukaan',
+      'Suorita malli tai agentti aikataulun tai {{brand}}-toiminnan mukaan',
     routineHint: 'Aikataulut ja toimintokäynnistimet',
     databaseLabel: 'Tietokanta',
     databaseDescription: 'Luo tietokanta',
@@ -341,7 +341,7 @@ export default {
     projectShortTagline: 'Järjestä liittyvät tehtävät',
     reminderTagline: 'Muistutus valitsemanasi aikana',
     reminderDetails:
-      'Aseta muistutus asiasta, johon haluat palata.\nValitse aika, niin Macro muistuttaa sinua.',
+      'Aseta muistutus asiasta, johon haluat palata.\nValitse aika, niin {{brand}} muistuttaa sinua.',
     reminderExample1: 'Soita takaisin',
     reminderExample2: 'Tarkista perjantaina',
     reminderExample3: 'Uusi lisenssi',
@@ -680,16 +680,16 @@ export default {
     updateAvailable: 'Päivitys saatavilla',
     updateNewVersionTitle: 'Uusi versio saatavilla',
     updateWebDescription:
-      'Macron uusi versio on valmis. Lataa sivu uudelleen ottaaksesi sen käyttöön.',
+      '{{brand}}:n uusi versio on valmis. Lataa sivu uudelleen ottaaksesi sen käyttöön.',
     updateWebFailedLoadDescription:
-      'Osaa Macrosta ei voitu ladata, koska uusi versio on julkaistu. Lataa sivu uudelleen ottaaksesi sen käyttöön.',
+      'Osaa {{brand}}:sta ei voitu ladata, koska uusi versio on julkaistu. Lataa sivu uudelleen ottaaksesi sen käyttöön.',
     updateReload: 'Lataa uudelleen',
     updateDesktopReadyTitle: 'Työpöytäsovelluksen päivitys valmis',
     updateNativeDescription:
-      'Käynnistä Macro uudelleen asentaaksesi päivityksen, tai jatka työskentelyä, niin se asennetaan, kun suljet sovelluksen.',
+      'Käynnistä {{brand}} uudelleen asentaaksesi päivityksen, tai jatka työskentelyä, niin se asennetaan, kun suljet sovelluksen.',
     updateRestartAndUpdate: 'Käynnistä uudelleen ja päivitä',
     updateNativePreparingDescription:
-      'Tallennetaan työtäsi ennen kuin Macro käynnistyy uudelleen päivityksen asentamiseksi.',
+      'Tallennetaan työtäsi ennen kuin {{brand}} käynnistyy uudelleen päivityksen asentamiseksi.',
     updatePreparingRestart: 'Valmistellaan uudelleenkäynnistystä…',
   },
   notificationsInbox: {
@@ -700,7 +700,7 @@ export default {
     promptNotNow: 'Ei nyt',
     blocked: 'Salli ilmoitukset ja yritä sitten uudelleen.',
     blockedMac:
-      'Avaa Järjestelmäasetukset → Ilmoitukset → Macro ja laita Salli ilmoitukset päälle.',
+      'Avaa Järjestelmäasetukset → Ilmoitukset → {{brand}} ja laita Salli ilmoitukset päälle.',
   },
   settingsLanguage: {
     sectionTitle: 'Kieli',
@@ -712,7 +712,7 @@ export default {
     yourLanguage: 'Oma kieli',
     yourLanguageDescription: 'Ohittaa tiimin kielen vain sinun osaltasi.',
     yourLanguageNoTeamDescription:
-      'Kieli, jolla Macro näytetään sinulle. Automaattinen käyttää selaimesi kieltä.',
+      'Kieli, jolla {{brand}} näytetään sinulle. Automaattinen käyttää selaimesi kieltä.',
     useTeamLanguage: 'Käytä tiimin kieltä ({{language}})',
     automatic: 'Automaattinen ({{language}})',
     teamAutomatic: 'Automaattinen (kunkin oman selaimen kieli)',
@@ -912,11 +912,11 @@ export default {
     personal: 'Henkilökohtainen',
   },
   bookingPage: {
-    backToMacro: 'Takaisin Macroon',
-    brandLabel: 'Macro Ajanvaraus',
+    backToMacro: 'Takaisin {{brand}}:on',
+    brandLabel: '{{brand}} Ajanvaraus',
     brandProduct: 'Ajanvaraus',
     language: 'Kieli',
-    schedulingByMacro: 'Ajanvarauksen tarjoaa Macro',
+    schedulingByMacro: 'Ajanvarauksen tarjoaa {{brand}}',
     pageLoading: 'Ladataan varaussivua…',
     pageUnavailable: 'Tämä varaussivu ei ole käytettävissä.',
     pageUnreachable: 'Varaussivua ei voitu ladata.',
@@ -924,7 +924,7 @@ export default {
     findATime: 'Etsi sopiva tapaamisaika',
     chooseMeeting: 'Valitse kokous',
     noEvents: 'Varattavia tapahtumia ei ole juuri nyt.',
-    macroCall: 'Macro-puhelu',
+    macroCall: '{{brand}}-puhelu',
     videoMeeting: 'Videokokous',
     meeting: 'Kokous',
     selectedTime: 'Valitsemasi aika',
@@ -1081,7 +1081,7 @@ export default {
     copyAvailabilityCopyFailed: 'Vapaiden aikojen kopioiminen epäonnistui',
     watchTutorial: 'Katso opetusvideo',
     watchTutorialDescription:
-      'Katso opetusvideo: näin käytät Macro Calendar -sovellusta, {{length}}',
+      'Katso opetusvideo: näin käytät {{brand}} Calendar -sovellusta, {{length}}',
     dismissTutorial: 'Ohita',
     upcomingEvents: 'Tulevat tapahtumat',
     tomorrow: 'Huomenna',
@@ -1115,7 +1115,7 @@ export default {
     settingsMenuConnectAccountDetail: 'Sähköposti ja kalenteri yhdessä',
     turnOffTitle: 'Poista kalenteri käytöstä',
     turnOffDescription:
-      'Poistetaanko tilin {{email}} kalenteri käytöstä? Macro poistaa omat kopionsa näistä tapahtumista ja luopuu kalenterin käyttöoikeudesta. Kalenteriisi palveluntarjoajalla ei kosketa ja sähköposti synkronoidaan edelleen, mutta kalenterin ottaminen uudelleen käyttöön vaatii käyttöoikeuden antamista uudelleen.',
+      'Poistetaanko tilin {{email}} kalenteri käytöstä? {{brand}} poistaa omat kopionsa näistä tapahtumista ja luopuu kalenterin käyttöoikeudesta. Kalenteriisi palveluntarjoajalla ei kosketa ja sähköposti synkronoidaan edelleen, mutta kalenterin ottaminen uudelleen käyttöön vaatii käyttöoikeuden antamista uudelleen.',
     turnOffPending:
       'Kalenteri poistetaan käytöstä ja synkronoidut tapahtumat poistetaan…',
     turnOffConfirm: 'Poista käytöstä',
@@ -1148,11 +1148,11 @@ export default {
     setupConnectAction: 'Yhdistä kalenteri',
     setupPermissionTitle: 'Ota kalenteri käyttöön',
     setupPermissionDescription:
-      'Anna kalenterin käyttöoikeus, niin tapahtumasi näkyvät Macrossa.',
+      'Anna kalenterin käyttöoikeus, niin tapahtumasi näkyvät {{brand}}:ssa.',
     setupPermissionAction: 'Anna käyttöoikeus',
     setupDisabledTitle: 'Kalenteri on pois päältä',
     setupDisabledDescription:
-      'Anna kalenterin käyttöoikeus uudelleen, niin tapahtumasi näkyvät Macrossa.',
+      'Anna kalenterin käyttöoikeus uudelleen, niin tapahtumasi näkyvät {{brand}}:ssa.',
     setupDisabledAction: 'Ota käyttöön',
     setupReauthTitle: 'Yhdistä kalenteri uudelleen',
     setupReauthDescription:
@@ -1161,10 +1161,10 @@ export default {
     setupStoppedTitle: 'Kalenterin synkronointi pysähtyi',
     setupStoppedTitleFor: 'Kalenterin {{address}} synkronointi pysähtyi',
     setupStoppedDescription:
-      'Yhdistä uudelleen, niin sen tapahtumat näkyvät taas Macrossa.',
+      'Yhdistä uudelleen, niin sen tapahtumat näkyvät taas {{brand}}:ssa.',
     syncingTitle: 'Kalenteriasi synkronoidaan…',
     syncingDescription:
-      'Tapahtumia tuodaan. Tämä voi kestää hetken. Voit käyttää Macroa sillä välin normaalisti.',
+      'Tapahtumia tuodaan. Tämä voi kestää hetken. Voit käyttää {{brand}}:a sillä välin normaalisti.',
     rangeUnavailable:
       'Kalenterin tapahtumat eivät ole saatavilla tälle aikavälille.',
     team: 'Tiimi',
@@ -1251,7 +1251,7 @@ export default {
     sharingSaveFailed: 'Kalenterin jakamisen päivittäminen epäonnistui',
     teamSharing: 'Jakaminen tiimille',
     teamSharingDescription:
-      'Mitä tiimin jäsenet näkevät Macrossa. Jakaminen Google Calendarissa tai Outlookissa pysyy ennallaan.',
+      'Mitä tiimin jäsenet näkevät {{brand}}:ssa. Jakaminen Google Calendarissa tai Outlookissa pysyy ennallaan.',
     settingsPageDescription:
       'Hallitse yhdistettyjä tilejäsi, kalenterien näkyvyyttä ja värejä sekä sitä, mitkä kalenterit merkitsevät sinut varatuksi.',
     settingsLoadingConnections: 'Ladataan kalenteriyhteyksiä…',
@@ -1259,11 +1259,12 @@ export default {
       'Kalenterin yhdistäminen epäonnistui. Yritä uudelleen.',
     connectedCalendars: 'Yhdistetyt kalenterit',
     connectedCalendarsDescription:
-      'Yhdistä tilisi ja valitse, mitkä kalenterit näkyvät Macrossa ja mitkä niistä merkitsevät sinut varatuksi.',
+      'Yhdistä tilisi ja valitse, mitkä kalenterit näkyvät {{brand}}:ssa ja mitkä niistä merkitsevät sinut varatuksi.',
     calendarAccounts: 'Kalenteritilit',
     calendarAccountsDescription:
       'Pidä työ- ja henkilökohtaiset kalenterit yhdessä.',
-    calendarAccountsGrantAccess: 'Anna Macrolle käyttöoikeus tiliin {{email}}.',
+    calendarAccountsGrantAccess:
+      'Anna {{brand}}:lle käyttöoikeus tiliin {{email}}.',
     connectingAccount: 'Yhdistetään…',
     connectAccountButton: 'Yhdistä tili',
     connectAccountAction: 'Yhdistä',
@@ -1272,7 +1273,7 @@ export default {
     connectAccountCalendar: 'Yhdistä kalenteri',
     disconnectAccount: 'Katkaise yhteys',
     accountNeedsAccess:
-      'Yhdistä, niin Macro saa käyttöoikeuden tähän kalenteriin.',
+      'Yhdistä, niin {{brand}} saa käyttöoikeuden tähän kalenteriin.',
     accountCalendarsAfterSync:
       'Kalenterisi näkyvät tässä synkronoinnin jälkeen.',
     primaryCalendar: 'Ensisijainen',
@@ -1541,7 +1542,7 @@ export default {
       'Outlook ei voi poistaa Teamsia olemassa olevasta tapahtumasta. Poista se korvaamalla tapahtuma: vieraat saavat uuden kutsun muutoksinesi ja vastaavat uudelleen.',
     undoConferenceRemoval: 'Kumoa',
     providerDeclinesWarning:
-      'Macro tarkistaa päällekkäisyydet taustalla, kun tämä kalenteri on yhdistetty. Jo lähetettyjä vastauksia ei voi perua muuttamalla tätä tapahtumaa.',
+      '{{brand}} tarkistaa päällekkäisyydet taustalla, kun tämä kalenteri on yhdistetty. Jo lähetettyjä vastauksia ei voi perua muuttamalla tätä tapahtumaa.',
     declineReply: 'Automaattisen hylkäyksen vastaus: ”{{message}}”',
     discardTitle: 'Sinulla on tallentamattomia muutoksia',
     discardBody: 'Jos suljet tämän tapahtuman, muutoksesi hylätään.',
@@ -1556,7 +1557,7 @@ export default {
     composerTimeZone: 'Aikavyöhyke',
     composerUntitledTask: 'Nimetön tehtävä',
     composerAvailability: 'Saatavuus',
-    macroCall: 'Macro-puhelu',
+    macroCall: '{{brand}}-puhelu',
     enterStartDate: 'Anna alkamispäivä.',
     enterEndDate: 'Anna päättymispäivä.',
     enterValidStartDate: 'Anna kelvollinen alkamispäivä.',
@@ -1575,7 +1576,7 @@ export default {
       'Kalenterisi näyttää sinut poissaolevana tänä aikana; päällekkäisiin kutsuihin ei kosketa.',
     guestEditsRestricted: 'Vain järjestäjä voi muuttaa tätä tapahtumaa.',
     macroCallNeedsDuration:
-      'Anna tapahtumalle kesto ennen kuin lisäät Macro-puhelun.',
+      'Anna tapahtumalle kesto ennen kuin lisäät {{brand}}-puhelun.',
     callDetailsNotUpdated:
       'Tapahtuma tallennettiin, mutta puhelun tietoja ei voitu päivittää',
     callLinkNotAdded:
@@ -1758,7 +1759,7 @@ export default {
     detailsOutOfOffice: 'Poissa toimistolta',
     detailsSnapshot:
       'Kopiosi jaetusta tapahtumasta. Se ei päivity, kun järjestäjä muuttaa tapahtumaa.',
-    joinMacroCall: 'Liity Macro-puheluun',
+    joinMacroCall: 'Liity {{brand}}-puheluun',
     joinGoogleMeet: 'Liity Google Meet -kokoukseen',
     joinMicrosoftTeams: 'Liity Microsoft Teams -kokoukseen',
     joinMeeting: 'Liity kokoukseen',
@@ -1879,7 +1880,7 @@ export default {
     outlookInvitationGone: 'Tämä kutsu ei ole enää saatavilla Outlookissa.',
     loadingOutlookLink: 'Ladataan Outlook-linkkiä…',
     sharedEventDetails: 'Jaetun tapahtuman tiedot',
-    sharedReadOnly: 'Jaettu Macrossa · Vain luku',
+    sharedReadOnly: 'Jaettu {{brand}}:ssa · Vain luku',
     teamBusy: 'Lasketaan tämän tiimin jäsenen varatuksi ajaksi.',
     teamNotBusy:
       'Kalenterista, johon tällä tiimin jäsenellä on pääsy. Ei lasketa hänen varatuksi ajakseen.',
@@ -1961,12 +1962,12 @@ export default {
   calendarPrompt: {
     enableTitle: 'Ota kalenteri käyttöön',
     enableContent:
-      'Macro voi nyt synkronoida kalenterisi. Anna kalenterin käyttöoikeus tilille {{email}}, niin kalenteri otetaan käyttöön.',
+      '{{brand}} voi nyt synkronoida kalenterisi. Anna kalenterin käyttöoikeus tilille {{email}}, niin kalenteri otetaan käyttöön.',
     enableAction: 'Anna käyttöoikeus',
     notNow: 'Ei nyt',
     stoppedTitle: 'Kalenterin synkronointi pysähtyi',
     stoppedContent:
-      'Yhdistä {{email}} uudelleen, niin sen tapahtumat näkyvät taas Macrossa.',
+      'Yhdistä {{email}} uudelleen, niin sen tapahtumat näkyvät taas {{brand}}:ssa.',
     stoppedAction: 'Yhdistä uudelleen',
     timeZoneTitle: 'Päivitetäänkö aikavyöhyke?',
     timeZoneContent:

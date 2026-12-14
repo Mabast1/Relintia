@@ -1,4 +1,6 @@
 /** @vitest-environment jsdom */
+
+import { BRAND } from '@macro-inc/brand';
 import type { PendingInteraction } from '@service-agent-fold/generated/types';
 import { err, ok } from 'neverthrow';
 import { createRoot, createSignal } from 'solid-js';
@@ -13,7 +15,7 @@ const held = {
   approvalId: 'approval-1',
   turn: 0,
   serverSlug: 'macro',
-  serverName: 'Macro',
+  serverName: BRAND.displayName,
   toolName: 'ListEmails',
   requestedBy: 'macro|julia@macro.com',
 } satisfies PendingInteraction;

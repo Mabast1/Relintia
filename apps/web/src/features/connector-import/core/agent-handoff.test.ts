@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import { agentImportHandoff } from './agent-handoff';
 import { IMPORT_CATEGORIES } from './catalog';
@@ -10,39 +11,45 @@ describe('agent import handoff', () => {
     )!;
     const handoff = agentImportHandoff(crm, salesforce);
     expect(handoff.input).toBe(
-      'Import my most recent companies and contacts from Salesforce into the Macro CRM.'
+      `Import my most recent companies and contacts from Salesforce into the ${BRAND.displayName} CRM.`
     );
     expect(handoff.instructions).toContain('ask which ones to bring over');
     expect(handoff.instructions).toContain('CreateCompany');
     expect(handoff.instructions).toContain('never edit or delete');
   });
 
-  it("imports HubSpot through Macro's CRM importer", () => {
+  it(`imports HubSpot through ${BRAND.displayName}'s CRM importer`, () => {
     const crm = IMPORT_CATEGORIES.crm;
     const hubspot = crm.providers.find((p) => p.appSlug === 'hubspot')!;
     const handoff = agentImportHandoff(crm, hubspot);
-    expect(handoff.input).toBe('Import my HubSpot CRM into Macro.');
+    expect(handoff.input).toBe(
+      `Import my HubSpot CRM into ${BRAND.displayName}.`
+    );
     expect(handoff.instructions).toContain('ImportFromHubspot');
     expect(handoff.instructions).not.toContain('CreateCompany');
     expect(handoff.instructions).not.toContain('CreateImportEntity');
   });
 
-  it("imports Attio through Macro's CRM importer", () => {
+  it(`imports Attio through ${BRAND.displayName}'s CRM importer`, () => {
     const crm = IMPORT_CATEGORIES.crm;
     const attio = crm.providers.find((p) => p.appSlug === 'attio')!;
     const handoff = agentImportHandoff(crm, attio);
-    expect(handoff.input).toBe('Import my Attio CRM into Macro.');
+    expect(handoff.input).toBe(
+      `Import my Attio CRM into ${BRAND.displayName}.`
+    );
     expect(handoff.instructions).toContain('ImportFromAttio');
     expect(handoff.instructions).toContain('never edit or delete');
     expect(handoff.instructions).not.toContain('CreateCompany');
     expect(handoff.instructions).not.toContain('CreateImportEntity');
   });
 
-  it("imports the Notion workspace through Macro's importer", () => {
+  it(`imports the Notion workspace through ${BRAND.displayName}'s importer`, () => {
     const files = IMPORT_CATEGORIES.files;
     const notion = files.providers.find((p) => p.appSlug === 'notion')!;
     const handoff = agentImportHandoff(files, notion);
-    expect(handoff.input).toBe('Import my Notion workspace into Macro.');
+    expect(handoff.input).toBe(
+      `Import my Notion workspace into ${BRAND.displayName}.`
+    );
     expect(handoff.instructions).toContain('ImportFromNotion');
     expect(handoff.instructions).not.toContain('CreateImportEntity');
   });
@@ -55,12 +62,14 @@ describe('agent import handoff', () => {
     expect(instructions).not.toContain('CreateImportEntity');
   });
 
-  it("imports Google Drive through Macro's Drive importer", () => {
+  it(`imports Google Drive through ${BRAND.displayName}'s Drive importer`, () => {
     const files = IMPORT_CATEGORIES.files;
     // The catalog row as declared, before its rollout flag is applied.
     const drive = files.providers.find((p) => p.appSlug === 'google_drive')!;
     const handoff = agentImportHandoff(files, drive);
-    expect(handoff.input).toBe('Import my Google Drive into Macro.');
+    expect(handoff.input).toBe(
+      `Import my Google Drive into ${BRAND.displayName}.`
+    );
     expect(handoff.instructions).toContain('ImportFromGoogleDrive');
     expect(handoff.instructions).not.toContain('CreateDocument');
     expect(handoff.instructions).not.toContain('CreateImportEntity');

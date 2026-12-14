@@ -1,5 +1,6 @@
 import { fireAndForget } from '@core/util/fireAndForget';
 import SearchIcon from '@icon/system/regular/magnifying-glass.svg';
+import { BRAND } from '@macro-inc/brand';
 import { Skeleton } from '@ui/components/Skeleton';
 import { createEffect, createSignal, For, Show } from 'solid-js';
 import { ContinueButton } from '../components/controls';
@@ -97,7 +98,8 @@ export function ToolsStep(props: { onContinue: () => void }) {
           }
         >
           <p class="py-4 text-center text-sm text-ink-muted">
-            GitHub connected. Choose repositories to sync with Macro.{' '}
+            GitHub connected. Choose repositories to sync with{' '}
+            {BRAND.displayName}.{' '}
             <button
               type="button"
               class="underline"

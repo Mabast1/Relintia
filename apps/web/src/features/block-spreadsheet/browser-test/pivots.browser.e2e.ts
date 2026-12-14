@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { BRAND } from '@macro-inc/brand';
 import { expect, type Page, test } from '@playwright/test';
 import { strFromU8, unzipSync } from 'fflate';
 
@@ -70,7 +71,7 @@ test('pivot tables over another workbook download with the data Excel saved', as
   );
   await expect(
     page.getByText(
-      'Pivot tables over other workbooks or data connections show their last values in Macro; the download keeps them with the data Excel saved, to refresh in Excel.'
+      `Pivot tables over other workbooks or data connections show their last values in ${BRAND.displayName}; the download keeps them with the data Excel saved, to refresh in Excel.`
     )
   ).toBeVisible();
   // It has a Sheet1 of its own.

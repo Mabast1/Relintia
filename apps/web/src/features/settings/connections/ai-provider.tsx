@@ -1,6 +1,7 @@
 import { toast } from '@core/component/Toast/Toast';
 import { createConnectAction } from '@core/connectors/connect-action';
 import { fireAndForget } from '@core/util/fireAndForget';
+import { BRAND } from '@macro-inc/brand';
 import {
   appConnectorKey,
   useRemoveConnectorMutation,
@@ -89,11 +90,11 @@ export function AiProviderPage(props: {
 
   const askDisconnect = () =>
     setDisconnect({
-      title: 'Disconnect from Macro',
+      title: `Disconnect from ${BRAND.displayName}`,
       // GitHub's connection is the account link, which other features use.
       body:
         props.provider === 'github'
-          ? 'Disconnect GitHub? This unlinks your GitHub account from Macro, which pull request features also use.'
+          ? `Disconnect GitHub? This unlinks your GitHub account from ${BRAND.displayName}, which pull request features also use.`
           : `Disconnect ${copy.title}?`,
       onConfirm: () =>
         remove.mutate(
@@ -112,7 +113,7 @@ export function AiProviderPage(props: {
       onBack={view.closeProvider}
       backLabel="Integrations"
     >
-      <SettingsSection title="Macro AI">
+      <SettingsSection title={`${BRAND.displayName} AI`}>
         <SettingsCard>
           <IntegrationRow
             icon={providerIcon(props.provider)}

@@ -1,5 +1,6 @@
 import { fireAndForget } from '@core/util/fireAndForget';
 import { thrownResultErrorHasCode } from '@core/util/result';
+import { BRAND } from '@macro-inc/brand';
 import { createAwareness } from '@macro-inc/collaboration/collab/awareness';
 import type { Chatter } from '@macro-inc/collaboration/collab/chatter';
 import { createSyncEngine } from '@macro-inc/collaboration/collab/engine';
@@ -220,7 +221,7 @@ export function createDocxSession(options: DocxSessionOptions): DocxSession {
     if (version !== undefined && version > DOCX_FORMAT_VERSION) {
       setState({
         t: 'error',
-        message: 'This document uses a newer format. Update Macro to open it.',
+        message: `This document uses a newer format. Update ${BRAND.displayName} to open it.`,
       });
       return;
     }

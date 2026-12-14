@@ -4,6 +4,7 @@ import { createControlFocusScopes } from '@core/util/create-control-focus-scopes
 import CaretDownIcon from '@icon/system/regular/caret-down.svg';
 import CheckIcon from '@icon/system/regular/check.svg';
 import GitBranchIcon from '@icon/system/regular/git-branch.svg';
+import { BRAND } from '@macro-inc/brand';
 import GithubIcon from '@phosphor/github-logo.svg';
 import { Button, createCommandListController, Dropdown, Input } from '@ui';
 import {
@@ -323,8 +324,8 @@ export function RepositoryPicker(props: {
             </Match>
             <Match when={nothingReachable()}>
               <div class="flex flex-col gap-2 px-2 py-2 text-xs text-ink-muted">
-                No repositories yet. Give Macro's GitHub App access to the
-                repositories your coders should work on.
+                No repositories yet. Give {BRAND.displayName}'s GitHub App
+                access to the repositories your coders should work on.
                 <Show when={props.onConnectGitHub}>
                   <Button
                     variant="secondary"

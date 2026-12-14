@@ -6,6 +6,7 @@ import {
   getDebugSetting,
   setDebugSetting,
 } from '@app/lib/debugSettings';
+import { BRAND } from '@macro-inc/brand';
 import { Button, ToggleSwitch } from '@ui';
 import { For } from 'solid-js';
 import { CacheSyncDebug } from './components/cache-sync-debug';
@@ -34,7 +35,7 @@ export function Admin() {
   return (
     <SettingsPage
       title="Debug"
-      description="Local toggles and diagnostics for debugging — only visible to Macro staff."
+      description={`Local toggles and diagnostics for debugging — only visible to ${BRAND.displayName} staff.`}
       actions={
         <Button
           variant="secondary"

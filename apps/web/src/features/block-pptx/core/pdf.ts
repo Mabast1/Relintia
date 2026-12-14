@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 /**
  * A minimal PDF writer: one JPEG image per page, filling it. Enough to save
  * printed slides, notes pages, and handouts as a PDF without a library.
@@ -54,7 +55,9 @@ export function buildImagePdf(pages: PdfPage[], title = ''): Uint8Array {
         .join(' ')}] >>`
     )
   );
-  object(3, () => push(`<< /Title ${literal(title)} /Producer (Macro) >>`));
+  object(3, () =>
+    push(`<< /Title ${literal(title)} /Producer (${BRAND.displayName}) >>`)
+  );
   pages.forEach((page, i) => {
     const id = pageId(i);
     const w = num(page.width);

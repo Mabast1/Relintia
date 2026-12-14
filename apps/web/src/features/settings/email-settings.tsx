@@ -26,6 +26,7 @@ import { useSettingsTabAvailable } from '@core/constant/settingsTabsConfig';
 import { useUserId } from '@core/context/user';
 import { useEmailLinks } from '@core/email-link';
 import { fireAndForget } from '@core/util/fireAndForget';
+import { BRAND } from '@macro-inc/brand';
 import {
   useDraftReplySettingsQuery,
   useSaveDraftReplySettingsMutation,
@@ -64,7 +65,7 @@ export function EmailSettings(props: { displayOptions: boolean }) {
     >
       <SettingsSection
         title="Accounts"
-        description="Connect email accounts and manage their sync with Macro."
+        description={`Connect email accounts and manage their sync with ${BRAND.displayName}.`}
       >
         <Suspense
           fallback={

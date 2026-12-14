@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 /** The browser page a desktop inbox connect returns to, on the web origin. */
 export const DESKTOP_INBOX_LINK_RETURN_PATH = '/app/inbox-link-return.html';
 
@@ -12,21 +13,16 @@ const CALLBACK_KEYS = [
   'provider',
 ];
 
-const CONNECTED_TEXT =
-  'Authorization finished. Return to Macro to finish connecting your inbox.';
+const CONNECTED_TEXT = `Authorization finished. Return to ${BRAND.displayName} to finish connecting your inbox.`;
 
 const ERROR_TEXT: Record<string, string> = {
-  cancelled: 'Connection canceled. Return to Macro to continue.',
-  expired:
-    'This sign-in expired before it finished. Return to Macro to connect again.',
-  admin_consent_required:
-    'Your organization requires an IT admin to approve Macro. Return to Macro to continue.',
-  gmail_not_granted:
-    'The email permissions were not granted, so the account was not connected. Return to Macro to try again.',
+  cancelled: `Connection canceled. Return to ${BRAND.displayName} to continue.`,
+  expired: `This sign-in expired before it finished. Return to ${BRAND.displayName} to connect again.`,
+  admin_consent_required: `Your organization requires an IT admin to approve ${BRAND.displayName}. Return to ${BRAND.displayName} to continue.`,
+  gmail_not_granted: `The email permissions were not granted, so the account was not connected. Return to ${BRAND.displayName} to try again.`,
 };
 
-const FAILED_TEXT =
-  'The account was not connected. Return to Macro to try again.';
+const FAILED_TEXT = `The account was not connected. Return to ${BRAND.displayName} to try again.`;
 
 /** Only the table's own codes; the query is anyone's to write. */
 function errorText(error: string): string {
@@ -47,8 +43,7 @@ export function mountDesktopInboxLinkReturn(
   history.replaceState(null, '', window.location.pathname);
   const error = params.get('email_link_error');
   if (!error && !params.get('link_id')) {
-    root.textContent =
-      'This connection link has expired. Start again in Macro.';
+    root.textContent = `This connection link has expired. Start again in ${BRAND.displayName}.`;
     return;
   }
   const callback = new URL(DESKTOP_INBOX_LINK_CALLBACK);
@@ -59,7 +54,7 @@ export function mountDesktopInboxLinkReturn(
   root.textContent = error ? errorText(error) : CONNECTED_TEXT;
   const link = document.createElement('a');
   link.href = callback.href;
-  link.textContent = 'Return to Macro';
+  link.textContent = `Return to ${BRAND.displayName}`;
   root.appendChild(link);
   // Hand back to the app without waiting for a click; the link stays as the
   // fallback when the browser blocks or the person dismisses the prompt.

@@ -7,6 +7,7 @@ import type { WithCustomUserInput } from '@core/user';
 import { getDestinationFromOptions } from '@core/util/destination';
 import PhoneCallIcon from '@icon/system/regular/phone-call.svg';
 import XIcon from '@icon/system/regular/x.svg';
+import { BRAND } from '@macro-inc/brand';
 import {
   useGetOrCreateDirectMessageMutation,
   useGetOrCreatePrivateChannelMutation,
@@ -115,7 +116,7 @@ export function NewCallButton(props: { presentation?: 'sidebar' | 'toolbar' }) {
                   createSource={useCombinedRecipientSource}
                   selectedOptions={selectedOptions()}
                   setSelectedOptions={setSelectedOptions}
-                  placeholder="To: Macro users or email addresses"
+                  placeholder={`To: ${BRAND.displayName} users or email addresses`}
                   triedToSubmit={triedToSubmit}
                   focusOnMount
                   triggerMode="input"

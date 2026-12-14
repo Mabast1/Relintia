@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import type { EventType } from './types';
 
 /** A connected inbox whose primary calendar a personal booking link can book on. */
@@ -57,6 +58,6 @@ export function bookingAccountIssue(
   if (!account)
     return 'This account is no longer connected. Choose another account for bookings.';
   if (event.googleMeet && !account.videoMeetings)
-    return `${account.emailAddress} can't add video meetings. Choose a Macro call or a custom location.`;
+    return `${account.emailAddress} can't add video meetings. Choose a ${BRAND.displayName} call or a custom location.`;
   return undefined;
 }

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
+import { BRAND } from '@macro-inc/brand';
 import { strFromU8, unzipSync } from 'fflate';
 import { SaxesParser } from 'saxes';
 import {
@@ -199,7 +200,7 @@ export function calculationFidelity(
           (fidelity.mismatchedFunctions[name] ?? 0) + 1;
       if (fidelity.examples.length < exampleLimit)
         fidelity.examples.push(
-          `${sheet.name}!${address} ${source.slice(0, 80)} → Excel ${JSON.stringify(expected.value)}, Macro ${JSON.stringify(results[address]?.value ?? results[address]?.display ?? null)}`
+          `${sheet.name}!${address} ${source.slice(0, 80)} → Excel ${JSON.stringify(expected.value)}, ${BRAND.displayName} ${JSON.stringify(results[address]?.value ?? results[address]?.display ?? null)}`
         );
     }
   });

@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import ExcelJS from 'exceljs';
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
@@ -159,7 +160,7 @@ describe('Excel notes, data validation and conditional formatting', () => {
     ]);
   });
 
-  it('exports them so that Excel readers and Macro read them back', async () => {
+  it(`exports them so that Excel readers and ${BRAND.displayName} read them back`, async () => {
     const imported = await decodeXlsx(await bytes(source()));
     const exported = await encodeXlsx(imported);
     expect((await decodeXlsx(exported.bytes)).sheets[0].metadata).toEqual(

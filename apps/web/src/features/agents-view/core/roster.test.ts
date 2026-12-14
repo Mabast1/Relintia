@@ -3,6 +3,7 @@ import { CURSOR_BOT_ID } from '@core/constant/cursorAgent';
 import { MACRO_AGENT_BOT_ID } from '@core/constant/macroAgent';
 import { MACRO_CODER_BOT_ID } from '@core/constant/macroCoder';
 import { MACRO_NEW_BOT_ID } from '@core/constant/macroNew';
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import { agentPickerGroups } from './agent-picker-groups';
 import {
@@ -93,7 +94,7 @@ describe('buildAgentRoster', () => {
       'coder',
     ]);
     expect(saved[0]?.runtime).toEqual({
-      label: 'Macro Agent',
+      label: `${BRAND.displayName} Agent`,
       connected: true,
     });
     expect(saved[0]?.unavailableReason).toBeUndefined();
@@ -110,7 +111,7 @@ describe('buildAgentRoster', () => {
     expect(saved[3]?.runtime.label).toBe('Disconnected machine');
   });
 
-  it("starts a Macro agent saved on a retired model on that model's replacement", () => {
+  it(`starts a ${BRAND.displayName} agent saved on a retired model on that model's replacement`, () => {
     const roster = buildAgentRoster({
       ...EMPTY,
       agents: [
@@ -127,7 +128,7 @@ describe('buildAgentRoster', () => {
     ]);
   });
 
-  it('marks an agent on a turned-off Macro computer powered off, never reconnectable', () => {
+  it(`marks an agent on a turned-off ${BRAND.displayName} computer powered off, never reconnectable`, () => {
     const roster = buildAgentRoster({
       ...EMPTY,
       runtimes: [
@@ -210,24 +211,32 @@ describe('rosterForAgentPicker and kindForBot', () => {
       persisted({ harness: 'future-runtime' }),
       persisted({
         harness: 'in-memory',
-        bot: { id: MACRO_AGENT_BOT_ID, name: 'Macro', handle: 'macro' },
-      }),
-      persisted({
-        harness: 'in-memory',
         bot: {
-          id: `bot|${MACRO_AGENT_BOT_ID}`,
-          name: 'Macro',
+          id: MACRO_AGENT_BOT_ID,
+          name: BRAND.displayName,
           handle: 'macro',
         },
       }),
       persisted({
         harness: 'in-memory',
-        bot: { id: 'saved-macro-name', name: 'Macro', handle: 'my-macro' },
+        bot: {
+          id: `bot|${MACRO_AGENT_BOT_ID}`,
+          name: BRAND.displayName,
+          handle: 'macro',
+        },
+      }),
+      persisted({
+        harness: 'in-memory',
+        bot: {
+          id: 'saved-macro-name',
+          name: BRAND.displayName,
+          handle: 'my-macro',
+        },
       }),
     ],
   });
 
-  it('includes every runtime and excludes only the built-in Macro identity', () => {
+  it(`includes every runtime and excludes only the built-in ${BRAND.displayName} identity`, () => {
     expect(rosterForAgentPicker(roster).map((a) => a.id)).toEqual([
       CURSOR_BOT_ID,
       'bot-in-memory',
@@ -264,7 +273,7 @@ describe('rosterAgentForMention', () => {
     agents: [persisted({ harness: 'macrod' })],
   });
 
-  it('finds the agent a bot mention names, and Macro as the default persona', () => {
+  it(`finds the agent a bot mention names, and ${BRAND.displayName} as the default persona`, () => {
     expect(rosterAgentForMention(roster, `bot|${CURSOR_BOT_ID}`)?.id).toBe(
       CURSOR_BOT_ID
     );

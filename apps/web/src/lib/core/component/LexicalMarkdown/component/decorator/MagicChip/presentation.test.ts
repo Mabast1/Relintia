@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import type { FoldedMessage } from '@service-agent-fold/generated/types';
 import { describe, expect, it } from 'vitest';
 import {
@@ -79,7 +80,7 @@ describe('deriveMagicChipPresentation', () => {
     });
   });
 
-  it('names a Macro tool and a drafted user tool by their tools', () => {
+  it(`names a ${BRAND.displayName} tool and a drafted user tool by their tools`, () => {
     const macro = deriveMagicChipPresentation({
       persistedStatus: 'booting',
       response: response({

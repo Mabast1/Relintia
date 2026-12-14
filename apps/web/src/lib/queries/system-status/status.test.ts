@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { ok } from 'neverthrow';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { queryClient } from '../client';
@@ -22,7 +23,7 @@ const cached = () =>
 
 const outage = {
   status: 'major_outage',
-  message: 'Macro is down',
+  message: `${BRAND.displayName} is down`,
   updatedAt: '2026-10-28T12:00:00.000Z',
 } as const;
 const recovered = {

@@ -4,6 +4,7 @@
 
 import { agentSettingsRequest } from '@app/features/settings/agentSettingsState';
 import { botSettingsRequest } from '@channel/Bots/botSettingsState';
+import { BRAND } from '@macro-inc/brand';
 import { render, screen, waitFor } from '@solidjs/testing-library';
 import userEvent from '@testing-library/user-event';
 import type { JSX } from 'solid-js';
@@ -334,11 +335,11 @@ describe('UserTooltip settings action', () => {
     });
   });
 
-  it('opens the Agents list for Macro', async () => {
+  it(`opens the Agents list for ${BRAND.displayName}`, async () => {
     const user = userEvent.setup({ skipHover: true });
     render(() => (
       <UserTooltip
-        displayName="Macro"
+        displayName={BRAND.displayName}
         id="bot|00000000-0000-0000-0000-00000000a1a1"
       />
     ));

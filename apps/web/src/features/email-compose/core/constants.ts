@@ -1,7 +1,8 @@
+import { BRAND } from '@macro-inc/brand';
 import type { UserProvider } from '@service-email/generated/schemas';
 import { match } from 'ts-pattern';
 
-export const MACRO_EMAIL_SIGNATURE = '-- Sent with Macro';
+export const MACRO_EMAIL_SIGNATURE = `-- Sent with ${BRAND.displayName}`;
 
 export const MAX_ATTACHMENTS_BYTES_SIZE = 18_000_000;
 // Raw bytes the provider will still deliver once base64 adds about a third:

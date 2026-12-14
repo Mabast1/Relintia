@@ -72,12 +72,17 @@ function hash(message: Message): string {
   return createHash('sha256').update(text).digest('hex').slice(0, 10);
 }
 
-/** Every placeholder the message uses in any of its forms. */
+/**
+ * Every placeholder the message uses in any of its forms, except `{{brand}}`,
+ * which `t()` always fills, so a translation may add or leave it out.
+ */
 function placeholders(message: Message): string {
   return [
     ...new Set(
       texts(message).flatMap((text) =>
-        [...text.matchAll(PLACEHOLDER)].map((match) => match[1])
+        [...text.matchAll(PLACEHOLDER)]
+          .map((match) => match[1])
+          .filter((name) => name !== 'brand')
       )
     ),
   ]

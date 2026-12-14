@@ -7,6 +7,7 @@
 
 import { fireAndForget } from '@core/util/fireAndForget';
 import { schema } from '@loro-mirror/core';
+import { BRAND } from '@macro-inc/brand';
 import { createAwareness } from '@macro-inc/collaboration/collab/awareness';
 import type { Chatter } from '@macro-inc/collaboration/collab/chatter';
 import { createSyncEngine } from '@macro-inc/collaboration/collab/engine';
@@ -108,8 +109,7 @@ function isSelection(value: unknown): value is PresentationSelection {
   );
 }
 
-const NEWER_FORMAT =
-  'This presentation was saved by a newer version of Macro. Reload the page to edit it.';
+const NEWER_FORMAT = `This presentation was saved by a newer version of ${BRAND.displayName}. Reload the page to edit it.`;
 
 const isNewerFormat = (state: PresentationCollabState) =>
   state.t === 'error' && state.message === NEWER_FORMAT;

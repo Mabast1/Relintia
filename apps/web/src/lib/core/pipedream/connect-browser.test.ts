@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mountPipedreamBrowserConnect } from './connect-browser';
 
@@ -62,7 +63,9 @@ describe('browser connection handoff', () => {
     );
     mountPipedreamBrowserConnect(document.body);
     expect(document.querySelector('iframe')).toBeNull();
-    expect(document.body.textContent).toContain('Start again in Macro');
+    expect(document.body.textContent).toContain(
+      `Start again in ${BRAND.displayName}`
+    );
     expect(location.hash).toBe('');
   });
 });

@@ -1,5 +1,6 @@
 import type { EntityData } from '@entity';
 import type { WithSearch } from '@entity/types/search';
+import { BRAND } from '@macro-inc/brand';
 import { expect, it } from 'vitest';
 import {
   featureSearchResults,
@@ -98,7 +99,7 @@ it('lists the people, then at most three best matches, and folds the other chats
   const local = [
     chat('g1', 'Ana Silva, Ben Okafor', 'private'),
     chat('g2', 'Chloe Park, Ana Silva', 'private'),
-    chat('support', 'Macro Support x hanako', 'private'),
+    chat('support', `${BRAND.displayName} Support x hanako`, 'private'),
     chat('dm-anabel', 'Anabel Ruiz', 'direct_message'),
     chat('g3', 'Ana Silva, Dev Rao, Ben Okafor', 'private'),
     chat('dm-ana', 'Ana Silva', 'direct_message'),
@@ -113,7 +114,7 @@ it('lists the people, then at most three best matches, and folds the other chats
 
 it('ranks the exact name, then the start of a name, then a later word, then letters inside a word', () => {
   const local = [
-    chat('inside', 'Macro Support x relaunch.co', 'public'),
+    chat('inside', `${BRAND.displayName} Support x relaunch.co`, 'public'),
     doc('plan', 'Q3 launch plan'),
     chat('ops', 'launch-ops', 'public'),
     chat('launch', 'launch', 'public'),

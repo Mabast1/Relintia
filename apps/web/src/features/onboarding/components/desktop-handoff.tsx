@@ -1,4 +1,5 @@
 import ArrowRightIcon from '@icon/system/regular/arrow-right.svg';
+import { BRAND } from '@macro-inc/brand';
 import AndroidLogoIcon from '@phosphor-icons/core/assets/fill/android-logo-fill.svg?component-solid';
 import AppleLogoIcon from '@phosphor-icons/core/assets/fill/apple-logo-fill.svg?component-solid';
 import { Show } from 'solid-js';
@@ -33,11 +34,11 @@ export function DesktopHandoff(props: {
         tabindex="-1"
         class="mt-8 font-[Roboto_Slab_Variable] text-[clamp(26px,7.4vw,30px)] font-[315] leading-[1.2] tracking-[-.025em] outline-none [text-wrap:balance]"
       >
-        Macro is better on desktop.
+        {BRAND.displayName} is better on desktop.
       </h1>
       <p class="mt-5 max-w-[340px] font-[Inter_Variable] text-sm leading-6 text-ink-muted [text-wrap:balance]">
-        Your workspace is ready. Open macro.com on your computer, and get the
-        app to keep up from your phone.
+        Your workspace is ready. Open {BRAND.domain} on your computer, and get
+        the app to keep up from your phone.
       </p>
       <div class="mt-9 flex w-full max-w-xs flex-col items-stretch gap-3">
         <a

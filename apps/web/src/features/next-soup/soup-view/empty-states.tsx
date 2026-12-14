@@ -22,6 +22,7 @@ import EmptyStateNoSearchMatchGraphic from '@design/empty-state-no-search-match.
 import EmptyStateRoutinesGraphic from '@design/empty-state-routines.svg';
 import EmptyStateTasksGraphic from '@design/empty-state-tasks.svg';
 import PlusIcon from '@icon/system/regular/plus.svg';
+import { BRAND } from '@macro-inc/brand';
 import { EmptyStatePanel, FilteredHiddenBanner } from '@ui';
 import { getNormalizedKeyString } from '@ui/components/Hotkey';
 import { type Component, type JSXElement, Match, Show, Switch } from 'solid-js';
@@ -49,8 +50,7 @@ const FALLBACK_CONTENT: Partial<Record<ListView, FallbackContent>> = {
   documents: {
     plural: 'documents',
     graphic: EmptyStateDocGraphic,
-    description:
-      'Write, collaborate, and share documents right inside Macro. Create notes, specs, or any long-form content and keep it alongside your conversations.',
+    description: `Write, collaborate, and share documents right inside ${BRAND.displayName}. Create notes, specs, or any long-form content and keep it alongside your conversations.`,
     create: { label: 'New document', blockName: 'md' },
     documentationUrl: `${DOCS_BASE}/product/docs`,
   },
@@ -67,7 +67,8 @@ const FALLBACK_CONTENT: Partial<Record<ListView, FallbackContent>> = {
     graphic: EmptyStateCallsGraphic,
     description: (
       <>
-        See recordings, transcriptions and summaries of your Macro calls.
+        See recordings, transcriptions and summaries of your {BRAND.displayName}{' '}
+        calls.
         <br />
         Calls are available to agents.
       </>
@@ -143,7 +144,7 @@ export function EmptyState(props: {
         <EmptyStatePanel
           graphic={EmptyStateInboxTrayGraphic}
           title="Your inbox is empty"
-          description="Bring your inbox into Macro to triage signal from noise, reply faster, and let agents work alongside your mail."
+          description={`Bring your inbox into ${BRAND.displayName} to triage signal from noise, reply faster, and let agents work alongside your mail.`}
           primaryAction={{
             label: 'Connect email',
             onClick: onConnectEmail,
@@ -156,7 +157,7 @@ export function EmptyState(props: {
         <EmptyStatePanel
           graphic={EmptyStateEmailGraphic}
           title="Connect your email"
-          description="Bring your inbox into Macro to triage signal from noise, reply faster, and let agents work alongside your mail."
+          description={`Bring your inbox into ${BRAND.displayName} to triage signal from noise, reply faster, and let agents work alongside your mail.`}
           primaryAction={{
             label: 'Connect email',
             onClick: onConnectEmail,
@@ -265,7 +266,7 @@ export function EmptyState(props: {
         <EmptyStatePanel
           graphic={EmptyStateAiGraphic}
           title="Get started with agents"
-          description="Create an agent, or use Macro with your favorite AI chat client or code editor via MCP."
+          description={`Create an agent, or use ${BRAND.displayName} with your favorite AI chat client or code editor via MCP.`}
           primaryAction={{
             label: 'New agent',
             icon: PlusIcon,

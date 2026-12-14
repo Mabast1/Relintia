@@ -30,12 +30,18 @@ function texts(message: Message): string[] {
     : Object.values(message).filter((text) => text !== undefined);
 }
 
-/** Every placeholder the message uses in any of its forms. */
+/**
+ * Every placeholder the message uses in any of its forms, except `{{brand}}`:
+ * `t()` always fills it, so a translation may name the product where English
+ * doesn't, or leave it out.
+ */
 function placeholders(message: Message): string[] {
   return [
     ...new Set(
       texts(message).flatMap((text) =>
-        [...text.matchAll(PLACEHOLDER)].map((match) => match[1])
+        [...text.matchAll(PLACEHOLDER)]
+          .map((match) => match[1])
+          .filter((name) => name !== 'brand')
       )
     ),
   ].sort();

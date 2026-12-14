@@ -36,6 +36,7 @@ vi.mock('@core/util/reloadForNewerBuild', () => ({
   hasAutomaticReloadHolds: () => native.held,
 }));
 
+import { BRAND } from '@macro-inc/brand';
 import { createNativeUpdates } from './native-updates';
 
 afterEach(() => {
@@ -170,7 +171,7 @@ it('neither stages nor restarts while a call or upload blocks the restart', asyn
   expect(native.stage).not.toHaveBeenCalled();
   expect(native.calls).not.toContain('restart_native_update');
   expect(native.toastFailure).toHaveBeenCalledWith(
-    'Finish or save your current work before restarting Macro.'
+    `Finish or save your current work before restarting ${BRAND.displayName}.`
   );
   dispose();
 });
@@ -191,7 +192,7 @@ it('does not restart when a call starts while the bundle downloads', async () =>
 
   expect(native.calls).not.toContain('restart_native_update');
   expect(native.toastFailure).toHaveBeenCalledWith(
-    'Finish or save your current work before restarting Macro.'
+    `Finish or save your current work before restarting ${BRAND.displayName}.`
   );
   dispose();
 });

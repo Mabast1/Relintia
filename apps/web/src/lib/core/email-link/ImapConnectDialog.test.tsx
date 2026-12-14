@@ -1,5 +1,6 @@
 /** @vitest-environment jsdom */
 
+import { BRAND } from '@macro-inc/brand';
 import type { Discovery } from '@service-email/generated/schemas';
 import { ImapConnectionErrorCode } from '@service-email/generated/schemas/imapConnectionErrorCode';
 import {
@@ -320,7 +321,7 @@ it('discards discovery when the signed-in account changes', async () => {
 it.each([
   {
     code: 'address_unverified',
-    guidance: 'Connect a verified address associated with your Macro account.',
+    guidance: `Connect a verified address associated with your ${BRAND.displayName} account.`,
   },
   {
     code: 'person_required',

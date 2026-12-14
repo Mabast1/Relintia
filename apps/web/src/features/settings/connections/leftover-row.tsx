@@ -3,6 +3,7 @@ import { ConnectedAppIcon } from '@core/connectors/ConnectedAppIcon';
 import { createConnectAction } from '@core/connectors/connect-action';
 import { fireAndForget } from '@core/util/fireAndForget';
 import PlugIcon from '@icon/system/regular/plug.svg';
+import { BRAND } from '@macro-inc/brand';
 import {
   useRemoveConnectorMutation,
   useUpdateConnectorMutation,
@@ -30,8 +31,7 @@ export function leftoverCategories(leftover: Leftover): string[] {
   return leftover.kind === 'server' ? ['Custom MCP'] : ['Agent tools'];
 }
 
-const AGENT_APP_DESCRIPTION =
-  'Agents can use this app when you ask them to. Nothing is copied into Macro.';
+const AGENT_APP_DESCRIPTION = `Agents can use this app when you ask them to. Nothing is copied into ${BRAND.displayName}.`;
 
 export function LeftoverRow(props: { leftover: Leftover }) {
   const [disconnect, setDisconnect] = createSignal<DisconnectConfirm | null>(
@@ -71,7 +71,7 @@ export function LeftoverRow(props: { leftover: Leftover }) {
 
   const askRemove = (connected: boolean) =>
     setDisconnect({
-      title: connected ? 'Disconnect from Macro' : 'Remove',
+      title: connected ? `Disconnect from ${BRAND.displayName}` : 'Remove',
       body: connected
         ? `Disconnect ${props.leftover.title}?`
         : `Remove ${props.leftover.title}?`,

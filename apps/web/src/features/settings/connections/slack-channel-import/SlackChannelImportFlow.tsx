@@ -1,4 +1,5 @@
 import { fireAndForget } from '@core/util/fireAndForget';
+import { BRAND } from '@macro-inc/brand';
 import { appConnectorKey, connectConnector } from '@queries/connectors';
 import { Button } from '@ui';
 import { createSignal, onCleanup, onMount, Show } from 'solid-js';
@@ -41,7 +42,7 @@ export function SlackChannelImportFlow(props: {
   return (
     <SettingsPage
       title="Import channels without history"
-      description="Copy public channel names and matching teammates into Macro. Messages stay in Slack; channels do not sync."
+      description={`Copy public channel names and matching teammates into ${BRAND.displayName}. Messages stay in Slack; channels do not sync.`}
       onBack={props.onBack}
       backLabel="Connections"
     >

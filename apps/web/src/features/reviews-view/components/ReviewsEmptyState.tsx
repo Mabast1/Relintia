@@ -1,6 +1,7 @@
 import EmptyStateNoFilterMatchGraphic from '@design/empty-state-no-filter-match.svg';
 import EmptyStateNoSearchMatchGraphic from '@design/empty-state-no-search-match.svg';
 import GitPullRequestIcon from '@icon/system/regular/git-pull-request.svg';
+import { BRAND } from '@macro-inc/brand';
 import type { GithubLinkStatus } from '@queries/auth/github-link';
 import { EmptyStatePanel } from '@ui';
 import { Match, Switch } from 'solid-js';
@@ -113,7 +114,7 @@ export function ReviewsEmptyState(props: {
           centered
           graphic={GitPullRequestIcon}
           title="No pull requests authored by you"
-          description="Pull requests you authored and can access in Macro will appear here."
+          description={`Pull requests you authored and can access in ${BRAND.displayName} will appear here.`}
         />
       </Match>
       <Match when={props.scope === 'assigned'}>
@@ -121,7 +122,7 @@ export function ReviewsEmptyState(props: {
           centered
           graphic={GitPullRequestIcon}
           title="No pull requests assigned to you"
-          description="Pull requests assigned to you and accessible in Macro will appear here."
+          description={`Pull requests assigned to you and accessible in ${BRAND.displayName} will appear here.`}
         />
       </Match>
       <Match when={props.scope === 'review_requests'}>

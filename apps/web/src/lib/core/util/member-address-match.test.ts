@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import {
   leavesOutMemberAddress,
@@ -16,7 +17,7 @@ const PARTICIPANTS = [
 ];
 
 describe('otherMemberAddresses', () => {
-  it('lists the Macro members other than the viewer, lowercased', () => {
+  it(`lists the ${BRAND.displayName} members other than the viewer, lowercased`, () => {
     expect(
       otherMemberAddresses(PARTICIPANTS, 'MACRO|Viewer@example.com')
     ).toEqual(['ana@example.com', 'bo@example.org']);

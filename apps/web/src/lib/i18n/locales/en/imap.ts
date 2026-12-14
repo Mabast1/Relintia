@@ -7,12 +7,13 @@ export default {
   inboxConnected: 'Inbox connected',
   inboxReconnected: 'Inbox reconnected',
   mailboxBusy: 'Mailbox is busy, try again.',
-  messageTooLarge: 'This message is too large to open in Macro (over 25 MB).',
+  messageTooLarge:
+    'This message is too large to open in {{brand}} (over 25 MB).',
   useAppPassword: 'Use an app password instead',
   googlePermissions: 'Keep email access enabled on Google’s permission screen.',
   personRequired: 'Sign in as yourself to connect this inbox.',
   addressUnverified:
-    'Connect a verified address associated with your Macro account.',
+    'Connect a verified address associated with your {{brand}} account.',
   providerConflict: 'This address already has an inbox connection.',
   connectionChanged:
     'This inbox changed while you were connecting. Close this window and open it again.',
@@ -47,7 +48,7 @@ export default {
   yourName: 'Your name',
   yourNameHint: 'Shown to recipients',
   addressHint:
-    'Enter the address of the inbox to connect. Macro looks up its mail servers.',
+    'Enter the address of the inbox to connect. {{brand}} looks up its mail servers.',
   serverSettings: 'Server settings',
   mailServers: 'Mail servers',
   appPasswordHelp: 'Create an app password',
@@ -59,7 +60,7 @@ export default {
   continue: 'Continue',
   continueWith: 'Continue with {{provider}}',
   noMailbox:
-    '{{provider}} does not provide a mailbox Macro can connect to directly.',
+    '{{provider}} does not provide a mailbox {{brand}} can connect to directly.',
   roleInbox: 'Inbox',
   roleSent: 'Sent',
   roleDrafts: 'Drafts',
@@ -78,7 +79,7 @@ export default {
   folders: 'Folders',
   foldersPending: 'Folders will appear after the first sync.',
   outsideSync: 'Outside the latest sync',
-  serverDraftsNotSynced: 'Server drafts are not synced to Macro.',
+  serverDraftsNotSynced: 'Server drafts are not synced to {{brand}}.',
   role: 'Role',
   syncFolder: 'Sync folder',
   saveSettings: 'Save settings',
@@ -87,9 +88,9 @@ export default {
   setupInstructions: '{{provider}} setup instructions',
   mailProvider: 'Mail provider',
   unsyncedFolders: {
-    one: '{{count}} included folder was outside the last sync. Macro syncs up to 200 physical folders and prioritizes the inbox and assigned roles.',
+    one: '{{count}} included folder was outside the last sync. {{brand}} syncs up to 200 physical folders and prioritizes the inbox and assigned roles.',
     other:
-      '{{count}} included folders were outside the last sync. Macro syncs up to 200 physical folders and prioritizes the inbox and assigned roles.',
+      '{{count}} included folders were outside the last sync. {{brand}} syncs up to 200 physical folders and prioritizes the inbox and assigned roles.',
   },
   roleFor: 'Role for {{folder}}',
   syncNamedFolder: 'Sync {{folder}}',

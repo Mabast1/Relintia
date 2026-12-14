@@ -51,6 +51,7 @@ vi.mock('@queries/bots/bots', () => ({
   }),
 }));
 
+import { BRAND } from '@macro-inc/brand';
 import { useAgentAssignees } from './agent-assignees';
 
 function agent(id: string, overrides: Partial<Bot> = {}): Agent {
@@ -124,7 +125,7 @@ describe('task agent assignees', () => {
     });
   });
 
-  it('offers the session agent and excludes classic Macro', () => {
+  it(`offers the session agent and excludes classic ${BRAND.displayName}`, () => {
     fixture.codexRollout = true;
     fixture.cursorRollout = true;
     createRoot((dispose) => {

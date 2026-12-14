@@ -4,6 +4,7 @@
  * possessive of the owner whose access the call spends ("your", "Alice's").
  */
 
+import { BRAND } from '@macro-inc/brand';
 import type { ToolName as MacroToolName } from '@service-cognition/generated/tools/tool';
 
 type Wording = (whose: string) => string;
@@ -96,7 +97,8 @@ const MACRO_TOOLS: Record<MacroToolName, Wording | null> = {
   ImportFromClickup: (whose) =>
     `import a ClickUp workspace into ${whose} workspace`,
   ImportFromHubspot: (whose) => `import a HubSpot CRM into ${whose} CRM`,
-  ImportFromGoogleDrive: (whose) => `import a Google Drive into ${whose} Macro`,
+  ImportFromGoogleDrive: (whose) =>
+    `import a Google Drive into ${whose} ${BRAND.displayName}`,
   ImportFromAttio: (whose) => `import an Attio CRM into ${whose} CRM`,
   ImportFromNotion: (whose) =>
     `import a Notion workspace into ${whose} workspace`,
@@ -241,7 +243,7 @@ export function describeToolCall(
   const wording = isMacroTool(tool) ? MACRO_TOOLS[tool] : null;
   return wording
     ? wording(whose)
-    : `use ${whose} Macro workspace (${toolWords(tool)})`;
+    : `use ${whose} ${BRAND.displayName} workspace (${toolWords(tool)})`;
 }
 
 /**

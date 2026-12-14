@@ -1,6 +1,7 @@
 import OpenAiIcon from '@core/component/AI/assets/openai.svg';
 import { fireAndForget } from '@core/util/fireAndForget';
 import ArrowUpRightIcon from '@icon/system/regular/arrow-up-right.svg';
+import { BRAND } from '@macro-inc/brand';
 import { Button, confirmDialog } from '@ui';
 import { createSignal, Show } from 'solid-js';
 import { MachineSection } from '../../components/connected-runtimes-section';
@@ -46,7 +47,7 @@ export function CodexConnection(props: {
     if (props.pending) return;
     const confirmed = await confirmDialog({
       title: 'Disconnect ChatGPT?',
-      body: 'Remove your ChatGPT connection from Macro? Existing Codex cloud sessions keep running. You can reconnect at any time.',
+      body: `Remove your ChatGPT connection from ${BRAND.displayName}? Existing Codex cloud sessions keep running. You can reconnect at any time.`,
       confirmLabel: 'Disconnect',
       tone: 'danger',
     });
@@ -69,7 +70,8 @@ export function CodexConnection(props: {
           </Show>
         </div>
         <p class="mt-1 text-sm text-ink-muted">
-          Use your ChatGPT account to run Codex cloud sessions in Macro.
+          Use your ChatGPT account to run Codex cloud sessions in{' '}
+          {BRAND.displayName}.
         </p>
         <Show when={props.error}>
           <p role="alert" class="mt-3 text-sm text-negative">

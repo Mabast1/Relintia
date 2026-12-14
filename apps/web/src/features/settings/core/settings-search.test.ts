@@ -1,4 +1,5 @@
 import { SETTINGS_TAB_GROUPS } from '@core/constant/settingsTabsConfig';
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import { searchSettings } from './settings-search';
 
@@ -117,7 +118,7 @@ describe('individual settings search', () => {
     }));
     expect(searchSettings(groups, 'signature')).toEqual([]);
   });
-  it('keeps runtime credentials separate from Macro API keys', () => {
+  it(`keeps runtime credentials separate from ${BRAND.displayName} API keys`, () => {
     expect(search('cursor')[0].tab).toBe('Harness');
     expect(search('cursor').some((item) => item.tab === 'API Keys')).toBe(
       false

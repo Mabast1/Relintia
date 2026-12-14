@@ -8,6 +8,7 @@ import Trash from '@icon/system/regular/trash.svg';
 import VideoCamera from '@icon/system/regular/video-camera.svg';
 import Warning from '@icon/system/regular/warning.svg';
 import { Popover } from '@kobalte/core/popover';
+import { BRAND } from '@macro-inc/brand';
 import { Button, Tabs, ToggleSwitch } from '@ui';
 import { Stepper } from '@ui/components/Stepper';
 import {
@@ -460,7 +461,7 @@ export function EventEditor(props: EventEditorProps) {
                   >
                     <For
                       each={[
-                        { kind: 'macro', label: 'Macro call' },
+                        { kind: 'macro', label: `${BRAND.displayName} call` },
                         { kind: 'google', label: 'Video meeting' },
                         { kind: 'custom', label: 'Custom' },
                       ]}

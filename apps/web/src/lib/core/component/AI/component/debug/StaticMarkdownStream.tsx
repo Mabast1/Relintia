@@ -7,6 +7,7 @@ import { aiChatTheme } from '@core/component/LexicalMarkdown/theme';
 import PlayIcon from '@icon/system/regular/play.svg?component-solid';
 import StopIcon from '@icon/system/regular/stop.svg?component-solid';
 import TrashIcon from '@icon/system/regular/trash.svg?component-solid';
+import { BRAND } from '@macro-inc/brand';
 import type { ChatStream } from '@service-cognition/generated/schemas';
 import {
   type ChatStreamController,
@@ -23,7 +24,7 @@ import {
 } from 'solid-js';
 import { ChatMessageMarkdown } from '../message/ChatMessageMarkdown';
 
-const SAMPLE_TEXT = `Here is a streamed Macro XML sample:
+const SAMPLE_TEXT = `Here is a streamed ${BRAND.displayName} XML sample:
 
 <m-document-mention>{"documentId":"6a2b138d-dfbe-439a-a78b-282471a1e165","documentName":"Streaming notes","blockName":"md","blockParams":{}}</m-document-mention>
 

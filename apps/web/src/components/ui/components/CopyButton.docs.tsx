@@ -1,5 +1,6 @@
 import { defineDoc } from '@app/features/ui-gallery/types';
 import CopyIcon from '@icon/system/regular/copy.svg';
+import { BRAND } from '@macro-inc/brand';
 import { For } from 'solid-js';
 import { CopyButton } from './CopyButton';
 
@@ -11,7 +12,9 @@ function VariantsDemo() {
         {(variant) => (
           <CopyButton
             variant={variant}
-            onClick={() => navigator.clipboard.writeText('Copied from Macro')}
+            onClick={() =>
+              navigator.clipboard.writeText(`Copied from ${BRAND.displayName}`)
+            }
             icon={<CopyIcon class="size-4" />}
           >
             Copy {variant}
@@ -34,7 +37,9 @@ function SizesDemo() {
             tooltip="Copy example"
             size={size}
             variant="secondary"
-            onClick={() => navigator.clipboard.writeText('Copied from Macro')}
+            onClick={() =>
+              navigator.clipboard.writeText(`Copied from ${BRAND.displayName}`)
+            }
             icon={<CopyIcon class="size-4" />}
           >
             {size !== 'icon-md' && 'Copy'}

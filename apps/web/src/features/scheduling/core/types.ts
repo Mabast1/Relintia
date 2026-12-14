@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { match } from 'ts-pattern';
 
 export type SchedulingMode = 'individual' | 'collective' | 'roundRobin';
@@ -284,7 +285,7 @@ export function meetingPlace(event: MeetingPlaceSource): MeetingPlace {
 
 export function meetingPlaceLabel(event: MeetingPlaceSource): string {
   return match(meetingPlace(event))
-    .with({ kind: 'macro-call' }, () => 'Macro call')
+    .with({ kind: 'macro-call' }, () => `${BRAND.displayName} call`)
     .with({ kind: 'video' }, () => 'Video meeting')
     .with({ kind: 'location' }, (place) => place.location)
     .with({ kind: 'unnamed' }, () => 'Meeting')

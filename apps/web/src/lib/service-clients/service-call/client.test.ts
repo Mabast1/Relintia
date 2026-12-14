@@ -14,6 +14,7 @@ vi.mock('@core/util/fetchWithToken', () => ({
 }));
 vi.mock('@core/util/safeFetch', () => ({ safeFetch: requests.public }));
 
+import { BRAND } from '@macro-inc/brand';
 import { callServiceClient } from './client';
 
 beforeEach(() => {
@@ -124,7 +125,7 @@ describe('meeting transport authorization', () => {
       expect(error.code).toBe(code);
     }
   );
-  it('loads public metadata without Macro session credentials', async () => {
+  it(`loads public metadata without ${BRAND.displayName} session credentials`, async () => {
     await callServiceClient.getMeeting('secret');
     expect(requests.public).toHaveBeenCalledWith(
       'https://gateway.example/dss/call/join/secret',

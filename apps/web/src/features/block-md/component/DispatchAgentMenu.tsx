@@ -15,6 +15,7 @@ import ClaudeIcon from '@icon/wide-claude.svg';
 import CodexIcon from '@icon/wide-codex-ide.svg';
 import CursorIcon from '@icon/wide-cursor-ide.svg';
 import ZedIcon from '@icon/wide-zed-ide.svg';
+import { BRAND } from '@macro-inc/brand';
 import { fetchDocumentThreads } from '@queries/messages/document-messages';
 import { storageServiceClient } from '@service-storage/client';
 import type { MessageThread } from '@service-storage/messages';
@@ -107,7 +108,7 @@ async function generateDocumentPrompt(
 
   const lines: string[] = [];
 
-  lines.push(`Read the Macro document ${documentName}:`);
+  lines.push(`Read the ${BRAND.displayName} document ${documentName}:`);
   lines.push('');
   lines.push(`<document identifier="${shortId}">`);
   lines.push(`<title>${documentName}</title>`);
@@ -127,7 +128,7 @@ async function generateDocumentPrompt(
 
   lines.push('');
   lines.push(
-    'If you have the Macro MCP server enabled, use it to gather additional context about this document.'
+    `If you have the ${BRAND.displayName} MCP server enabled, use it to gather additional context about this document.`
   );
 
   return lines.join('\n');
@@ -143,7 +144,7 @@ async function generateTaskPrompt(
 
   const lines: string[] = [];
 
-  lines.push(`Work on Macro task ${documentName}:`);
+  lines.push(`Work on ${BRAND.displayName} task ${documentName}:`);
   lines.push('');
   lines.push(`<task identifier="${shortId}">`);
   lines.push(`<title>${documentName}</title>`);
@@ -166,7 +167,7 @@ async function generateTaskPrompt(
   lines.push(`Please use the branch "${branchName}" for your work.`);
   lines.push('');
   lines.push(
-    'If you have the Macro MCP server enabled, use it to gather additional context about this task.'
+    `If you have the ${BRAND.displayName} MCP server enabled, use it to gather additional context about this task.`
   );
   lines.push('');
   lines.push(

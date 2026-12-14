@@ -7,6 +7,7 @@ import IconGithub from '@icon/mcp-github.svg';
 import IconLinear from '@icon/mcp-linear.svg';
 import IconOutlook from '@icon/outlook-color.svg';
 import IconSlack from '@icon/slack-color.svg';
+import { BRAND } from '@macro-inc/brand';
 import type { PromotionLogo } from '../components/logo-stack';
 
 type PromotionCopy = {
@@ -35,9 +36,8 @@ export const HOME_SETUP_PROMOTION = {
     logo('Google Drive', IconGoogleDrive),
     logo('Jira', IconJira),
   ],
-  headline: 'Make Macro your home base',
-  pitch:
-    'Connect the tools you use every day and invite teammates to work in Macro.',
+  headline: `Make ${BRAND.displayName} your home base`,
+  pitch: `Connect the tools you use every day and invite teammates to work in ${BRAND.displayName}.`,
   action: 'Connect tools',
   secondaryAction: 'Invite team',
 } satisfies PromotionCopy;

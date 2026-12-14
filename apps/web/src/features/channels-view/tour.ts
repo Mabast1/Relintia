@@ -1,6 +1,7 @@
 import { VIEW_SHELL_TOUR } from '@app/components/view-shell/tour';
 import { CHANNEL_TOUR } from '@app/features/channel/tour';
 import { defineViewTour } from '@app/features/tours/core/view-tour';
+import { BRAND } from '@macro-inc/brand';
 import { defineTourTargets } from '@ui/components/Tour';
 
 export const CHANNELS_TOUR = defineTourTargets('channels', [
@@ -22,7 +23,7 @@ export const channelsTour = defineViewTour({
   title: 'Channels',
   video: {
     youtubeId: '1gDOXUxHo0U',
-    title: 'What Macro learned from Slack/Superhuman',
+    title: `What ${BRAND.displayName} learned from Slack/Superhuman`,
     duration: '5:56',
   },
   steps: [

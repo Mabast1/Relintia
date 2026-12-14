@@ -26,6 +26,7 @@ import { isTouchDevice } from '@core/mobile/isTouchDevice';
 import { useTouchOutsideToDismissKeyboard } from '@core/mobile/useTouchOutsideToDismissKeyboard';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { handleFileFolderDrop } from '@core/util/upload';
+import { BRAND } from '@macro-inc/brand';
 import { $insertReferencedPaste } from '@macro-inc/lexical-core';
 import { makeEventListener } from '@solid-primitives/event-listener';
 import { createResizeObserver } from '@solid-primitives/resize-observer';
@@ -337,7 +338,7 @@ export function ChatComposer(props: {
         placeholder={
           isTouchDevice()
             ? // Phones are too narrow for the full mention and skills hint.
-              'Message Macro AI'
+              `Message ${BRAND.displayName} AI`
             : (props.placeholder ??
               'Type @ to mention docs, people, or channels, / for skills')
         }

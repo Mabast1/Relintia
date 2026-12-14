@@ -1,4 +1,5 @@
 import { MACRO_AGENT_PRINCIPAL_ID } from '@core/constant/macroAgent';
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it } from 'vitest';
 import { agentPicture } from './agent-picture';
 
@@ -47,11 +48,11 @@ describe('agentPicture', () => {
     });
   });
 
-  it("keeps Macro's own mark, photo or not", () => {
+  it(`keeps ${BRAND.displayName}'s own mark, photo or not`, () => {
     expect(
       agentPicture({
         id: MACRO_AGENT_PRINCIPAL_ID,
-        name: 'Macro',
+        name: BRAND.displayName,
         photoUrl: 'https://example.com/macro.png',
       }).kind
     ).toBe('mark');

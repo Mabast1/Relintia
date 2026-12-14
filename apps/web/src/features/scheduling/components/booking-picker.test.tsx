@@ -1,5 +1,6 @@
 process.env.TZ = 'UTC';
 
+import { BRAND } from '@macro-inc/brand';
 import { cleanup, render, screen, waitFor } from '@solidjs/testing-library';
 import userEvent from '@testing-library/user-event';
 import { createSignal } from 'solid-js';
@@ -113,7 +114,7 @@ async function fillDetails(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe('BookingPicker', () => {
-  it('names a Macro call on the booking page', () => {
+  it(`names a ${BRAND.displayName} call on the booking page`, () => {
     render(() => (
       <BookingPicker
         profile={profile}
@@ -122,7 +123,7 @@ describe('BookingPicker', () => {
         onReceipt={vi.fn()}
       />
     ));
-    expect(screen.getByText('Macro call')).toBeTruthy();
+    expect(screen.getByText(`${BRAND.displayName} call`)).toBeTruthy();
     expect(screen.queryByText('Google Meet')).toBeNull();
   });
 

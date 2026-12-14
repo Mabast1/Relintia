@@ -3,6 +3,7 @@
  */
 
 import type { MessageData } from '@core/messages/types';
+import { BRAND } from '@macro-inc/brand';
 import { render, screen } from '@solidjs/testing-library';
 import userEvent from '@testing-library/user-event';
 import { createSignal } from 'solid-js';
@@ -121,7 +122,7 @@ describe('Reactions', () => {
 });
 
 describe('formatReactorNames', () => {
-  it('names reactors outside Macro by their given name', () => {
+  it(`names reactors outside ${BRAND.displayName} by their given name`, () => {
     expect(
       formatReactorNames(
         ['user-1', 'external-reactor:1', 'external-reactor:2'],
@@ -169,7 +170,7 @@ describe('formatReactorNames', () => {
     ).toBe('alice@test.com and bob@test.com');
   });
 
-  it('counts reactors outside Macro instead of naming them', () => {
+  it(`counts reactors outside ${BRAND.displayName} instead of naming them`, () => {
     expect(
       formatReactorNames(
         ['whatsapp-reactor:1', 'user-1', 'whatsapp-reactor:2'],

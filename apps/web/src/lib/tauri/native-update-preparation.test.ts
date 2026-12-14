@@ -1,3 +1,4 @@
+import { BRAND } from '@macro-inc/brand';
 import { describe, expect, it, vi } from 'vitest';
 import { createNativeUpdatePreparation } from './native-update-preparation';
 
@@ -38,7 +39,7 @@ describe('native restart preparation', () => {
     window.addEventListener('beforeunload', disconnectCall);
     try {
       await expect(preparation.prepare()).rejects.toThrow(
-        'Finish or save your current work before restarting Macro.'
+        `Finish or save your current work before restarting ${BRAND.displayName}.`
       );
       expect(save).not.toHaveBeenCalled();
       expect(flush).not.toHaveBeenCalled();
@@ -58,7 +59,7 @@ describe('native restart preparation', () => {
       blocked = true;
     });
     await expect(preparation.prepare()).rejects.toThrow(
-      'Finish or save your current work before restarting Macro.'
+      `Finish or save your current work before restarting ${BRAND.displayName}.`
     );
   });
 

@@ -1,5 +1,6 @@
 import { VIEW_SHELL_TOUR } from '@app/components/view-shell/tour';
 import { defineViewTour } from '@app/features/tours/core/view-tour';
+import { BRAND } from '@macro-inc/brand';
 import { defineTourTargets } from '@ui/components/Tour';
 
 export const TASKS_TOUR = defineTourTargets('tasks', ['filter']);
@@ -8,15 +9,18 @@ export const tasksTour = defineViewTour({
   id: 'tasks',
   title: 'Tasks',
   connector: { kind: 'mcp', label: 'Linear', apps: ['linear'] },
-  video: { youtubeId: 'gxJquVXRX5A', title: 'Macro Tasks', duration: '1:35' },
+  video: {
+    youtubeId: 'gxJquVXRX5A',
+    title: `${BRAND.displayName} Tasks`,
+    duration: '1:35',
+  },
   steps: [
     {
       target: VIEW_SHELL_TOUR.aside,
       entry: VIEW_SHELL_TOUR.sidebarToggle,
       entryLabel: 'Show the task sidebar to continue',
       title: 'Turn plans into progress',
-      description:
-        'Create a task with a clear next step, or connect Linear to bring your issues into Macro.',
+      description: `Create a task with a clear next step, or connect Linear to bring your issues into ${BRAND.displayName}.`,
     },
     {
       target: VIEW_SHELL_TOUR.main,

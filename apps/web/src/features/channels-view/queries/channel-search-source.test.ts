@@ -1,4 +1,5 @@
 import type { ChannelEntity } from '@entity/types/entity';
+import { BRAND } from '@macro-inc/brand';
 import type { DirectoryChannel } from '@queries/channel/directory-core';
 import {
   directoryChannel,
@@ -62,7 +63,7 @@ const CREATED = '2026-01-01T00:00:00Z';
 const member = (userId: string, role: 'owner' | 'member') =>
   directoryParticipant(userId, { role, joinedAt: CREATED });
 const supportChannel = directoryChannel('support-acme', {
-  name: 'Macro Support x Acme',
+  name: `${BRAND.displayName} Support x Acme`,
   channelType: 'private',
   ownerId: 'viewer',
   createdAt: CREATED,
@@ -229,7 +230,7 @@ describe('shared channel search source', () => {
     expect(
       s.source.items().find((row) => row.id === 'support-acme')
     ).toMatchObject({
-      name: 'Macro Support x Acme',
+      name: `${BRAND.displayName} Support x Acme`,
       channelType: 'private',
       ownerId: 'viewer',
       isParticipant: true,

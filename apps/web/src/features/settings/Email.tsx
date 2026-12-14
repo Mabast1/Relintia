@@ -21,6 +21,7 @@ import OutlookIcon from '@icon/outlook-color.svg';
 import ArrowsClockwiseIcon from '@icon/system/regular/arrows-clockwise.svg?component-solid';
 import CalendarSlashIcon from '@icon/system/regular/calendar-slash.svg?component-solid';
 import EnvelopeIcon from '@icon/system/regular/envelope.svg?component-solid';
+import { BRAND } from '@macro-inc/brand';
 import { Telemetry } from '@macro-inc/observability';
 import {
   fetchEmailConnectionProviders,
@@ -280,7 +281,7 @@ export function EmailCard(props: { class?: string } = {}) {
                 ? 'Connect another Google Workspace account'
                 : 'Connect a Google Workspace account'
             }
-            description="Sync a Gmail or Google Workspace inbox into Macro Email."
+            description={`Sync a Gmail or Google Workspace inbox into ${BRAND.displayName} Email.`}
           >
             <ConnectAction
               label="Connect"
@@ -295,7 +296,7 @@ export function EmailCard(props: { class?: string } = {}) {
               icon={<OutlookIcon />}
               title="Connect an Outlook account"
               badge={<BetaBadge />}
-              description="Sync an Outlook.com or Microsoft 365 inbox into Macro Email."
+              description={`Sync an Outlook.com or Microsoft 365 inbox into ${BRAND.displayName} Email.`}
             >
               <ConnectAction
                 label="Connect"
@@ -356,8 +357,8 @@ export function EmailCard(props: { class?: string } = {}) {
                 }
               >
                 Remove <span class="text-ink">{removeTarget()?.email}</span>?
-                This clears all of its email data from Macro and cannot be
-                undone.
+                This clears all of its email data from {BRAND.displayName} and
+                cannot be undone.
               </Show>
             </Dialog.Description>
             <div class="pt-3 justify-end items-center gap-3 inline-flex">
@@ -395,13 +396,12 @@ const PROVIDER_RETRY_FORMAT = () =>
   });
 
 function mailboxIssueText(issue: MailboxIssue): string {
-  const generic =
-    'Mailbox sync needs attention. Macro keeps retrying; reconnect the inbox if it continues.';
+  const generic = `Mailbox sync needs attention. ${BRAND.displayName} keeps retrying; reconnect the inbox if it continues.`;
   return match(issue)
     .with(
       'credentials_unreadable',
       () =>
-        "Macro can't read this mailbox's saved password. Reconnect to continue."
+        `${BRAND.displayName} can't read this mailbox's saved password. Reconnect to continue.`
     )
     .with('unknown', () => generic)
     .exhaustive(() => generic);

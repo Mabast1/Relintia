@@ -1,4 +1,5 @@
 import type { EventEditorSubmitValues } from '@app/features/calendar/components/composer/event-form-model';
+import { BRAND } from '@macro-inc/brand';
 import type { CreateCalendarEvent } from '@service-cognition/generated/tools/types';
 import { describe, expect, it } from 'vitest';
 import {
@@ -217,7 +218,7 @@ describe('editorSubmitValuesToCreateCalendarEvent', () => {
     expect(none.addConference).toBe(false);
   });
 
-  it('drops the Macro call from an out-of-office event', () => {
+  it(`drops the ${BRAND.displayName} call from an out-of-office event`, () => {
     const merged = editorSubmitValuesToCreateCalendarEvent(
       submitValues({
         conferenceChoice: 'macro',

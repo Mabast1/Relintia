@@ -3,6 +3,7 @@ import type {
   DiscussionComment,
   DiscussionThread,
 } from '@core/comments/discussion';
+import { BRAND } from '@macro-inc/brand';
 import type { GithubPullRequestComment } from '@service-storage/generated/schemas';
 import { describe, expect, it } from 'vitest';
 import type { PrPageComment } from '../context/pr-page-read-model';
@@ -51,7 +52,7 @@ function macroThread(id: string, createdAt: string): DiscussionThread {
     id: `${id}-c1`,
     threadId: id,
     authorId: 'user-1',
-    text: 'Macro comment',
+    text: `${BRAND.displayName} comment`,
     createdAt,
     updatedAt: createdAt,
     deletedAt: null,

@@ -12,6 +12,7 @@ import GmailIcon from '@icon/gmail-color.svg';
 import OutlookIcon from '@icon/outlook-color.svg';
 import DesktopIcon from '@icon/system/regular/desktop.svg';
 import EnvelopeIcon from '@icon/system/regular/envelope.svg?component-solid';
+import { BRAND } from '@macro-inc/brand';
 import {
   useImapAvailable,
   useOutlookAvailable,
@@ -299,8 +300,7 @@ export function useGithubItem(
     kind: 'native',
     icon: providerIcon('github'),
     get description() {
-      const summary =
-        'Pull request reviews and status in Macro, and repository access for agents.';
+      const summary = `Pull request reviews and status in ${BRAND.displayName}, and repository access for agents.`;
       const username = link.username();
       return username ? `@${username} · ${summary}` : summary;
     },
@@ -509,15 +509,14 @@ export function aiAppItems(hosts: IntegrationItemHosts): IntegrationItem[] {
       name: 'Claude Code, Codex, and ChatGPT',
       kind: 'mcp',
       icon: <ClaudeIcon />,
-      description:
-        'Use your Macro workspace from Claude Code, Codex, ChatGPT, Claude.ai, and IDEs through the Macro MCP server.',
+      description: `Use your ${BRAND.displayName} workspace from Claude Code, Codex, ChatGPT, Claude.ai, and IDEs through the ${BRAND.displayName} MCP server.`,
       categories: ['AI apps'],
       status: 'available',
       Actions: () => (
         <ConnectAction
           label="Set up"
           variant="neutral"
-          ariaLabel="Set up Macro in AI apps"
+          ariaLabel={`Set up ${BRAND.displayName} in AI apps`}
           onClick={hosts.onOpenMacroMcp}
         />
       ),
@@ -530,8 +529,7 @@ export function aiAppItems(hosts: IntegrationItemHosts): IntegrationItem[] {
       name: 'Coding agents on your computer',
       kind: 'native',
       icon: <DesktopIcon />,
-      description:
-        'Pair your computer so Macro agents run on Claude Code, Codex, OpenCode, OpenClaw, or Hermes there, with each session streamed into Macro.',
+      description: `Pair your computer so ${BRAND.displayName} agents run on Claude Code, Codex, OpenCode, OpenClaw, or Hermes there, with each session streamed into ${BRAND.displayName}.`,
       categories: ['AI apps'],
       status: 'available',
       Actions: () => (

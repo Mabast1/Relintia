@@ -1,5 +1,6 @@
 import ClockIcon from '@icon/system/regular/clock.svg';
 import FileTextIcon from '@icon/system/regular/file-text.svg';
+import { BRAND } from '@macro-inc/brand';
 import { queryClient } from '@queries/client';
 import type {
   ActionConfiguration,
@@ -32,7 +33,6 @@ import { scheduledActionKeys } from './queries/keys';
 import { RoutineCreator } from './routine-creator';
 import { startRoutineDraft } from './routine-draft-start';
 import { RoutineNew } from './routine-new';
-
 import { TEST_CATALOG, testTemplate } from './tests/catalog';
 
 const host = vi.hoisted(() => ({
@@ -620,7 +620,7 @@ describe('routine composer execution selection', () => {
     expect(screen.queryByRole('tab', { name: 'Run History' })).toBeNull();
     expect(host.create).not.toHaveBeenCalled();
   });
-  it('creates recurring schedules and Macro events together', async () => {
+  it(`creates recurring schedules and ${BRAND.displayName} events together`, async () => {
     host.create.mockImplementation(async (body) => created(body));
     await mount();
     inputPrompt();
@@ -649,7 +649,7 @@ describe('routine composer execution selection', () => {
       },
     });
   });
-  it('offers the focused Macro event catalog and saves new task and email triggers', async () => {
+  it(`offers the focused ${BRAND.displayName} event catalog and saves new task and email triggers`, async () => {
     host.create.mockImplementation(async (body) => created(body));
     await mount();
     inputPrompt();
@@ -1062,7 +1062,7 @@ describe('new routine', () => {
     ).toBe('AI labels new email by topic');
   });
 
-  it('offers no templates while Macro’s templates are flagged off', async () => {
+  it(`offers no templates while ${BRAND.displayName}’s templates are flagged off`, async () => {
     host.flags.delete('enable-routine-starter-templates');
     openNewRoutine();
     await screen.findByRole('button', { name: 'Start fresh' });

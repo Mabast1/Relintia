@@ -1,5 +1,6 @@
 import HeadCircuit from '@icon/system/regular/head-circuit.svg';
 import UserGear from '@icon/system/regular/user-gear.svg';
+import { BRAND } from '@macro-inc/brand';
 import type { NamedTool } from '@service-cognition/generated/tools/tool';
 import type { AgentSummary } from '@service-cognition/generated/tools/types';
 import { createSignal, For, Show } from 'solid-js';
@@ -9,7 +10,7 @@ import { Tool } from './Tool';
 import { createToolRenderer } from './ToolRenderer';
 
 const HARNESS_NAMES: Record<string, string> = {
-  'in-memory': 'Macro',
+  'in-memory': BRAND.displayName,
   cursor: 'Cursor',
   macrod: 'Self-hosted harness',
 };

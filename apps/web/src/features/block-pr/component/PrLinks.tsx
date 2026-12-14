@@ -8,7 +8,7 @@ import {
   rowPillClasses,
   rowPillTriggerClasses,
 } from '@entity/components/row-pill';
-import MacroIcon from '@icon/macro-logo.svg';
+import MacroIcon from '@icon/brand-logo.svg';
 import BuildingsIcon from '@icon/system/regular/buildings.svg';
 import HashIcon from '@icon/system/regular/hash.svg';
 import ListChecksIcon from '@icon/system/regular/list-checks.svg';
@@ -17,6 +17,7 @@ import ClaudeIcon from '@icon/wide-claude.svg';
 import CodexIcon from '@icon/wide-codex-ide.svg';
 import CursorIcon from '@icon/wide-cursor-ide.svg';
 import { Popover } from '@kobalte/core/popover';
+import { BRAND } from '@macro-inc/brand';
 import GithubIcon from '@phosphor/github-logo.svg';
 import { PropertyValueIcon } from '@property/component/propertyValue';
 import { PROPERTY_OPTION_IDS } from '@property/constants';
@@ -435,8 +436,8 @@ export function prOriginDescription(origin: PrOrigin) {
   const tool = PR_ORIGIN_LABELS[origin.tool];
   if (origin.signal === 'agent-session')
     return origin.tool === 'macro'
-      ? 'Started from a Macro agent session'
-      : `Started from ${tool} in a Macro agent session`;
+      ? `Started from a ${BRAND.displayName} agent session`
+      : `Started from ${tool} in a ${BRAND.displayName} agent session`;
   return `Started from ${tool}, ${PR_ORIGIN_SIGNAL_LABELS[origin.signal]}`;
 }
 

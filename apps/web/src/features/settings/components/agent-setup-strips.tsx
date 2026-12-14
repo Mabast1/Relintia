@@ -1,6 +1,7 @@
 import { AGENTS_TOUR } from '@app/features/agents-view/tour';
 import TerminalIcon from '@icon/system/regular/terminal-window.svg';
 import CursorIcon from '@icon/wide-cursor-ide.svg';
+import { BRAND } from '@macro-inc/brand';
 import { useCursorApiKeyStatusQuery } from '@queries/auth/cursor-api-key';
 import { useRunnableHarnessesQuery } from '@queries/harnesses/harnesses';
 import { Button } from '@ui';
@@ -76,7 +77,7 @@ export function AgentSetupStrips(props: {
               icon={<CursorIcon />}
               title="Connect Cursor"
               subject="Cursor"
-              description="Use your Cursor subscription to run agents in Macro."
+              description={`Use your Cursor subscription to run agents in ${BRAND.displayName}.`}
               action="Connect"
               onAction={props.onCursor}
             />
